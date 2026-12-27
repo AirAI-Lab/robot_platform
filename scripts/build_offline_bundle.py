@@ -93,9 +93,9 @@ def build_bundle(version: str, output: Path, skip_tests: bool) -> tuple[Path, st
         "release_manifest": "release/manifest.json",
         "dependencies": {
             "python_dev": "requirements-dev.txt",
-            "edge_infer_cloud": "see docs/manuals/08-兼容性矩阵.md",
+            "spatial_platform": "see docs/manuals/08-兼容性矩阵.md",
             "edge_infer": "see docs/manuals/08-兼容性矩阵.md",
-            "robot_dog": "see docs/manuals/08-兼容性矩阵.md",
+            "robotdog_runtime": "see docs/manuals/08-兼容性矩阵.md",
         },
         "security": {
             "contains_private_keys": False,

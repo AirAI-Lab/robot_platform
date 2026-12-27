@@ -111,7 +111,10 @@
 | `docs/release/v1.0.0-release-notes-template.md`、`docs/release/release-acceptance-record-template.md` | 发布说明模板与验收记录模板 | 随仓库演进 |
 | `docs/release/naming-final-v1.md` | 命名终审记录 | v1 |
 | `docs/release/zlm-fork-statement.md` | 流媒体引擎定制分支说明文案 | 随仓库演进 |
-| `docs/release/v1.1.0-tag-checklist.md`、`docs/release/v1.1.0-release-redaction-checklist.md` | v1.1.0 打标签清单（草稿，待各仓变更日志定稿后回填）与发布前脱敏核对单 | v1.1.0 |
+| `docs/release/v1.1.0-release-notes.md` | v1.1.0 总发布说明（定稿，待执行） | v1.1.0 |
+| `docs/release/v1.1.0-tag-checklist.md`、`docs/release/v1.1.0-release-redaction-checklist.md` | v1.1.0 打标签清单（按各仓主干读回更新状态行）与发布前脱敏核对单 | v1.1.0 |
+| `docs/release/v1.1.0-compatibility-matrix.md`、`docs/release/v1.1.0-ops-faq.md` | v1.1.0 兼容矩阵与运维问答 | v1.1.0 |
+| `docs/release/github-release/v1.1.0/` | v1.1.0 发布页文案（目录说明与十仓正文） | v1.1.0 |
 | `docs/release/exemption-review.md` | 整目录豁免复核清单（读数已列；收窄由各仓归属方执行） | v1.1.0 |
 | `docs/RELEASE-MANIFEST.json` | 套件 V1.1 历史清单（2026-12-06 生成，历史存证） | V1.1 |
 | `qa/stability/` | 稳定性测试矩阵、基线与验收记录模板 | 随仓库演进 |
