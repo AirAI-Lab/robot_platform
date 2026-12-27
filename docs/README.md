@@ -80,6 +80,7 @@
 | `docs/agents/ai-agent-organization-design.md` | 研发协作智能体的职责、权限与治理 | 随仓库演进 |
 | `docs/agents/role-document-agent-usage-guide.md` | 各岗位必读文件与智能体使用指南 | 随仓库演进 |
 | `docs/release/v1.1.0-scope.md` | v1.1.0 版本范围清单（进行中） | v1.1.0 |
+| `docs/release/v1.1.0-version-node-steps.md` | v1.1.0 版本节点的中枢侧步骤（草稿：只列步骤，不预填哈希与日期） | v1.1.0 |
 
 ## 6. 决策
 
