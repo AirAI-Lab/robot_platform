@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://airai-lab.github.io/robot_platform/contracts/schemas/slam-map.v1.json",
+  "title": "SlamMap v1（SLAM 地图元数据）",
+  "description": "载体→云的 SLAM 栅格地图元数据契约（topic: carrier/{carrier_id}/slam_map，retained）。用于空间态势/巡检中心渲染载体建图结果；不承载点云或体素数据，只描述栅格 PNG 的定位与尺寸。当前 telemetry.extras.slam_map 为过渡实现，目标态切换为本独立契约（B 方案）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "carrier_id",
+    "carrier_type",
+    "generated_at",
+    "png_ref",
+    "origin",
+    "resolution",
+    "grid_size",
+    "coordinate_frame"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "slam-map.v1"
+    },
+    "carrier_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "carrier_type": {
+      "type": "string",
+      "enum": ["DOG", "UAV"]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "map_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "png_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "栅格 PNG 的可访问引用（相对路径、对象存储 URI 或 HTTPS URL）"
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "description": "栅格原点在 coordinate_frame 下的 X 坐标（米）" },
+        "y": { "type": "number", "description": "栅格原点在 coordinate_frame 下的 Y 坐标（米）" },
+        "z": { "type": "number", "description": "可选高度（米）" }
+      }
+    },
+    "resolution": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "每像素对应的物理尺寸（米/像素）"
+    },
+    "grid_size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1, "description": "栅格宽度（像素）" },
+        "height": { "type": "integer", "minimum": 1, "description": "栅格高度（像素）" }
+      }
+    },
+    "coordinate_frame": {
+      "type": "string",
+      "enum": ["LOCAL_SLAM", "PARK_FRAME", "WGS84"],
+      "description": "栅格坐标所属坐标系；WGS84 时 origin 表示经纬度（度）"
+    },
+    "format": {
+      "type": "string",
+      "const": "png"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "ready", "deprecated"],
+      "description": "地图状态：draft=建图中，ready=可渲染，deprecated=已被新版本替代"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500
+    }
+  }
+}

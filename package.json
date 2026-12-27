@@ -1,0 +1,20 @@
+{
+  "name": "robot-platform-contract-tools",
+  "version": "1.0.3",
+  "private": true,
+  "description": "robot_platform L0 contract codegen and drift-check tooling",
+  "scripts": {
+    "gen:contracts": "tsx contracts/gen/check.ts --write",
+    "check:contracts": "tsx contracts/gen/check.ts",
+    "gate": "tsx tools/repo-gate/src/gate.ts",
+    "test:repo-gate": "tsx tools/repo-gate/tests/selftest.ts",
+    "manifest:write": "node tools/release-manifest.mjs write",
+    "manifest:check": "node tools/release-manifest.mjs check",
+    "index:check": "node tools/release-manifest.mjs index"
+  },
+  "devDependencies": {
+    "json-schema-to-typescript": "^15.0.4",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.3"
+  }
+}

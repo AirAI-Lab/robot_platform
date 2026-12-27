@@ -1,0 +1,320 @@
+{
+  "schema_version": "robot_platform.stability.baseline.v1",
+  "defaults": {
+    "interval_seconds": 15,
+    "request_timeout_seconds": 5,
+    "cloud_api_path": "/actuator/health",
+    "cloud_worker_path": "/health",
+    "mqtt_probe_topic_prefix": "edge_cloud/stability",
+    "stability_task_prefix": "STABILITY_",
+    "stability_channel_prefix": "STABILITY_",
+    "edge_pid_file": "/home/nvidia/edge_infer_runtime/edge_framework.pid",
+    "edge_log_files": [
+      "/home/nvidia/edge_infer_runtime/logs/edge_framework.log",
+      "/home/nvidia/edge_infer_runtime/logs/framework_stdout.log",
+      "/home/nvidia/edge_infer_runtime/data/events.jsonl"
+    ],
+    "docker_postgres_container": "edge_cloud_postgres",
+    "docker_worker_container": "edge_cloud_worker",
+    "docker_mqtt_container": "edge_cloud_emqx"
+  },
+  "thresholds": {
+    "smoke": {
+      "required_ticks": 8,
+      "cloud_api_availability": 0.99,
+      "cloud_worker_availability": 0.99,
+      "cloud_task_availability": 0.99,
+      "cloud_result_stream_availability": 0.99,
+      "mqtt_availability": 0.99,
+      "mqtt_roundtrip_p95_ms": 2000,
+      "edge_process_availability": 0.99,
+      "api_latency_p95_ms": 1500,
+      "result_stream_first_byte_p95_ms": 1500,
+      "result_stream_media_wall_ratio_min": 0.8,
+      "result_stream_media_wall_ratio_max": 1.5,
+      "result_freshness_max_seconds": 45,
+      "mqtt_reconnect_max_seconds": 60,
+      "zombie_process_max": 0,
+      "image_consistency_fail_max": 0,
+      "image_consistency_samples_min": 5,
+      "cloud_db_row_loss_max": 0,
+      "future_timestamp_max_seconds": 5,
+      "clock_skew_max_seconds": 5,
+      "min_free_disk_gb": 10
+    },
+    "soak72h": {
+      "required_ticks": 17280,
+      "required_wall_clock_seconds": 259200,
+      "wall_clock_tolerance_seconds": 30,
+      "cloud_api_availability": 0.995,
+      "cloud_worker_availability": 0.995,
+      "cloud_task_availability": 0.995,
+      "cloud_result_stream_availability": 0.995,
+      "mqtt_availability": 0.995,
+      "mqtt_roundtrip_p95_ms": 1500,
+      "edge_process_availability": 0.995,
+      "api_latency_p95_ms": 1000,
+      "api_latency_p99_ms": 2500,
+      "result_stream_first_byte_p95_ms": 1000,
+      "result_stream_media_wall_ratio_min": 0.9,
+      "result_stream_media_wall_ratio_max": 1.2,
+      "result_freshness_max_seconds": 45,
+      "mqtt_reconnect_max_seconds": 30,
+      "zombie_process_max": 0,
+      "image_consistency_fail_max": 3,
+      "image_consistency_samples_min": 20,
+      "cloud_db_row_loss_max": 0,
+      "future_timestamp_max_seconds": 5,
+      "clock_skew_max_seconds": 5,
+      "edge_rss_growth_max_mb": 1024,
+      "edge_log_growth_max_mb_per_hour": 250,
+      "cloud_db_row_growth_max_per_hour": 150000,
+      "cloud_db_table_growth_max_mb_per_hour": 1024,
+      "cloud_container_memory_max_percent": 90,
+      "cloud_container_cpu_p95_percent": 400,
+      "min_free_disk_gb": 25,
+      "max_unplanned_restart_count": 0
+    }
+  },
+  "contract_gates": {
+    "auth_on": {
+      "thresholds": {
+        "worker_register_success_rate": 1.0,
+        "worker_heartbeat_success_rate": 0.999,
+        "inference_report_success_rate": 0.999,
+        "zlm_hook_success_rate": 0.999,
+        "scenario_artifact_download_success_rate": 0.999,
+        "unauthorized_status": "401_or_403"
+      },
+      "report_fields": [
+        "request",
+        "http_status",
+        "authenticated",
+        "elapsed_ms",
+        "error_code",
+        "attempts"
+      ]
+    },
+    "cloud_dispatch": {
+      "thresholds": {
+        "external_call_in_transaction_count": 0,
+        "untracked_process_count": 0,
+        "commit_failure_leak_count": 0,
+        "dispatch_timeout_seconds": 15
+      },
+      "report_fields": [
+        "transaction_id",
+        "command_state",
+        "db_state",
+        "worker_state",
+        "process_pgid",
+        "restore_result"
+      ]
+    },
+    "process_group": {
+      "thresholds": {
+        "stop_to_clean_process_group_seconds": 10,
+        "live_or_zombie_child_count": 0,
+        "orphan_after_parent_kill_count": 0,
+        "lease_leak_count": 0
+      },
+      "report_fields": [
+        "task_id",
+        "pid",
+        "pgid",
+        "signal",
+        "children",
+        "zombies",
+        "lease_released",
+        "cleanup_elapsed_seconds"
+      ]
+    },
+    "result_stream": {
+      "thresholds": {
+        "stop_to_stream_offline_seconds": 10,
+        "zlm_fault_recovery_seconds": 30,
+        "restart_upper_bound": 20,
+        "media_wall_ratio_min": 0.9,
+        "media_wall_ratio_max": 1.2
+      },
+      "report_fields": [
+        "task_id",
+        "stream_key",
+        "zlm_online",
+        "first_tag_ms",
+        "restart_count",
+        "terminal_status",
+        "cleanup_elapsed_seconds"
+      ]
+    },
+    "scenario": {
+      "thresholds": {
+        "concurrent_conflict_count": 0,
+        "artifact_sha256_mismatch_count": 0,
+        "publish_to_published_seconds": 60,
+        "rollback_pointer_error_count": 0
+      },
+      "report_fields": [
+        "scenario_id",
+        "version_id",
+        "operation",
+        "expected_current",
+        "actual_current",
+        "sha256",
+        "conflict_status"
+      ]
+    },
+    "ota": {
+      "thresholds": {
+        "invalid_request_status": "4xx",
+        "duplicate_terminal_state_change_count": 0,
+        "active_previous_swap_count_per_rollback": 1,
+        "missing_previous_rollback_status": 409,
+        "command_ack_timeout_seconds": 180,
+        "automatic_retry_max": 2
+      },
+      "report_fields": [
+        "task_id",
+        "device_id",
+        "command_id",
+        "stage",
+        "artifact_id",
+        "active_id",
+        "previous_id",
+        "nonce",
+        "attempts"
+      ]
+    },
+    "retention": {
+      "thresholds": {
+        "orphan_object_unresolved_count": 0,
+        "referenced_object_deleted_count": 0,
+        "concurrent_job_count": 1,
+        "journal_retry_dead_letter": 3
+      },
+      "report_fields": [
+        "job_id",
+        "strategy",
+        "rows_deleted",
+        "objects_deleted",
+        "objects_failed",
+        "kept_image_accessible",
+        "retry_count"
+      ]
+    },
+    "zlm": {
+      "thresholds": {
+        "duplicate_hook_processed_count": 0,
+        "duplicate_record_row_count": 0,
+        "unsigned_publish_accepted_count": 0,
+        "hook_queue_lag_max": 100
+      },
+      "report_fields": [
+        "event_id",
+        "idempotency_key",
+        "schema",
+        "stream_key",
+        "claim_state",
+        "processing_result",
+        "record_rows"
+      ]
+    },
+    "clock": {
+      "thresholds": {
+        "abs_skew_max_seconds": 5,
+        "future_timestamp_count": 0
+      },
+      "report_fields": [
+        "component",
+        "component_time",
+        "reference_time",
+        "signed_skew_seconds",
+        "abs_skew_seconds"
+      ]
+    },
+    "resource": {
+      "thresholds": {
+        "worker_log_rotation_configured": true,
+        "pid_or_fd_monotonic_growth": false,
+        "vram_growth_max_percent_per_day": 2.0,
+        "scheduler_lag_max_periods": 1
+      },
+      "report_fields": [
+        "component",
+        "log_bytes",
+        "disk_free_bytes",
+        "pids",
+        "fds",
+        "threads",
+        "rss_mb",
+        "vram_mb",
+        "scheduler_lag_periods"
+      ]
+    },
+    "multi_instance": {
+      "thresholds": {
+        "duplicate_scheduler_start_count": 0,
+        "counter_loss_count": 0,
+        "split_brain_seconds": 0
+      },
+      "report_fields": [
+        "instance_id",
+        "leader",
+        "lock_state",
+        "claimed_work",
+        "aggregate_counter",
+        "local_counter"
+      ]
+    },
+    "frontend": {
+      "thresholds": {
+        "failed_e2e_count": 0,
+        "fake_button_count": 0,
+        "api_contract_mismatch_count": 0
+      },
+      "report_fields": [
+        "page",
+        "action",
+        "expected_api",
+        "actual_api",
+        "http_status",
+        "ui_state",
+        "screenshot"
+      ]
+    },
+    "migration": {
+      "thresholds": {
+        "clean_database_migrate_exit_code": 0,
+        "schema_drift_object_count": 0,
+        "upgrade_migrate_exit_code": 0
+      },
+      "report_fields": [
+        "start_version",
+        "end_version",
+        "database_kind",
+        "exit_code",
+        "elapsed_seconds",
+        "drift_objects"
+      ]
+    },
+    "performance": {
+      "thresholds": {
+        "api_p95_ms": 1000,
+        "api_p99_ms": 2500,
+        "result_first_tag_p95_ms": 1000,
+        "cpu_full_frame_copy_per_frame_max": 1,
+        "decode_to_infer_color_conversion_max": 1,
+        "infer_to_encode_color_conversion_max": 1
+      },
+      "report_fields": [
+        "scenario",
+        "samples",
+        "p95_ms",
+        "p99_ms",
+        "frame_copies",
+        "color_conversions",
+        "dropped_frames"
+      ]
+    }
+  }
+}

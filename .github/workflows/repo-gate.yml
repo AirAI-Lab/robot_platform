@@ -1,0 +1,101 @@
+name: repo-gate
+
+# 可复用的仓库门禁工作流：供其他仓库以 uses 调用，被检仓库与本工作流所在仓可以不同。
+# 本仓为公开仓，各仓用默认令牌即可检出门禁脚本；gate-token 只在检出门禁脚本的仓库为私有时才需要。
+# 用法与判定口径见 docs/manuals/16-仓库门禁.md。
+
+on:
+  workflow_call:
+    inputs:
+      gate-repository:
+        description: 门禁脚本所在的仓库（组织/仓库名）
+        type: string
+        default: AirAI-Lab/robot_platform
+      gate-ref:
+        description: 门禁脚本所在的提交、分支或标签（各仓统一钉 repo-gate/v2.2.3）
+        type: string
+        default: main
+      gate-token:
+        description: 检出门禁脚本所在仓库所用的令牌（留空用默认令牌；本仓公开，通常不需要）
+        type: string
+        default: ""
+      base-ref:
+        description: 合并请求模式的基线（如 origin/main）；留空则不核对变更日志的「每条变更必记」
+        type: string
+        default: ""
+      enforce:
+        description: 为 true 时门禁失败即工作流失败；为 false 时只出报告
+        type: boolean
+        default: true
+  workflow_dispatch:
+    inputs:
+      gate-ref:
+        description: 门禁脚本所在的提交、分支或标签
+        type: string
+        default: main
+      gate-token:
+        description: 检出门禁脚本所在仓库所用的令牌（组织或应用级只读凭据；留空用默认令牌）
+        type: string
+        default: ""
+      base-ref:
+        description: 合并请求模式的基线（如 origin/main）；留空则不核对变更日志的「每条变更必记」
+        type: string
+        default: ""
+      enforce:
+        description: 为 true 时门禁失败即工作流失败；为 false 时只出报告
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: 检出门禁脚本所在仓库
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: ${{ inputs.gate-repository || github.repository }}
+          ref: ${{ inputs.gate-ref }}
+          token: ${{ inputs.gate-token || github.token }}
+          path: gate
+          persist-credentials: false
+      - name: 检出被检仓库
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: target
+          fetch-depth: ${{ inputs.base-ref != '' && 0 || 1 }}
+          persist-credentials: false
+      - name: 安装 Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+      - name: 安装门禁依赖
+        working-directory: gate
+        run: npm ci --ignore-scripts
+      - name: 运行仓库门禁
+        continue-on-error: ${{ !inputs.enforce }}
+        working-directory: gate
+        env:
+          BASE_REF: ${{ inputs.base-ref }}
+        run: |
+          ARGS=(--root ../target --json "$RUNNER_TEMP/repo-gate.json")
+          if [ -n "$BASE_REF" ]; then ARGS+=(--base "$BASE_REF"); fi
+          node node_modules/tsx/dist/cli.mjs tools/repo-gate/src/gate.ts "${ARGS[@]}"
+      - name: 汇总
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/repo-gate.json" ]; then
+            jq -r '.checks[] | "[\(.status)] \(.title)：\(.findings | length) 处"' "$RUNNER_TEMP/repo-gate.json"
+            jq -r '"结论：" + (if .ok then "通过" else "未通过" end)' "$RUNNER_TEMP/repo-gate.json"
+          fi
+      - name: 上传结果文件
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: repo-gate-result
+          path: ${{ runner.temp }}/repo-gate.json
+          if-no-files-found: warn
+          retention-days: 14

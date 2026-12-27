@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://airai-lab.github.io/robot_platform/schemas/edge_config_v3.json",
+  "title": "Edge Cloud Config Payload v3 (videoRelay + modelRuntime)",
+  "description": "replace_cloud_config 的 config 载荷（schemaVersion 3）。依据 robot_platform/docs/design/video-relay-model-config-architecture-design.md §9/§12.3。阈值与云端 UI 同口径 0.05-0.95；未知字段拒绝。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion"],
+  "properties": {
+    "schemaVersion": { "const": 3 },
+    "deviceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["channelId", "enabled"],
+        "properties": {
+          "channelId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "streamKey": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "inputUri": { "type": "string", "minLength": 1, "maxLength": 512 },
+          "enabled": { "type": "boolean" }
+        }
+      }
+    },
+    "streamMappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["channelId", "streamKey"],
+        "properties": {
+          "channelId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "streamKey": { "type": "string", "minLength": 1, "maxLength": 128 }
+        }
+      }
+    },
+    "videoRelay": { "$ref": "#/$defs/videoRelay" },
+    "inferenceTasks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/inferenceTask" }
+    }
+  },
+  "$defs": {
+    "videoRelay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "aiFeed", "webrtc"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "streams": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "source"],
+            "properties": {
+              "key": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "source": { "enum": ["color", "depth", "ir"] },
+              "maxFps": { "type": "integer", "minimum": 1, "maximum": 60 }
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["adapter", "topic", "format"],
+          "properties": {
+            "adapter": { "enum": ["ros", "v4l2", "sdk"] },
+            "topic": { "type": "string", "minLength": 1, "maxLength": 256 },
+            "format": { "enum": ["auto", "nv12", "bgr", "yuyv"] }
+          }
+        },
+        "frameHub": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["targetFormat", "maxLagFrames"],
+          "properties": {
+            "targetFormat": { "const": "nv12" },
+            "maxLagFrames": { "type": "integer", "minimum": 1, "maximum": 30 }
+          }
+        },
+        "webrtc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["maxSessions"],
+          "properties": {
+            "maxSessions": { "type": "integer", "minimum": 1, "maximum": 8 },
+            "idleDelaySec": { "type": "integer", "minimum": 0, "maximum": 60 },
+            "width": { "type": "integer", "minimum": 160, "maximum": 3840 },
+            "height": { "type": "integer", "minimum": 120, "maximum": 2160 },
+            "fps": { "type": "integer", "minimum": 1, "maximum": 60 },
+            "preset": { "enum": ["realtime", "balanced", "quality"] },
+            "profile": { "enum": ["low", "standard", "high"] }
+          }
+        },
+        "mjpeg": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["quality", "maxClientsPerStream"],
+          "properties": {
+            "quality": { "type": "integer", "minimum": 1, "maximum": 100 },
+            "maxClientsPerStream": { "type": "integer", "minimum": 1, "maximum": 16 }
+          }
+        },
+        "rtmp": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "streamKey": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "urlTemplate": { "type": "string", "minLength": 1, "maxLength": 512 },
+            "reconnectMaxSec": { "type": "integer", "minimum": 5, "maximum": 300 },
+            "bitrateKbps": { "type": "integer", "minimum": 200, "maximum": 8000 }
+          }
+        },
+        "aiFeed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": { "enum": ["loopback", "framebus", "disabled"] },
+            "streamKey": { "type": "string", "minLength": 1, "maxLength": 64 },
+            "portKey": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "endpoint": { "type": "string", "minLength": 16, "maxLength": 512 }
+          }
+        },
+        "mappingKeyframes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "fps", "fallback"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "fps": { "type": "number", "minimum": 0.5, "maximum": 2 },
+            "fallback": { "enum": ["event_snapshot", "disable"] }
+          }
+        }
+      }
+    },
+    "inferenceTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["taskId", "channelId", "pluginKey", "enabled"],
+      "properties": {
+        "taskId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "channelId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "pluginKey": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "enabled": { "type": "boolean" },
+        "modelRuntime": { "$ref": "#/$defs/modelRuntime" }
+      }
+    },
+    "modelRuntime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["thresholds"],
+      "properties": {
+        "primaryDisplay": { "type": "boolean" },
+        "thresholds": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 32,
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 0.95
+          }
+        },
+        "overlayOrder": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "mergePolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "associate": {
+              "type": "object",
+              "minProperties": 1,
+              "properties": {
+                "ioaThreshold": { "type": "number", "minimum": 0, "maximum": 1 }
+              },
+              "additionalProperties": {
+                "oneOf": [
+                  { "type": "string", "minLength": 1 },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["target"],
+                    "properties": {
+                      "target": { "type": "string", "minLength": 1 },
+                      "ioaThreshold": { "type": "number", "minimum": 0, "maximum": 1 }
+                    }
+                  }
+                ]
+              }
+            },
+            "unassociatedTargets": { "enum": ["show_suspected", "discard"] }
+          }
+        },
+        "eventPolicy": {
+          "oneOf": [
+            { "enum": ["aggregate", "primary_only", "all"] },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mode"],
+              "properties": {
+                "mode": { "enum": ["aggregate", "primary_only", "all"] },
+                "dedupeWindowMs": { "type": "integer", "minimum": 0, "maximum": 10000 }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

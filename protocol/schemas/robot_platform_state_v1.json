@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://airai-lab.github.io/robot_platform/schemas/robot_platform_state_v1.json",
+  "title": "Robot Platform Unmanned System State v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "device_id",
+    "kind",
+    "observed_at",
+    "source",
+    "online",
+    "safety",
+    "runtime",
+    "telemetry",
+    "video",
+    "ai",
+    "positioning",
+    "autonomy",
+    "errors"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "robot_platform.state.v1"
+    },
+    "device_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["robot_dog", "vehicle", "drone", "other"]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "online": {
+      "type": "boolean"
+    },
+    "safety": {
+      "type": "object",
+      "required": ["motion_allowed", "control_authority", "read_only_mode", "command_output_blocked", "blockers"],
+      "properties": {
+        "motion_allowed": { "type": "boolean" },
+        "control_authority": { "type": "boolean" },
+        "read_only_mode": { "type": "boolean" },
+        "command_output_blocked": { "type": "boolean" },
+        "blockers": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["backend_online", "collector_connected", "readiness"],
+      "properties": {
+        "backend_online": { "type": "boolean" },
+        "collector_connected": { "type": "boolean" },
+        "uptime_seconds": { "type": "number" },
+        "readiness": { "type": "object" }
+      }
+    },
+    "telemetry": {
+      "type": "object",
+      "required": ["connected", "data_age_ms"],
+      "properties": {
+        "connected": { "type": "boolean" },
+        "data_age_ms": { "type": ["number", "null"] },
+        "control_authority": { "type": "boolean" }
+      }
+    },
+    "video": {
+      "type": "object",
+      "required": ["online", "streams"],
+      "properties": {
+        "online": { "type": "boolean" },
+        "preferred_stream": { "type": "string" },
+        "streams": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "required": ["online"],
+      "properties": {
+        "online": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "model": { "type": "string" },
+        "mode": { "type": "string" }
+      }
+    },
+    "positioning": {
+      "type": "object",
+      "required": ["gnss", "slam"],
+      "properties": {
+        "gnss": { "type": "object" },
+        "slam": { "type": "object" }
+      }
+    },
+    "autonomy": {
+      "type": "object",
+      "required": ["enabled"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "dry_run": { "type": "boolean" },
+        "nav2_available": { "type": "boolean" }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

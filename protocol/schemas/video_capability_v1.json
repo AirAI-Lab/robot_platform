@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://airai-lab.github.io/robot_platform/schemas/video_capability_v1.json",
+  "title": "Video Relay Capability Report v1",
+  "description": "Video Relay 能力探测报告（随心跳上云）。云端按 supportedConfigSchema 生成兼容快照：不支持 v3 的设备只收 v2；硬件编码预算为 0 的设备（如 Orin Nano）必须声明软编预算。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "platform", "supportedConfigSchema", "hardwareEncoderBudget", "softwareEncoderBudget", "streams"],
+  "properties": {
+    "schema": { "const": "robot_platform.video_capability.v1" },
+    "platform": {
+      "enum": ["jetson_orin_nx", "jetson_orin_nano", "jetson_xavier", "rk3588", "rk3576", "ax620", "x86_nvidia", "generic"]
+    },
+    "decode": { "$ref": "#/$defs/backendList" },
+    "encode": { "$ref": "#/$defs/backendList" },
+    "colorConvert": { "$ref": "#/$defs/backendList" },
+    "zeroCopy": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "hardwareEncoderBudget": { "type": "integer", "minimum": 0, "maximum": 16 },
+    "softwareEncoderBudget": { "type": "integer", "minimum": 0, "maximum": 4 },
+    "supportedConfigSchema": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "integer", "minimum": 1, "maximum": 9 }
+    },
+    "maxWidth": { "type": "integer", "minimum": 320, "maximum": 7680 },
+    "maxHeight": { "type": "integer", "minimum": 240, "maximum": 4320 },
+    "maxFps": { "type": "integer", "minimum": 1, "maximum": 120 },
+    "streams": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "source"],
+        "properties": {
+          "key": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "source": { "enum": ["color", "depth", "ir"] },
+          "maxFps": { "type": "integer", "minimum": 1, "maximum": 60 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "backendList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["backend", "kind", "maxInstances"],
+        "properties": {
+          "backend": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "kind": { "enum": ["hardware", "software"] },
+          "maxInstances": { "type": "integer", "minimum": 0, "maximum": 16 }
+        }
+      }
+    }
+  }
+}

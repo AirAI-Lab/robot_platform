@@ -1,0 +1,8 @@
+{
+  "schema": "robot_platform.config_ack.v1",
+  "deviceId": "${deviceId}",
+  "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "APPLIED",
+  "appliedAt": "2026-11-18T10:00:00+08:00",
+  "restartedChannels": []
+}

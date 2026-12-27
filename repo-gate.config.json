@@ -1,0 +1,197 @@
+{
+  "repoType": "hub",
+  "terminology": {
+    "allow": [
+      {
+        "path": "docs/DOCUMENTATION-STANDARDS.md",
+        "reason": "第 6.2 节替换对照表与各节反例列以旧称作反例，属术语规范第 2.4 节第 2 条允许的位置"
+      },
+      {
+        "path": "docs/release/github-release/v1.0.0/**",
+        "reason": "已发布版本的发布页副本，历史存证不改写"
+      },
+      {
+        "path": "docs/release/github-release/v1.0.1/**",
+        "reason": "已发布版本的发布页副本，历史存证不改写"
+      },
+      {
+        "path": "docs/release/github-release/v1.0.2/**",
+        "reason": "已发布版本的发布页副本，历史存证不改写"
+      },
+      {
+        "path": "docs/release/v1.0.0-*.md",
+        "reason": "已发布版本的发布说明与打标签清单，历史存证不改写"
+      },
+      {
+        "path": "docs/release/v1.0.1-*.md",
+        "reason": "已发布版本的发布说明与打标签清单，历史存证不改写"
+      },
+      {
+        "path": "docs/release/v1.0.2-*.md",
+        "reason": "已发布版本的发布说明与打标签清单，历史存证不改写"
+      },
+      {
+        "path": "docs/STANDARDS.md",
+        "terms": [
+          "机器狗平台"
+        ],
+        "reason": "第 2.1 节命名禁令条文需点名禁用旧称（术语规范第 2.4 节第 2 条）"
+      },
+      {
+        "path": "docs/release/v1.0.3-ops-faq.md",
+        "reason": "已发布版本的发布说明与打标签清单，历史存证不改写",
+        "until": "v1.1.1"
+      },
+      {
+        "path": "docs/release/v1.0.3-compatibility-matrix.md",
+        "reason": "已发布版本的发布说明与打标签清单，历史存证不改写",
+        "until": "v1.1.1"
+      },
+      {
+        "path": "docs/release/release-acceptance-record-template.md",
+        "reason": "v1.0.3 验收记录模板，待发布收尾后统一更正术语",
+        "until": "v1.1.1"
+      }
+    ],
+    "context": [
+      {
+        "term": "机器狗平台",
+        "precededBy": "智巡安澜",
+        "reason": "带品牌的简称「智巡安澜机器狗平台」整体使用（术语规范第 2.5 节第 2 条）"
+      }
+    ],
+    "branchAllow": [
+      {
+        "path": "codex/**",
+        "reason": "既有分支按术语规范第 3.3 节第 3 条不改名，合入主干后删除"
+      }
+    ]
+  },
+  "docsSkeleton": {
+    "exempt": [],
+    "exemptMetadata": [
+      {
+        "path": "docs/manuals/01-产品概述.md",
+        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/manuals/02-快速开始.md",
+        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/manuals/03-部署指南.md",
+        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/manuals/04-开发指南.md",
+        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/manuals/05-接入协议.md",
+        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/manuals/06-验收与安全.md",
+        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/manuals/08-兼容性矩阵.md",
+        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/manuals/09-版本发布流程.md",
+        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/manuals/10-密钥轮换.md",
+        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/manuals/12-演示与验收手册.md",
+        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/manuals/14-商业GA稳定性测试基线.md",
+        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/manuals/15-能力状态与发布口径.md",
+        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/manuals/R1.4-建图操作手册.md",
+        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/manuals/13-运维FAQ与现场排障.md",
+        "reason": "存量手册缺「维护」行，随商用规范化版本补齐（文档规范第 2.3 节第 1 条、第 9 节第 13 项）",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/STANDARDS.md",
+        "reason": "存量规范的文首元数据随商用规范化版本补齐",
+        "until": "v1.1.0"
+      },
+      {
+        "path": "docs/DOCUMENT-CONTROL.md",
+        "reason": "存量规范的文首元数据随商用规范化版本补齐",
+        "until": "v1.1.0"
+      }
+    ]
+  },
+  "rootEntries": {
+    "allow": [
+      ".github",
+      ".gitignore",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "SECURITY.md",
+      "bridge",
+      "config",
+      "contracts",
+      "docs",
+      "examples",
+      "package-lock.json",
+      "package.json",
+      "profiles",
+      "protocol",
+      "qa",
+      "release",
+      "repo-gate.config.json",
+      "requirements-dev.txt",
+      "scripts",
+      "templates",
+      "tests",
+      "tools"
+    ],
+    "exempt": []
+  },
+  "largeFiles": {
+    "allow": []
+  },
+  "localPaths": {
+    "allow": []
+  },
+  "credentials": {
+    "allow": []
+  },
+  "dbExports": {
+    "allow": []
+  }
+}

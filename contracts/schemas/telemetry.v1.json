@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://airai-lab.github.io/robot_platform/contracts/schemas/telemetry.v1.json",
+  "title": "Telemetry v1（载体遥测）",
+  "description": "载体→云遥测心跳契约（topic: carrier/{carrier_id}/telemetry，QoS0，默认 30s 周期）。pose 必须携带 crs 字段：WGS84 用 lat/lon，LOCAL_SLAM/PARK_FRAME 用 x/y/z（数据架构决策：不伪造坐标体系）。QoS0 允许丢失，新鲜度由 carrier-status 与云端 last_seen 判定。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "carrier_id",
+    "carrier_type",
+    "observed_at",
+    "battery",
+    "link",
+    "heartbeat"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "telemetry.v1"
+    },
+    "carrier_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "carrier_type": { "type": "string", "enum": ["DOG", "UAV"] },
+    "observed_at": { "type": "string", "format": "date-time", "description": "观测时间（本体时钟）" },
+    "battery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level_percent", "charging"],
+      "properties": {
+        "level_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "voltage_v": { "type": "number", "minimum": 0 },
+        "current_a": { "type": "number" },
+        "charging": { "type": "boolean" },
+        "temperature_c": { "type": "number" },
+        "estimated_runtime_min": { "type": "number", "minimum": 0, "description": "预估续航（分钟；低电量回充策略输入）" }
+      }
+    },
+    "pose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["crs", "position"],
+      "properties": {
+        "crs": { "type": "string", "enum": ["WGS84", "LOCAL_SLAM", "PARK_FRAME"] },
+        "position": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+            "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "z": { "type": "number" }
+          }
+        },
+        "orientation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "yaw_deg": { "type": "number", "minimum": -180, "maximum": 180 },
+            "quaternion": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["w", "x", "y", "z"],
+              "properties": {
+                "w": { "type": "number" },
+                "x": { "type": "number" },
+                "y": { "type": "number" },
+                "z": { "type": "number" }
+              }
+            }
+          }
+        },
+        "frame_id": { "type": "string", "maxLength": 64, "description": "参考坐标系（body/odom/map，对齐 state.v1 词汇）" },
+        "positioning_source": { "type": "string", "description": "定位来源（自由字符串，词表指引非强校验）：基础词 slam/gps/rtk/fusion/odometry；模拟值统一 sim 前缀（如 sim_breadcrumb/sim_route/sim_od_nav/sim_actor，与 video-frame-pose.v1 词表口径一致）；允许下划线限定变体；消费方必须容忍未知取值，新词汇稳定后在本词表登记（词表口径增补，2026-12-22 确认）" }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cloud_connected"],
+      "properties": {
+        "cloud_connected": { "type": "boolean" },
+        "latency_ms": { "type": "number", "minimum": 0 },
+        "rssi_dbm": { "type": "number" },
+        "transport": { "type": "string", "description": "链路类型（mqtt_over_wifi / mqtt_over_lte / local_only）" }
+      }
+    },
+    "heartbeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sequence", "uptime_seconds"],
+      "properties": {
+        "sequence": { "type": "integer", "minimum": 0 },
+        "uptime_seconds": { "type": "number", "minimum": 0 },
+        "runtime_version": { "type": "string", "maxLength": 64 },
+        "site_id": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "extras": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "载体特有遥测扩展（关节温度/里程/任务计数等；不进标准字段，稳定后走 v1.x 升格）"
+    }
+  }
+}

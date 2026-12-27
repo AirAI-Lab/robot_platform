@@ -1,0 +1,19 @@
+{
+  "schema": "robot_platform.video_capability.v1",
+  "platform": "jetson_orin_nx",
+  "decode": [{ "backend": "nvv4l2dec", "kind": "hardware", "maxInstances": 4 }],
+  "encode": [{ "backend": "nvv4l2h264enc", "kind": "hardware", "maxInstances": 2 }],
+  "colorConvert": [{ "backend": "cuda", "kind": "hardware", "maxInstances": 8 }],
+  "zeroCopy": ["nvmm", "eglimage", "fd"],
+  "hardwareEncoderBudget": 2,
+  "softwareEncoderBudget": 1,
+  "supportedConfigSchema": [2, 3],
+  "maxWidth": 3840,
+  "maxHeight": 2160,
+  "maxFps": 60,
+  "streams": [
+    { "key": "frontColor", "source": "color", "maxFps": 30 },
+    { "key": "frontDepth", "source": "depth", "maxFps": 30 },
+    { "key": "frontIr", "source": "ir", "maxFps": 30 }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://airai-lab.github.io/robot_platform/contracts/drafts/heartbeat-ack-local-fallback.v1.json",
+  "title": "HeartbeatAckLocalFallback v1（心跳回执可选对象 localFallback，草案）",
+  "description": "边缘推理设备心跳回执（主题 edge_cloud/{device_id}/config/heartbeat_ack）顶层可选对象 localFallback 的局部契约草案。仅当设备处于本地兜底模式且设备配置开启上报时携带；其余情况不携带，回执字节与现行一致。描述的是「设备当前运行的主配置来自哪里、多久没有得到云端确认」，不含取流地址、令牌或凭据。本文件只是回执中一个对象的局部 Schema，不代表完整回执契约；完整回执 Schema 待以真机样本为基准另行冻结。来源：edge_infer 设计文档 docs/design/cloud-derived-local-fallback.md 第 11 节（整理日期 2026-12-23）。\n本文件同时登记心跳回执顶层可选字段 agent_version（字符串，边缘框架版本号；边缘每次回执携带，平台据此刷新设备详情「边缘框架版本」），为加性修订、向后兼容（旧版边缘不带该字段时平台行为不变）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "confirmAgeSeconds",
+    "stale"
+  ],
+  "properties": {
+    "source": {
+      "type": "string",
+      "enum": [
+        "derived",
+        "manual",
+        "legacy"
+      ],
+      "description": "本地兜底主配置的来源。derived=按云端最近一次成功应用的配置续跑；manual=手工维护的本地配置文件；legacy=旧版本地配置文件。取进入本地模式时的选择结果，此后在本地模式期间不变"
+    },
+    "configVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "仅 derived 携带：正在运行的配置对应的云端配置版本"
+    },
+    "applyStatus": {
+      "type": "string",
+      "enum": [
+        "APPLIED",
+        "PARTIAL"
+      ],
+      "description": "仅 derived 携带：该版本配置落地时的应用结果。APPLIED=全部任务应用成功；PARTIAL=部分任务未能应用"
+    },
+    "confirmAgeSeconds": {
+      "type": "integer",
+      "minimum": -1,
+      "description": "距离最近一次云端确认的秒数，按设备本地时钟实时计算；未知时为 -1（手工基线没有确认时间，或设备重启后尚未对时）"
+    },
+    "stale": {
+      "type": "boolean",
+      "description": "是否已超过设备配置的过期阈值（缺省 72 小时）。年龄未知时恒为 false"
+    },
+    "agent_version": {
+      "type": "string",
+      "description": "边缘推理框架版本号（如 v1.0.3）。边缘每次心跳回执携带；平台据此刷新设备详情「边缘框架版本」。旧版边缘不带该字段时平台行为不变"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "derived"
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "required": [
+          "configVersion",
+          "applyStatus"
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "configVersion"
+              ]
+            },
+            {
+              "required": [
+                "applyStatus"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "source": "derived",
+      "configVersion": "rev-91e6d3a32457-1797733166",
+      "applyStatus": "APPLIED",
+      "confirmAgeSeconds": 937,
+      "stale": false
+    },
+    {
+      "source": "manual",
+      "confirmAgeSeconds": -1,
+      "stale": false
+    }
+  ]
+}

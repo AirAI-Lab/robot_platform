@@ -1,0 +1,28 @@
+{
+  "schema_version": "obstacle-event.v1",
+  "carrier_id": "robotdog_edge_001",
+  "carrier_type": "DOG",
+  "detected_at": "2026-12-27T10:00:00.000Z",
+  "position": {
+    "crs": "LOCAL_SLAM",
+    "x": 1.2,
+    "y": 0.3,
+    "z": 0
+  },
+  "zone_id": "zone-001",
+  "sequence": 4,
+  "event_id": "obs_018fd5a1b2c04_9f3e2d1c0b9a8f74",
+  "level": 3,
+  "source": "fusion",
+  "obstacle": {
+    "type": "dynamic",
+    "height_m": 1.1,
+    "distance_m": 1,
+    "width_m": 0.5,
+    "confidence": 0.88,
+    "tracking_id": "track-0007"
+  },
+  "action_taken": "reroute",
+  "speed_before_mps": 0.8,
+  "speed_after_mps": 0
+}

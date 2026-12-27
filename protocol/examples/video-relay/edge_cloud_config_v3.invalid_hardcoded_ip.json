@@ -1,0 +1,27 @@
+{
+  "action": "replace_cloud_config",
+  "mode": "cloud",
+  "version": "3333333333333333333333333333333333333333333333333333333333333333",
+  "issuedBy": "device-admin",
+  "reason": "no-literal-ip-test",
+  "config": {
+    "schemaVersion": 3,
+    "deviceId": "${deviceId}",
+    "videoRelay": {
+      "enabled": true,
+      "streams": [{ "key": "frontColor", "source": "color" }],
+      "aiFeed": { "mode": "loopback", "streamKey": "frontColor" },
+      "webrtc": { "maxSessions": 1, "idleDelaySec": 5 },
+      "rtmp": { "enabled": true, "streamKey": "frontColor", "urlTemplate": "rtmp://192.0.2.10:1935/stream/frontColor" }
+    },
+    "inferenceTasks": [
+      {
+        "taskId": "task-c",
+        "channelId": "frontColor",
+        "pluginKey": "instance_seg",
+        "enabled": true,
+        "modelRuntime": { "primaryDisplay": true, "thresholds": { "person": 0.25 } }
+      }
+    ]
+  }
+}

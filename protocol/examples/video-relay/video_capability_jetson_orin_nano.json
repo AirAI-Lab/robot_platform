@@ -1,0 +1,17 @@
+{
+  "schema": "robot_platform.video_capability.v1",
+  "platform": "jetson_orin_nano",
+  "decode": [{ "backend": "h264_nvv4l2dec", "kind": "hardware", "maxInstances": 4 }],
+  "encode": [{ "backend": "x264", "kind": "software", "maxInstances": 1 }],
+  "colorConvert": [{ "backend": "cuda", "kind": "hardware", "maxInstances": 8 }],
+  "zeroCopy": ["nvmm-read", "eglimage"],
+  "hardwareEncoderBudget": 0,
+  "softwareEncoderBudget": 1,
+  "supportedConfigSchema": [2, 3],
+  "maxWidth": 1920,
+  "maxHeight": 1080,
+  "maxFps": 30,
+  "streams": [
+    { "key": "frontColor", "source": "color", "maxFps": 30 }
+  ]
+}

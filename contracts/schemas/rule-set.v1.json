@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://airai-lab.github.io/robot_platform/contracts/schemas/rule-set.v1.json",
+  "title": "RuleSet v1（站点规则集下发）",
+  "description": "spatial_platform → edge_agent 的站点规则集下发契约（topic: site/{site_id}/rule_set，QoS1，retained）。规则集整体替换，不做单条增量；sha256 为规则集规范化 JSON 的 SHA-256；rules 允许为空数组，语义=清空本地规则。edge_agent 应用成功后向 site/{site_id}/rule_set/ack 发布回执。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "site_id",
+    "rule_set_id",
+    "version",
+    "issued_at",
+    "sha256",
+    "rules"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "rule-set.v1"
+    },
+    "site_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "rule_set_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$",
+      "description": "规则集规范化 JSON 的 SHA-256（小写或大写十六进制，64 位）"
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "patterns", "min_confidence", "severity"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "patterns": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "min_confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low"]
+          },
+          "suppress": {
+            "type": "boolean",
+            "default": false
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    }
+  }
+}

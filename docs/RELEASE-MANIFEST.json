@@ -1,0 +1,67 @@
+{
+  "suite_version": "V1.1",
+  "generated_at": "2026-12-06",
+  "description": "V1.1 - deep rebuild (v1.4 detail + V1.0 governance)",
+  "files": {
+    "PLAN.md": {
+      "size": 91398,
+      "sha256": "83b03dba7a33c8e7439e3efacd00e54f99ac601f79d4808b7cd86794e417f7b2"
+    },
+    "plan-facts.yaml": {
+      "size": 24344,
+      "sha256": "a17fccc7ffe1f467020e7bb23712349859f6fe3b33482129926506903af80068"
+    },
+    "software-team-execution-plan.md": {
+      "size": 78145,
+      "sha256": "c011ad52def9c3f4c1c14df56d6e2de0536ea166af81a18fb5992abe69d5ed1d"
+    },
+    "hardware-team-execution-plan.md": {
+      "size": 116994,
+      "sha256": "050699aef4aae00c7a40666c24d8fe65ef9e6c5e9e29955f3b488c96914a146b"
+    },
+    "algorithm-team-execution-plan.md": {
+      "size": 64520,
+      "sha256": "81d1d7512f383de8abbeeed0c2531d09909c39a02b3b9190e8add6adaac2a9f2"
+    },
+    "MARKET-AND-COMPETITION.md": {
+      "size": 5842,
+      "sha256": "7669a99f64b20869d006c7a6bca3806aa1595bed4ca3ecf4078c0472489b71bb"
+    },
+    "ACCEPTANCE-TEST-CATALOG.md": {
+      "size": 7704,
+      "sha256": "a01524730abe30cc8388dcb0b0c0783b51d489c21dcc32b72c3ddf8984294dd6"
+    },
+    "FINANCIAL-MODEL.md": {
+      "size": 5650,
+      "sha256": "60457978a47715bfab59218d005f86cb2a033871be15c0491bf10ce5539b95ba"
+    },
+    "STANDARDS.md": {
+      "size": 26296,
+      "sha256": "39ef7767841abd125d5fc9ae7fd65c13740c3c463078b37f44cf21b7fad4026e"
+    },
+    "DOCUMENT-CONTROL.md": {
+      "size": 6887,
+      "sha256": "2f10dbae3a06d6eb28cc131e2947656567e5731d1be63571a50e43114f59fa98"
+    },
+    "README.md": {
+      "size": 5054,
+      "sha256": "04dd877b47d3f41c7cf78885548029624df4c2de645f780f48113c61525d0d5a"
+    },
+    "adr/ADR-000-template.md": {
+      "size": 650,
+      "sha256": "727551407c28c07420e8aa50fd951e890f7337294d38131c9e39a85d2e1b4a46"
+    },
+    "adr/ADR-001-commercial-wedge.md": {
+      "size": 1991,
+      "sha256": "883209fcccd8a38a6a607b66e24fbc7ec2cbd4ae9dc06a3c841d296a74675b50"
+    },
+    "adr/ADR-002-safety-boundary.md": {
+      "size": 1843,
+      "sha256": "034b4ce331e69338f40d873d150ce254440e0d3394dc757be811b2c8f119b460"
+    },
+    "adr/ADR-003-hardware-platform.md": {
+      "size": 1959,
+      "sha256": "9464b67a2cdf265b6cd2b1a952010e6d5c4b41f143569b8974b86b557f75b1b1"
+    }
+  }
+}

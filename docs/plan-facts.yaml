@@ -1,0 +1,632 @@
+# 单一事实源：本套件内所有正式指标、编号和规划数值以此文件为准。
+# 文档版本：V1.4 | 套件版本：V1.2 | 发布日期：2026-12-26
+# 修改规则：指标/时间/岗位/硬件事实先改本文件，再同步PLAN、团队计划与验收目录。
+# 公开副本说明：定价、付款条款、收入与利润目标、成本与融资规划不随本仓公开，相关区块已移除；完整版见档案仓。
+# V1.3（2026-12-26）：按 v1.0.3 十仓发布终态复核——仓库拓扑改为十仓正式仓库、代码资产状态改为已发布、补发布验证事件；指标、预算、时间、岗位与硬件数值未改动。
+# V1.4（2026-12-26）：按 v1.1.0 已确认范围复核——开发机口径更正为「开发与演示一体机（与站点服务器同机）」（原表述为站点服务器本机）；指标、预算、时间、岗位与硬件数值未改动。
+
+meta:
+  document_id: FACTS-001
+  document_version: "V1.4"
+  suite_version: "V1.2"
+  release_date: "2026-12-26"
+  timezone: "Asia/Shanghai"
+  status: "approved-baseline"
+  source_of_truth_for: [metrics, stage_dates, staffing, hardware, identifiers]
+
+# 现实基线字段（V1.2 新增，2026-12-17 用户裁决回灌；来源=《产品理解与资产基线》V1.0 三轮审计）
+reality:
+  repo_topology:
+    active_repos: 10
+    list: [robot_platform, spatial_platform, carrier-core, robotdog_runtime, uav_runtime, edge_infer, edge_agent, robotdog-inspection, edge_hw, ZLMediaKit]
+    terminating: []
+    planning: []
+    external_transition: [合作方平台]
+    release_state: "十仓均已打 v1.0.3 附注标签并各建发布页（2026-12-25 至 2026-12-26）；有变更仓为 robot_platform、spatial_platform、robotdog_runtime、edge_infer，其余六仓仅版本对齐；无终止中或规划中的仓库"
+    tag_commits:
+      robot_platform: "7c2b276"
+      spatial_platform: "3d0e5f0"
+      robotdog_runtime: "ccc0c34"
+      uav_runtime: "7fa0bce"
+      edge_infer: "7e86fd7"
+      edge_agent: "1c1a24d"
+      carrier-core: "d84bdcc"
+      robotdog-inspection: "5a49a78"
+      edge_hw: "7de6c60"
+      ZLMediaKit: "3d67d52（发布分支 release/2026.06.14-5f11d3b）"
+    authority_docs:
+      - "docs/architecture/空地协同系统总体架构设计.md (V1.1)"
+      - "docs/repository-relationship.md (V4.2)"
+  edge_agent:
+    status: "已随 v1.0.3 发布（站点自治智能体，标签指向提交 1c1a24d，仅版本对齐；随空间智能平台部署于站点服务器）"
+    role: "站点自治智能体：工单引擎+对象台账+认知决策+断网自治（闭环面，非管理面重建）"
+    stack: "Go + PostgreSQL/PostGIS"
+    first_batch: "E1 工单+台账（与 B2 并行）"
+  organization:
+    mode: "分组保障（用户裁决 2026-12-17）"
+    groups:
+      # 分组名称以《AI研发协作智能体组织与治理方案》§2.6 现行为准（括号内为旧名）；人数区间为编制层数值，未按 v1.0.3 复核改动。
+      - {name: 平台组（原平台与数据组）, humans: "3-5", roles: [云端-DevCloud, 边缘-DevEdge, QA, UX]}
+      - {name: 载体组（原载体与现场组）, humans: "3-5", roles: [机器狗-DevDog, 无人机-DevUAV, Ops, QA]}
+      - {name: 感知组（原算法与感知组）, humans: "3-5", roles: [推理-DevInfer, 机器狗-DevDog协作, QA]}
+      - {name: 治理组（原治理横切）, humans: "1-2", roles: [产品-Product, 架构-Architect, 审计-Auditor, 文档-Docs, 安全-Security]}
+    rule: "组内人类<3人时对应批次降级单载体推进；智能体不计入编制；13FTE保留为扩充后情景"
+    agent_roles_total: 13
+  validation_events:
+    - {id: VAL-2026-11-TRACK2, name: "揭榜挂帅赛道二（园区智慧巡检）", evidence: "真机实飞+云端推理+官方报告导出", grade: "国家级赛事验证"}
+    - {id: VAL-2026-12-DOGREQ, name: "机器狗客户需求清单", evidence: "delivery/robotdog-customer-requirements-analysis.md 7条需求", grade: "客户需求验证"}
+    - {id: VAL-2026-12-V103, name: "十仓 v1.0.3 正式发布", evidence: "十仓附注标签与发布页（2026-12-25 至 12-26）；机器狗真机项（零位移任务复验、最小位移冒烟、真实断电 / 上电、电量显示）闭环；空地协同巡检模拟闭环", grade: "发布验证"}
+  hardware_actual:
+    edge_main: "边缘计算盒 Jetson Orin (JetPack 6.2.1, Ubuntu 22.04) 主力"
+    edge_backup: "机器狗载体盒（已淘汰备用）"
+    dev_machine: "开发与演示一体机（与站点服务器同机；Win+WSL+Docker，RTX 5060Ti）"  # 2026-12-26 按 v1.1.0 已确认范围更正（原表述为站点服务器本机）
+    server_future: "战99（无GPU，airslab.me 公网）"
+    dock: "DJI 机场3（Cloud API 2）"
+    robot_body: "璇玑四足机器狗 + Gemini 335 双目"
+
+product:
+  id: PROD-001
+  name: "园区边缘空间智能事件闭环系统"
+  system_name: "空地协同边缘自主决策智能体系统"
+  short_name: "边缘空间智能系统"
+  first_customer_segment: "园区运营单位/园区业主"
+  validation_scene: "校园可控区域"
+  first_workflow:
+    - "事件发现"
+    - "空间定位"
+    - "规则分级"
+    - "工单派发"
+    - "人工处置"
+    - "证据归档"
+    - "报告与复盘"
+  architecture: "载体本体安全控制层—站点自治智能体—空间智能平台"
+  delivery_packages:
+    - id: PKG-BASE
+      name: "基础边缘事件闭环系统"
+      cloud_required: false
+    - id: PKG-AIRGROUND
+      name: "空地协同复核扩展包"
+      cloud_required: false
+      requires_odd_and_human_authorization: true
+    - id: PKG-PLATFORM
+      name: "多站点空间智能管理平台"
+      cloud_required: true
+      optional: true
+
+commercial:
+  customer_focus:
+    beachhead: "园区运营单位/园区业主"
+    later_segments: ["工业园区", "校园", "管廊", "燃气", "市政部件", "街道/城管"]
+    rule: "后续行业须独立验证购买主体、预算、责任边界、规则和验收口径"
+  # 定价、付款条款、收入、付费客户与利润目标不随本仓公开。
+
+stages:
+  - id: STG-0
+    name: "校园技术验证"
+    start: "2026-12-04"
+    end: "2027-03-26"
+    autonomy_target: AUT-L1
+    plan: "W1-W12研发与集成；W13-W15稳定性、缺陷关闭和正式验收"
+  - id: STG-1
+    name: "园区商业验证"
+    start: "2027-04-01"
+    end: "2027-09-30"
+    autonomy_target: AUT-L1
+  - id: STG-2
+    name: "产品化"
+    start: "2027-10-01"
+    end: "2028-06-30"
+    autonomy_target: AUT-L2
+  - id: STG-3
+    name: "规模化与国产化"
+    start: "2028-07-01"
+    end: "2029-06-30"
+    autonomy_target: AUT-L2
+  - id: STG-4
+    name: "多站点与多载体协同"
+    start: "2029-07-01"
+    end: "2030-12-31"
+    autonomy_target: AUT-L3
+  - id: STG-5
+    name: "生态扩展"
+    start: "2031-01-01"
+    end: "2031-12-31"
+    autonomy_target: AUT-L3
+
+metrics:
+  - id: MET-OBJ
+    name: "有效对象台账规模"
+    stage: STG-0
+    target: ">=245"
+    definition: "具有唯一ID、类别、空间位置、所属区域和必填字段的有效对象记录"
+    evidence: "台账导出、字段完整率报告、抽样核查记录"
+  - id: MET-DATA
+    name: "两期采集数据量"
+    stage: STG-0
+    target: "两期数据，每期>=1000帧"
+    definition: "两个不同时间窗口采集；训练/验证按时间或地点隔离，排除近重复帧泄漏"
+    evidence: "采集清单、时间戳、数据集划分脚本和hash清单"
+  - id: MET-MAP
+    name: "检测精度"
+    stage: STG-0
+    target: "mAP@0.5>=0.75"
+    report_also: ["AP50:95", "per_class_precision", "per_class_recall", "hard_case_metrics"]
+    definition: "固定数据集、固定类别、固定评测脚本和阈值；报告置信区间或重复实验波动"
+    evidence: "模型版本、评测配置、逐类结果和混淆矩阵"
+  - id: MET-PROJ-FIXED
+    name: "固定相机地面投影误差"
+    stage: STG-0
+    target: "P95<=3m"
+    definition: "使用独立测量的地面真值点；报告样本量、区域、相机高度/角度和异常值处理"
+    evidence: "标定文件、真值点清单、误差分布和P50/P95"
+  - id: MET-PROJ-MOBILE
+    name: "移动载体空间定位误差"
+    stage: STG-0
+    target: "单独建立测试，不与固定相机投影合并"
+    definition: "按室内/室外、RTK固定解/浮点解/VSLAM/UWB等定位模式分层统计"
+    evidence: "轨迹真值、定位质量标签、误差分布"
+  - id: MET-LAT-EVENT
+    name: "事件持久化延迟"
+    stage: STG-0
+    target: "P95<=3s"
+    definition: "从视频帧时间戳到本地事件持久化；记录端到端链路和负载配置"
+    evidence: "端到端时间戳日志、P50/P95/P99"
+  - id: MET-LAT-WO
+    name: "工单创建延迟"
+    stage: STG-0
+    target: "P99<=5s"
+    definition: "从事件确认到本地工单持久化；不含外部短信/IM网络延迟"
+    evidence: "服务日志和压测报告"
+  - id: MET-NET
+    name: "断网自治"
+    stage: STG-0
+    target: "24h关键事件零丢失"
+    design_capacity: "72h压力/容量演练"
+    definition: "断公网/断平台时本地闭环持续运行；本地通知与公网通知分开测"
+    evidence: "断网记录、事件队列、持久化核对、恢复同步报告"
+  - id: MET-CROSS
+    name: "跨载体复核演示"
+    stage: STG-0
+    target: ">=1次真实载体参与"
+    definition: "人工授权、ODD检查、命令签名、命令有效期、设备健康检查、ACK和证据归档齐全"
+    evidence: "现场视频、命令/回执日志、事件证据包和安全检查单"
+  - id: MET-RPT
+    name: "标准日报生成时间"
+    stage: STG-0
+    target: "<=10s"
+    definition: "固定数据量、固定报表模板和固定设备配置下测量"
+    evidence: "报表任务日志和输出文件"
+  - id: MET-EVIDENCE
+    name: "证据必填字段完整率"
+    stage: STG-0
+    target: "100%"
+    definition: "先冻结必填字段清单和统计分母；每条验收事件必填字段均存在且可读取"
+    evidence: "证据Schema校验报告、抽样审计"
+  - id: MET-CH
+    name: "视频分析通道数"
+    stage_targets:
+      STG-0: "4-6路正式验收；8路压力测试"
+      STG-1: "16路标准产品目标"
+      STG-2: "24-32路需指定硬件SKU和模型负载"
+      STG-3: "32-64路高容量目标，须经T2000/AGX等平台实测"
+    definition: "通道数必须绑定分辨率、编码、模型组合、推理帧率和热环境"
+  - id: MET-FPS
+    name: "视频分析帧率"
+    target: "每路业务分析>=10FPS；单路内部管线工程目标>=25FPS"
+    definition: "解码、检测、跟踪、空间和业务全链路分别计时；单路模型FPS不得替代多路业务FPS"
+  - id: MET-REPORT-AVAIL
+    name: "管理台月可用性"
+    stage: STG-1
+    target: ">=99.5%"
+    definition: "排除经双方确认的计划维护窗口；报告故障分母和可用性计算方式"
+  - id: MET-DEPLOY
+    name: "16路标准部署时间"
+    stage: STG-1
+    target: "<=2个工作日"
+    definition: "从设备到场且现场条件满足开始，至通过部署检查表；客户网络准备时间单独记录"
+  - id: MET-CPU
+    name: "Orin NX Super CPU占用"
+    stage: STG-0
+    target: "固定负载配置下工程目标<=76%"
+    definition: "记录CPU/GPU/NPU/内存/温度/功耗；不是跨硬件通用指标"
+  - id: MET-CALIB
+    name: "相机标定重投影误差"
+    stage: STG-0
+    target: "工程目标<0.5像素"
+    definition: "按相机、分辨率和标定板条件报告"
+
+hardware:
+  - id: HW-NX
+    name: "Jetson Orin NX Super 16GB"
+    role: "当前验证基线"
+    status: "可作为当前开发与测试基线"
+  - id: HW-T2000
+    name: "NVIDIA Jetson Thor T2000"
+    role: "2027Q1重点评估平台"
+    announced: "2026-07-15"
+    availability_plan: "2027-Q1"
+    official_announced_specs: "400 FP4 TFLOPS, 16GB memory"
+    caveat: "T2000是模组；FP4 TFLOPS不能直接换算为INT8 TOPS；样品到手后必须实测"
+    source: "https://blogs.nvidia.com/blog/jetson-thor-robotics-edge-ai-agent/"
+  - id: HW-AGX
+    name: "Jetson AGX Thor/AGX级平台"
+    role: "高算力备选和对照平台"
+    status: "按功耗、成本、散热和实际工作负载评估"
+  - id: HW-NANO
+    name: "Jetson Orin Nano Super"
+    role: "无人机载荷候选平台"
+    status: "按载荷、功耗和接口验证"
+  - id: HW-X86
+    name: "x86服务器+GPU"
+    role: "训练、仿真和非实时平台服务"
+  - id: HW-DOMESTIC-PRIMARY
+    name: "国产芯片主评估候选（暂定AX650N）"
+    role: "国产化推理后端适配"
+    status: "须以算子覆盖、量化精度、功耗和供应链评测确认"
+  - id: HW-DOMESTIC-BACKUP
+    name: "国产芯片备选（暂定昇腾Atlas 200I A2）"
+    role: "国产化备选评估"
+    status: "按客户/采购要求和主候选评测结果决定投入"
+  - id: HW-DOMESTIC-DEFERRED
+    name: "RK3588"
+    role: "后续按客户需求评估"
+    status: "不与主候选并行作为同优先级主线"
+
+compute_budget:
+  baseline: "Jetson Orin NX Super 16GB"
+  status: "初始规划预算，须以完整工作负载实测校准"
+  resident_memory_2027: "约4.9GB（原计划估算）"
+  resident_memory_2028: "约6.0GB（原计划估算）"
+  vlm: "事件触发按需加载；峰值内存、延迟和温度须实测"
+  cpu_target: "固定配置下工程目标<=76%"
+
+# 财务区块（人力成本、运营成本、首期预算与融资规划）不随本仓公开。
+
+staffing:
+  current_core_team_headcount: 6
+  note: "当前核心团队人数不等于FTE；按岗位实际投入折算。FTE目标不受当前人力上限约束。"
+  fte_targets: {2027: 13, 2028: 15, 2029: 18, 2030: 22, 2031: 28}
+  role_families:
+    management_product_commercial: [CEO, CTO, Product, CFO, PMO, BD-CS]
+    software: [S1, S2, S3, S4, S5, S6, S7, S8]
+    hardware: [H1, H2, H3]
+    algorithm: [A1, A2, A3, A4]
+    quality_delivery: [T1, D1]
+
+autonomy:
+  levels:
+    - id: AUT-L0
+      name: "被动感知"
+      system_decision: "录像、检测或告警，无业务闭环"
+      human_role: "全人工"
+    - id: AUT-L1
+      name: "事件闭环"
+      target_year: 2027
+      system_decision: "自动发现、定位、分级和工单生成；处置由人执行"
+      human_role: "处置执行者"
+    - id: AUT-L2
+      name: "决策辅助"
+      target_year: 2028
+      system_decision: "系统提出建议和复核任务；受控低风险任务可经授权执行"
+      human_role: "批准者/监督者"
+    - id: AUT-L3
+      name: "条件自主"
+      target_year: 2029
+      system_decision: "限定ODD内任务分配、调度、异常降级和审计"
+      human_role: "监督与例外接管"
+      odd_required: true
+    - id: AUT-L4
+      name: "高度自主"
+      target_year: "2031+探索"
+      system_decision: "ODD拓展与异常自处理能力研究"
+      human_role: "结果审计者"
+    - id: AUT-L5
+      name: "完全自主"
+      target_year: null
+      system_decision: "无ODD限制的城市级完全自主愿景"
+      human_role: "不定义为产品承诺"
+      commitment: false
+
+safety:
+  carrier_native_controller_must_own:
+    - "急停"
+    - "碰撞保护/避障"
+    - "速度和运动边界"
+    - "地理围栏"
+    - "无人机返航"
+    - "失联保护"
+  edge_agent_may:
+    - "事件判断"
+    - "任务建议"
+    - "授权范围内的高层任务调度"
+  adapter_must_check:
+    - "命令签名"
+    - "ODD标签与白名单"
+    - "设备健康状态"
+    - "命令有效期"
+    - "权限与幂等键"
+  prohibited_agent_actions:
+    - "修改ODD或安全政策"
+    - "向载体发出未授权运动命令"
+    - "生产环境直接部署"
+    - "访问密钥或客户秘密"
+    - "向客户承诺价格、日期或SLA"
+
+research:
+  propositions:
+    - id: RES-P01
+      name: "可信边缘多模态时空感知与空间锚定"
+    - id: RES-P02
+      name: "园区/城市对象级长时序记忆与变化理解"
+    - id: RES-P03
+      name: "数据不出域的异构多智能体协同感知"
+    - id: RES-P04
+      name: "治理知识驱动的边缘可解释推理"
+    - id: RES-P05
+      name: "多域空间记忆与数据治理"
+      type: "cross-cutting"
+    - id: RES-P06
+      name: "可信治理智能体评测与安全审计"
+      type: "cross-cutting"
+  algorithm_mapping:
+    - algorithm_id: ALG-P01
+      name: "空间锚定与不确定性量化"
+      research_id: RES-P01
+    - algorithm_id: ALG-P02
+      name: "VSLAM与实时语义建图"
+      research_id: RES-P01
+      relation: "空间框架支撑，不与RES-P02同号等同"
+    - algorithm_id: ALG-P03
+      name: "空间规则与事件生成"
+      research_id: RES-P04
+    - algorithm_id: ALG-P04
+      name: "空地协同空间共享"
+      research_id: RES-P03
+    - algorithm_id: ALG-P05
+      name: "长期对象记忆与变化理解"
+      research_id: RES-P02
+
+identifiers:
+  product: PROD-001
+  stages: [STG-0, STG-1, STG-2, STG-3, STG-4, STG-5]
+  metrics: [MET-OBJ, MET-DATA, MET-MAP, MET-PROJ-FIXED, MET-PROJ-MOBILE, MET-LAT-EVENT, MET-LAT-WO, MET-NET, MET-CROSS, MET-RPT, MET-EVIDENCE, MET-CH, MET-FPS, MET-REPORT-AVAIL, MET-DEPLOY, MET-CPU, MET-CALIB]
+  research: [RES-P01, RES-P02, RES-P03, RES-P04, RES-P05, RES-P06]
+  algorithm: [ALG-P01, ALG-P02, ALG-P03, ALG-P04, ALG-P05]
+  software_roles: [S1, S2, S3, S4, S5, S6, S7, S8]
+  hardware_roles: [H1, H2, H3]
+  algorithm_roles: [A1, A2, A3, A4]
+  quality_delivery_roles: [T1, D1]
+
+code_assets:
+  # 状态口径（V1.3）：十个正式仓库均已随 v1.0.3 发布；标签指向的提交见 reality.repo_topology.tag_commits。
+  - id: CODE-HUB
+    repository: "robot_platform"
+    product_name: "无人系统契约中枢"
+    role: "L0 契约：Schema、主题表、架构决策记录、验收门禁与仓库门禁工具（纯文档与工具，无运行时）"
+    status: "已随 v1.0.3 发布（有变更仓；不部署）"
+  - id: CODE-SPATIAL
+    repository: "spatial_platform"
+    previous_name: "edge_infer_cloud"
+    product_name: "空间智能平台"
+    role: "云端唯一管理面：巡检中心、告警、报告、视频墙、设备、模型工厂与多站点管理"
+    status: "已随 v1.0.3 发布（有变更仓；部署于站点服务器）"
+  - id: CODE-CARRIER
+    repository: "robotdog_runtime"
+    previous_name: "robot_dog"
+    product_name: "机器狗载体平台"
+    role: "载体安全网关与命令执行端、巡检执行器、现场驾驶舱、遥测采集与 SLAM 建图"
+    status: "已随 v1.0.3 发布（有变更仓；部署于边缘计算盒）"
+  - id: CODE-EDGE
+    repository: "edge_infer"
+    product_name: "边缘推理框架"
+    role: "C++边缘感知实时轨、视频解码和推理调度"
+    status: "已随 v1.0.3 发布（有变更仓；部署于边缘计算盒）"
+  - id: CODE-AGENT
+    repository: "edge_agent"
+    product_name: "站点自治智能体"
+    role: "部署在站点服务器的业务执行体：工单生命周期、对象台账、事件消费与断网本地闭环"
+    status: "已随 v1.0.3 发布（仅版本对齐；随空间智能平台部署于站点服务器）"
+  - id: CODE-UAV
+    repository: "uav_runtime"
+    product_name: "无人机载体平台"
+    role: "无人机载体的接入运行时（模拟与机场接入）；无人机真机未到货，全流程以模拟链路验证"
+    status: "已随 v1.0.3 发布（仅版本对齐；随空间智能平台部署于站点服务器）"
+  - id: CODE-INSPECTION
+    repository: "robotdog-inspection"
+    product_name: "机器狗巡检业务模块"
+    role: "按需部署的机器狗巡检业务模块（巡检管理面归空间智能平台）"
+    status: "已随 v1.0.3 发布（仅版本对齐；当前未部署）"
+  - id: CODE-KERNEL
+    repository: "carrier-core"
+    product_name: "载体内核库"
+    role: "载体共用内核包（protocol / backend 框架 / video_relay C++），由载体平台按版本标签消费"
+    status: "已随 v1.0.3 发布（仅版本对齐，协议包版本 0.1.0 不变；不单独部署，由机器狗载体平台按版本标签消费）"
+  - id: CODE-EDGEHW
+    repository: "edge_hw"
+    product_name: "硬件资料库"
+    role: "硬件资料库（载板设计、BSP 与固件适配、物料清单、认证与供应链）；机械臂、云台相机、充电桩的采购与对应功能暂停"
+    status: "已随 v1.0.3 发布（仅版本对齐；不部署）"
+  - id: CODE-ZLM
+    repository: "ZLMediaKit"
+    product_name: "流媒体引擎定制分支"
+    role: "上游流媒体引擎基线的发布分支，只作发布门面（不改源码、不构建）"
+    status: "已随 v1.0.3 发布（仅版本对齐；不构建）"
+
+# ===== 工程指标基线（engineering_metrics）=====
+# 1. 定位：内部工程目标与分项证据口径，用于工程诊断、质量基线和放行辅助材料；
+#    不构成九项正式验收门（metrics区块）的替代或新增放行门，也不得作为对外SLA/合同承诺。
+# 2. 编号：ENG-*为工程指标ID；验收目录中ENG-01~ENG-15为工程测试项编号，两者含义不同，不得混用。
+# 3. 阶段0放行仍以九项正式门为唯一依据；本区块指标未达标时进入缺陷清单、偏差评审与下阶段改进计划。
+# 4. 修改规则与metrics一致：先改本文件，再同步团队计划、验收目录和测试脚本。
+
+engineering_metrics:
+  - id: ENG-INT8
+    name: "INT8量化精度损失"
+    category: algorithm
+    target: "<=2%（mAP@0.5相对FP16基线）"
+    scope: "STG-0"
+    condition: "同一检测模型、同一冻结评测集与推理阈值；TensorRT INT8引擎与FP16引擎在Orin NX Super同一部署环境实测"
+    owner: "A1"
+    definition: "INT8引擎相对FP16基线在同一评测集上的mAP@0.5相对下降幅度；逐类精度变化与推理速度收益同报"
+    evidence_type: "自动化精度回归报告（FP16/INT8对照、模型与引擎hash）"
+    commitment: "internal-only"
+  - id: ENG-MOTA
+    name: "多目标跟踪精度"
+    category: algorithm
+    target: "STG-0: MOTA>=0.6；STG-1: MOTA>=0.7"
+    scope: "STG-0/STG-1"
+    condition: "人员/车辆跟踪；固定金标准序列，覆盖遮挡、交叉与短暂离场场景"
+    owner: "A1"
+    definition: "跟踪模块在金标准集上的MOTA；MOTP、ID切换数与轨迹断裂率一并报告"
+    evidence_type: "金标准集跟踪回归报告"
+    commitment: "internal-only"
+  - id: ENG-MATCH
+    name: "台账匹配准确率"
+    category: algorithm
+    target: "STG-0: >0.85；STG-1: >=0.9"
+    scope: "STG-0/STG-1"
+    condition: "固定台账版本与地图版本；空间最近邻+类别一致性联合判定；标注评测样本>=200条"
+    owner: "A2"
+    definition: "检测结果正确关联到台账对象的比例；错配与漏配分开统计"
+    evidence_type: "匹配评测报告与人工抽样复核记录"
+    commitment: "internal-only"
+  - id: ENG-SEM-MAP
+    name: "语义建图投影误差"
+    category: algorithm
+    target: "STG-0: <1m；STG-1: P95<=0.5m"
+    scope: "STG-0/STG-1"
+    condition: "静态场景；固定标定版本与地面平面假设；独立测量真值点>=20个；不与MET-PROJ-FIXED合并统计"
+    owner: "A1/A2"
+    definition: "语义建图结果投影至统一坐标系后与真值的平面距离；仅限已验证的静态场景"
+    evidence_type: "真值点清单、误差分布与P50/P95报告"
+    commitment: "internal-only"
+  - id: ENG-IDX-LAT
+    name: "空间索引查询延迟"
+    category: algorithm
+    target: "STG-0: P95<10ms（1000对象级）；STG-1: P95<50ms（万级对象）"
+    scope: "STG-0/STG-1"
+    condition: "R-tree/PostGIS空间索引；范围查询与最近邻查询混合负载；缓存预热后测量"
+    owner: "A2"
+    definition: "空间索引服务在固定对象规模与查询分布下的P95查询延迟"
+    evidence_type: "自动化基准测试报告"
+    commitment: "internal-only"
+  - id: ENG-EVT-ACC
+    name: "事件生成准确率"
+    category: algorithm
+    target: "STG-0: >=0.85；STG-1: >=0.9"
+    scope: "STG-0/STG-1"
+    condition: "固定规则版本与金标准事件集（>=100条）；事件类别与分级均正确才计为正确"
+    owner: "A3"
+    definition: "规则引擎生成事件与金标准一致的比率；漏报、错报与错分级分开统计"
+    evidence_type: "金标准事件集回归报告与混淆矩阵"
+    commitment: "internal-only"
+  - id: ENG-BEH-ACC
+    name: "行为识别准确率"
+    category: algorithm
+    target: "STG-0: >=0.7（两类）；STG-1: >=0.8（四类）"
+    scope: "STG-0/STG-1"
+    condition: "基于轨迹的行为识别；每类正样本>=50条；宏平均F1口径"
+    owner: "A3"
+    definition: "行为识别在标注测试集上的宏平均F1；逐类P/R/F1与样本量必须同报"
+    evidence_type: "行为金标准集回归报告"
+    commitment: "internal-only"
+  - id: ENG-CTX-LAT
+    name: "空间上下文查询延迟"
+    category: algorithm
+    target: "P95<100ms"
+    scope: "STG-0/STG-1"
+    condition: "组合查询=当前位姿+5米内对象+近30秒轨迹+区域功能属性+活跃事件"
+    owner: "A2"
+    definition: "空间上下文缓存服务单次组合查询延迟P95"
+    evidence_type: "自动化基准测试报告"
+    commitment: "internal-only"
+  - id: ENG-STAB
+    name: "连续运行稳定性"
+    category: algorithm
+    target: "STG-0: >=24h无崩溃；STG-1: >=72h无崩溃"
+    scope: "STG-0/STG-1"
+    condition: "4路1080p/10fps业务分析+完整事件闭环开启；全程资源监控"
+    owner: "A1/S1/T1"
+    definition: "崩溃=核心进程退出、看门狗重启或事件闭环不可用"
+    evidence_type: "长稳测试日志、资源监控曲线与故障记录"
+    commitment: "internal-only"
+  - id: ENG-RECONNECT
+    name: "断流重连时间"
+    category: reliability
+    target: "P95<=5s"
+    scope: "STG-0"
+    condition: "RTSP/ONVIF主流编码、1080p输入；4路并发运行中注入拔线、断网、流服务重启三类故障"
+    owner: "S1/H1"
+    definition: "从流中断被检测到恢复稳定取流的P95时长"
+    evidence_type: "故障注入测试报告"
+    commitment: "internal-only"
+  - id: ENG-CONC
+    name: "管理台并发用户数"
+    category: reliability
+    target: ">=20人"
+    scope: "STG-1"
+    condition: "管理台+移动处置端混合操作；持续30分钟；核心页面P95响应<=2s"
+    owner: "S3/S1"
+    definition: "压测脚本模拟的可持续并发用户数；错误率>1%或P95>2s视为未达标"
+    evidence_type: "并发压测报告"
+    commitment: "internal-only"
+  - id: ENG-RECALL
+    name: "事件检出率"
+    category: reliability
+    target: ">=90%"
+    scope: "STG-0/STG-1"
+    condition: "金标准事件集、固定置信度阈值；与误报率同阈值同工作点报告"
+    owner: "A1/A3"
+    definition: "金标准事件被系统检出的召回率；不得靠放宽误报换取检出率"
+    evidence_type: "金标准集回归报告（检出率与误报率同点对照）"
+    commitment: "internal-only"
+  - id: ENG-FPR
+    name: "误报率"
+    category: reliability
+    target: "<=2次/路/天"
+    scope: "STG-0/STG-1"
+    condition: "校园/园区场景4-6路、连续>=7天现场统计；与检出率同阈值同工作点"
+    owner: "A1/A3/T1"
+    definition: "每路每日经人工复核确认的无效事件数均值"
+    evidence_type: "现场运行记录、误报标注与人工复核清单"
+    commitment: "internal-only"
+  - id: ENG-NIGHT
+    name: "夜间性能衰减"
+    category: reliability
+    target: "<=15%（相对白天同口径指标）"
+    scope: "STG-0/STG-1"
+    condition: "同一评测集昼夜子集，夜间子集>=500帧；补光/红外模式固定"
+    owner: "A1"
+    definition: "夜间与白天关键指标的相对下降幅度"
+    evidence_type: "昼夜对照评测报告"
+    commitment: "internal-only"
+  - id: ENG-POWER-RCV
+    name: "断电恢复时间"
+    category: reliability
+    target: "<=5min"
+    scope: "STG-0/STG-1"
+    condition: "非正常断电后供电恢复；恢复判定=取流、事件生成、工单、证据写入全部可用且数据完整性校验通过"
+    owner: "S1/T1"
+    definition: "从供电恢复到核心业务恢复的时长"
+    evidence_type: "断电恢复演练记录与数据完整性核对报告"
+    commitment: "internal-only"
+  - id: ENG-NOTIFY
+    name: "通知触达率"
+    category: reliability
+    target: ">=99%"
+    scope: "STG-0/STG-1"
+    condition: "本地通知渠道（页面/声光/短信猫兜底）为门限口径；公网IM/短信单独统计不计入门限"
+    owner: "S2"
+    definition: "成功触达通知数/应发通知数；分母由通知网关日志冻结"
+    evidence_type: "通知网关日志与触达核对报表"
+    commitment: "internal-only"
+  - id: ENG-FIRST-PASS
+    name: "验收一次通过率"
+    category: reliability
+    target: ">=80%"
+    scope: "STG-0/STG-1"
+    condition: "分母=当期正式验收测试项；通过=首轮执行通过且无豁免"
+    owner: "T1/D1"
+    definition: "首轮执行即通过的验收测试项占比"
+    evidence_type: "验收记录、缺陷闭环与豁免清单"
+    commitment: "internal-only"

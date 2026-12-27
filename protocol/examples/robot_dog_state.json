@@ -1,0 +1,58 @@
+{
+  "schema_version": "robot_platform.state.v1",
+  "device_id": "robot_dog_001",
+  "kind": "robot_dog",
+  "observed_at": "2026-11-10T13:00:00.000Z",
+  "source": "robot_dog",
+  "online": true,
+  "safety": {
+    "motion_allowed": false,
+    "control_authority": false,
+    "read_only_mode": false,
+    "command_output_blocked": true,
+    "blockers": ["ROBOT_TELEMETRY_STALE", "SDK_AUTHORITY_NOT_GRANTED"]
+  },
+  "runtime": {
+    "backend_online": true,
+    "collector_connected": true,
+    "uptime_seconds": 12325,
+    "readiness": {
+      "service_processes_present": "4/4",
+      "can_map": true,
+      "can_autonomy_preview": true,
+      "can_autonomous_navigation": false
+    }
+  },
+  "telemetry": {
+    "connected": true,
+    "data_age_ms": 837,
+    "control_authority": false
+  },
+  "video": {
+    "online": true,
+    "preferred_stream": "color",
+    "streams": ["color"]
+  },
+  "ai": {
+    "online": true,
+    "enabled": true,
+    "model": "yolov8s-seg.pt",
+    "mode": "yolo"
+  },
+  "positioning": {
+    "gnss": {
+      "online": false,
+      "fix_label": "无定位"
+    },
+    "slam": {
+      "tracking": true,
+      "odom_age_ms": 70.2
+    }
+  },
+  "autonomy": {
+    "enabled": true,
+    "dry_run": false,
+    "nav2_available": true
+  },
+  "errors": []
+}

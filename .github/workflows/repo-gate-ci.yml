@@ -1,0 +1,23 @@
+name: repo-gate-ci
+
+# 本仓对可复用仓库门禁工作流的调用：主干推送与合并请求时各运行一次。
+# 门禁脚本取本仓当前提交；仓库变量 REPO_GATE_ENFORCE 为字符串 true 时失败即阻断，否则只出报告。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    uses: ./.github/workflows/repo-gate.yml
+    with:
+      gate-repository: ${{ github.repository }}
+      gate-ref: ${{ github.event.pull_request.head.sha || github.ref }}
+      base-ref: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+      enforce: ${{ vars.REPO_GATE_ENFORCE == 'true' }}

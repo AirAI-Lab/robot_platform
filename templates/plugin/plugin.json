@@ -1,0 +1,14 @@
+{
+  "schema_version": "robot_platform.plugin.v1",
+  "name": "{{PLUGIN_NAME}}",
+  "slug": "{{PLUGIN_SLUG}}",
+  "version": "0.1.0",
+  "task_type": "detection",
+  "input": {
+    "format": "jpeg",
+    "frame": true
+  },
+  "read_only": true,
+  "classes": [],
+  "default_threshold": 0.5
+}

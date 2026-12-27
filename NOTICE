@@ -1,0 +1,16 @@
+无人系统契约中枢（robot_platform）
+Copyright 2026 AirAI-Lab
+
+本仓库按 Apache License, Version 2.0 提供（全文见 LICENSE）。覆盖范围：
+  - contracts/ 下的契约 Schema（JSON Schema，draft-07 与 2020-12）、生成类型、主题表、样例与草稿
+  - protocol/ 下的状态与视频中继协议 Schema 与正反例
+  - tools/repo-gate/ 下的仓库门禁工具，以及 tools/、scripts/ 下的开发与校验脚本
+  - templates/、profiles/、bridge/ 下的载体接入模板、端点映射与桥接参考实现
+  - docs/ 下的规范、手册、计划与分工、架构决策记录与发布材料
+
+说明：
+  - 产品仓（空间智能平台、机器狗载体平台、无人机载体平台、边缘推理框架、站点自治智能体、
+    机器狗巡检业务模块、载体内核库、硬件资料库）不适用本许可，授权口径见 docs/manuals/07-授权说明.md。
+  - 流媒体引擎定制分支为上游 ZLMediaKit（MIT 许可）的发布镜像，保留上游许可，见 docs/release/zlm-fork-statement.md。
+  - 本仓库只在开发与门禁时安装 json-schema-to-typescript、tsx、typescript、jsonschema、requests、paho-mqtt
+    等第三方依赖，不分发其副本；各依赖按其自身许可使用。

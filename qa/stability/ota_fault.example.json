@@ -1,0 +1,18 @@
+{
+  "_comment": "复制为本地未入库的 ota_fault.local.json 后填写测试资产。安全 OTA 智能体交付签名测试夹具前，此文件仅作为契约示例，不得携带真实设备或真实模型。",
+  "create_task": {
+    "taskName": "STABILITY_OTA_INVALID_SIGNATURE",
+    "upgradeType": "MODEL",
+    "modelId": "<test-model-id>",
+    "targetVersion": "<test-artifact-version>",
+    "strategy": "MANUAL",
+    "deviceIds": ["<test-device-id>"]
+  },
+  "expected": {
+    "stage": "signature-or-install",
+    "terminalStatus": "FAILED",
+    "deviceMustRemain": "previous_healthy_version",
+    "maxRetryCount": 2,
+    "rollbackRequired": true
+  }
+}

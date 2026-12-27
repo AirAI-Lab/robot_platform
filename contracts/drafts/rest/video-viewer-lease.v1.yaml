@@ -1,0 +1,385 @@
+# =============================================================================
+# 云端观看租约接口契约（草案，未冻结；不参与 codegen）
+# =============================================================================
+# 用途：网页打开载体相机通道的播放器前续租；载体平台轮询到本载体的租约后，
+#       才向云端推该通道的边缘流；页面关闭或心跳停止后租约过期，载体停止编码。
+# 适用范围（唯一真源 = 平台 CarrierSourceChannelResolver）：
+#       仅「载体相机来源」通道——通道绑定的视频设备类型为 UAV_CAMERA / UGV_CAMERA / ROBOT_CAMERA。
+#       其余通道（固定摄像机、本地演示流等）的边缘流由推理引擎常驻发布，续租一律 409，不写库。
+# 提供方：spatial_platform 后端（/api/v1/video 前缀）
+# 消费方：机器狗载体平台（按边缘设备查询，兼容端点）；空间智能平台网页前端（续租 / 释放）
+# 本文件按已实现代码整理，字段形状以实现为准（整理日期 2026-12-23）；冻结前置见 ../README.md §2。
+# =============================================================================
+openapi: 3.0.3
+info:
+  title: 云端观看租约接口
+  version: "v1-draft"
+  description: >-
+    云端观看租约接口契约草案。租约表示「某个通道此刻有人在云端观看」，载体平台据此决定是否
+    启动该通道的云端推流。每个边缘设备同一时刻只允许一个观看通道的租约。
+x-contract:
+  id: video-viewer-lease.v1
+  kind: rest
+  status: draft
+  codegen: none
+  frozen_home: contracts/rest/video-viewer-lease.v1.yaml
+  review_record: docs/release/cross-check/g-batch-review-20261222.md §13.9
+
+servers:
+  - url: /api/v1
+    description: 空间智能平台后端（相对站点根路径）
+
+tags:
+  - name: 观看租约
+    description: 云端观看租约的续租、释放与查询
+
+paths:
+  /video/channels/{channelId}/viewer-lease:
+    parameters:
+      - $ref: '#/components/parameters/ChannelId'
+    post:
+      tags: [观看租约]
+      summary: 续租云端观看租约
+      description: >-
+        为指定通道建立或延长观看租约（服务端按租期覆盖到期时间）。请求体可省略，省略即按默认租期续租。
+        仅载体相机来源通道适用；其余通道返回 409 VIDEO_VIEWER_LEASE_NOT_APPLICABLE 且不写库。
+        同一边缘设备已有另一个通道的有效租约时返回 409 VIDEO_VIEWER_LEASE_CONFLICT。
+      operationId: renewViewerLease
+      security:
+        - bearerAuth: []
+        - platformCookie: []
+      x-required-role: 操作员（OPERATOR）及以上
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ViewerLeaseRenewRequest'
+            example:
+              ttl_seconds: 120
+              client: spatial-web
+      responses:
+        '200':
+          $ref: '#/components/responses/LeaseResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/ServerError'
+    delete:
+      tags: [观看租约]
+      summary: 释放云端观看租约
+      description: 删除指定通道的租约；租约不存在时同样返回 200（幂等）。
+      operationId: releaseViewerLease
+      security:
+        - bearerAuth: []
+        - platformCookie: []
+      x-required-role: 操作员（OPERATOR）及以上
+      responses:
+        '200':
+          description: 已释放（无论此前是否存在租约）
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ApiEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        additionalProperties: true
+                        required: [channelId, active]
+                        properties:
+                          channelId:
+                            type: string
+                            description: 被释放的通道编号
+                          active:
+                            type: boolean
+                            enum: [false]
+                            description: 恒为 false
+              example:
+                code: 200
+                message: success
+                data:
+                  channelId: VC-DOG
+                  active: false
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/ServerError'
+
+  /video/viewer-leases/{edgeDeviceId}:
+    parameters:
+      - name: edgeDeviceId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+        description: 边缘推理设备号（载体平台现网轮询使用）
+    get:
+      tags: [观看租约]
+      summary: 查询边缘设备当前有效观看租约（兼容端点）
+      description: >-
+        返回该边缘设备名下**载体相机来源通道**的有效租约（推理引擎常驻发布的通道不在返回内）。
+        边缘设备号由推理引擎与载体共用，因此结果按通道来源过滤。兼容期保留；
+        推荐改用「按载体相机设备查询」。
+      operationId: listViewerLeasesByEdgeDevice
+      security:
+        - bearerAuth: []
+        - platformCookie: []
+      responses:
+        '200':
+          $ref: '#/components/responses/LeaseListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/ServerError'
+
+  /video/viewer-leases/carriers/{videoDeviceId}:
+    parameters:
+      - name: videoDeviceId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+        description: 载体相机设备号（视频设备表的设备编号）
+    get:
+      tags: [观看租约]
+      summary: 查询载体相机当前有效观看租约（推荐）
+      description: >-
+        按载体相机设备号返回该设备名下载体相机来源通道的有效租约。
+        设备不存在或不是载体相机类型时返回 400（载体侧配置错误应立即可见）。
+      operationId: listViewerLeasesByCarrier
+      security:
+        - bearerAuth: []
+        - platformCookie: []
+      responses:
+        '200':
+          $ref: '#/components/responses/LeaseListResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/ServerError'
+
+components:
+  parameters:
+    ChannelId:
+      name: channelId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+      description: 视频通道编号
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 平台登录令牌。载体平台以平台账号登录后携带；本接口不在内部令牌免密范围内。
+    platformCookie:
+      type: apiKey
+      in: cookie
+      name: PLATFORM_TOKEN
+      description: >-
+        网页端登录 Cookie。以 Cookie 身份调用续租 / 释放时须另带请求头
+        `X-Requested-With: XMLHttpRequest`，否则 403。
+
+  schemas:
+    ApiEnvelope:
+      type: object
+      description: 平台通用响应包络。键名为 snake_case（`error_code`）。
+      required: [code, message]
+      properties:
+        code:
+          type: integer
+          description: 与 HTTP 状态码一致；成功为 200
+        message:
+          type: string
+          description: 成功时为 `success`；失败时为可直接展示的原因
+        data:
+          nullable: true
+          description: 业务数据；错误响应为 null
+        error_code:
+          type: string
+          nullable: true
+          description: 机器可读错误码；仅部分错误响应携带
+
+    ApiError:
+      allOf:
+        - $ref: '#/components/schemas/ApiEnvelope'
+        - type: object
+          properties:
+            data:
+              nullable: true
+              enum: [null]
+            error_code:
+              type: string
+              nullable: true
+              description: >-
+                409 时为 `VIDEO_VIEWER_LEASE_NOT_APPLICABLE`（通道不适用）或
+                `VIDEO_VIEWER_LEASE_CONFLICT`（同边缘设备已有其他通道租约）；
+                400 时不携带；500 时为 `INTERNAL_ERROR`
+
+    ViewerLeaseRenewRequest:
+      type: object
+      additionalProperties: true
+      description: >-
+        续租请求体（可整体省略）。未知键服务端忽略。
+      properties:
+        ttl_seconds:
+          type: integer
+          minimum: 10
+          maximum: 120
+          default: 30
+          description: >-
+            申请的租期（秒）。规范键为 snake_case。超出 10–120 的取值由服务端钳到边界值，
+            不报错；缺省或非整数时按 30 秒。兼容期内同时接受驼峰写法 `ttlSeconds`（一版本后退场）。
+        client:
+          type: string
+          maxLength: 64
+          description: >-
+            客户端标识，仅用于审计日志。约定取值为字母、数字、点、下划线、斜杠、连字符
+            （网页端固定为 `spatial-web`）；服务端当前不校验格式。可省略。
+
+    ViewerLease:
+      type: object
+      additionalProperties: true
+      description: >-
+        租约视图。**键名为驼峰**（`channelId` 等），与平台其余接口的 snake_case 约定不同——
+        这是既有线上口径，冻结时保持不改名；消费方须容忍两种写法。
+        v1.x 允许新增可选键，消费方必须忽略未知键。
+      x-key-casing: camelCase
+      required:
+        [channelId, edgeDeviceId, videoDeviceId, streamKey, streamUrl, expiresAt, active]
+      properties:
+        channelId:
+          type: string
+          description: 视频通道编号
+        edgeDeviceId:
+          type: string
+          description: 推流边缘设备号
+        videoDeviceId:
+          type: string
+          nullable: true
+          description: 通道绑定的视频设备编号（载体相机设备号）；通道未绑定视频设备时为 null
+        streamKey:
+          type: string
+          description: 通道流键
+        streamUrl:
+          type: string
+          format: uri
+          description: 该通道的边缘流推送地址（RTMP），载体向此地址推流
+        expiresAt:
+          type: string
+          description: >-
+            租约到期时间，ISO 8601 本地时间（无时区偏移，按服务端时钟）。
+            跨设备时钟不可比，消费方以 `active` 判断是否有效，不要自行比较时间。
+        active:
+          type: boolean
+          description: 响应生成时刻租约是否仍然有效
+
+  responses:
+    LeaseResponse:
+      description: 续租成功，返回更新后的租约
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/ApiEnvelope'
+              - type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ViewerLease'
+          example:
+            code: 200
+            message: success
+            data:
+              channelId: VC-DOG
+              edgeDeviceId: jetson_orin_001
+              videoDeviceId: VD_ROBOTDOG_001
+              streamKey: robotdog_rgb_direct
+              streamUrl: rtmp://media.example:1935/live/robotdog_rgb_direct
+              expiresAt: "2026-12-23T10:15:30.123"
+              active: true
+    LeaseListResponse:
+      description: 有效租约列表；无租约时为空数组
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/ApiEnvelope'
+              - type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ViewerLease'
+    BadRequest:
+      description: >-
+        续租：通道不存在 / 通道未绑定边缘设备 / 通道缺少边缘流推送地址 / 请求体无法解析。
+        按载体相机设备查询：设备不存在或不是载体相机类型。
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Conflict:
+      description: >-
+        通道不适用观看租约，或同一边缘设备已有另一个通道的有效租约。
+        两种情况均不写入租约，以 `error_code` 区分。
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          examples:
+            notApplicable:
+              summary: 通道不适用（非载体相机来源）
+              value:
+                code: 409
+                message: 通道 VC-CAM3（cam3）的边缘流由推理引擎常驻发布，无需观看租约
+                data: null
+                error_code: VIDEO_VIEWER_LEASE_NOT_APPLICABLE
+            conflict:
+              summary: 同边缘设备已有其他通道租约
+              value:
+                code: 409
+                message: 边缘设备 jetson_orin_001 已有另一个云端观看通道租约：robotdog_rgb_direct；当前 Video Relay 每载体仅支持一路云端推流
+                data: null
+                error_code: VIDEO_VIEWER_LEASE_CONFLICT
+    Unauthorized:
+      description: 未登录或登录态失效（无响应体）
+    Forbidden:
+      description: 已登录但角色不足（续租 / 释放需操作员及以上），或 Cookie 身份缺少防跨站请求头（无响应体）
+    ServerError:
+      description: 服务内部错误
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+
+  x-contract-notes:
+    - key-casing: >-
+        包络为 snake_case（`error_code`），租约视图为驼峰。机器狗载体读取时两种写法都兼容
+        （先驼峰后 snake_case）；网页前端经请求 / 响应拦截器转换键名。
+    - expiry: >-
+        服务端每 5 秒清理一次过期租约；载体按 5 秒周期轮询，心跳停止后租约在租期内自然过期。
+    - web-heartbeat: >-
+        网页端可见时每 20 秒续租（租期 30 秒）；页签隐藏时每 60 秒续租一次并申请 120 秒租期；
+        回到前台时立即续租，本地判定已过期则重建租约并重新挂载播放器。
+    - carrier-endpoint: >-
+        机器狗载体现网调用的是兼容端点（按边缘设备查询）；按载体相机设备查询的端点已实现，
+        载体尚未切换。切换决策是本契约的冻结前置之一。
+    - compatibility: >-
+        相对旧版仅新增 `videoDeviceId` 一个字段，并新增「不适用通道返回 409」；
+        旧字段与既有错误码不变。

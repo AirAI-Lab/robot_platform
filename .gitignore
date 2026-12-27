@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# 环境与密钥
+.env
+.env.*
+!.env.example
+
+# 模型与数据资产（不入库）
+*.pt
+*.onnx
+*.engine
+*.bag
+
+# 运行时
+logs/
+*.log
+runtime/
+.var/
+tmp/
+.tmp/
+profiles/*/runtime.env
+artifacts/
+*.pid
+*.jsonl
+*.wal
+
+# Windows PowerShell 误重定向产生的本地文件
+$null
+now()
+1800
+5000
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Test artifacts with environment-specific data
+artifacts/stability/
+artifacts/*.json
+!artifacts/README.md
+
+# 审计临时 bundle（>100MB 会被 GitHub pre-receive 拒绝）
+qa/_tmp*.bundle

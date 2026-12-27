@@ -1,0 +1,63 @@
+{
+  "schema_version": "robot_platform.endpoints.v1",
+  "profile": "robot-dog",
+  "state": {
+    "login": "/api/login",
+    "health": "/api/health",
+    "platform": "/api/v1/platform/health",
+    "readiness": "/api/system/readiness",
+    "telemetry": "/api/v1/robot-telemetry/status",
+    "video": "/api/video/status",
+    "ai": "/api/ai/status",
+    "gnss": "/api/gnss/status",
+    "autonomy": "/api/autonomy/status"
+  },
+  "cloud": {
+    "register": "/edge/register",
+    "heartbeat": "/edge/heartbeat"
+  },
+  "doctor": [
+    {
+      "name": "cloud-api",
+      "scope": "cloud",
+      "host_key": "CLOUD_IP",
+      "port_key": "CLOUD_API_PORT",
+      "default_port": 8081
+    },
+    {
+      "name": "cloud-mqtt",
+      "scope": "cloud",
+      "host_key": "CLOUD_IP",
+      "port_key": "CLOUD_MQTT_PORT",
+      "default_port": 1883
+    },
+    {
+      "name": "cloud-rtmp",
+      "scope": "cloud",
+      "host_key": "CLOUD_IP",
+      "port_key": "CLOUD_RTMP_PORT",
+      "default_port": 1935
+    },
+    {
+      "name": "edge-ssh",
+      "scope": "edge",
+      "host_key": "EDGE_IP",
+      "port_key": "EDGE_SSH_PORT",
+      "default_port": 22
+    },
+    {
+      "name": "robot-backend",
+      "scope": "robot",
+      "host_key": "ROBOT_IP",
+      "port_key": "ROBOT_BACKEND_PORT",
+      "default_port": 3581
+    },
+    {
+      "name": "robot-camera",
+      "scope": "robot",
+      "host_key": "ROBOT_IP",
+      "port_key": "ROBOT_CAMERA_WORKER_PORT",
+      "default_port": 8091
+    }
+  ]
+}

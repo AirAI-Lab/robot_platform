@@ -1,0 +1,20 @@
+{
+  "action": "replace_cloud_config",
+  "mode": "cloud",
+  "version": "4444444444444444444444444444444444444444444444444444444444444444",
+  "issuedBy": "device-admin",
+  "reason": "fingerprint-test",
+  "config": {
+    "schemaVersion": 3,
+    "deviceId": "${deviceId}",
+    "inferenceTasks": [
+      {
+        "taskId": "task-fingerprint",
+        "channelId": "frontColor",
+        "pluginKey": "instance_seg",
+        "enabled": true,
+        "modelRuntime": { "primaryDisplay": true, "thresholds": { "person": 0.25 } }
+      }
+    ]
+  }
+}

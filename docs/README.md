@@ -1,0 +1,117 @@
+# robot_platform 文档索引
+
+> 适用版本：随仓库演进
+> 状态：正式
+>
+> 维护：治理组
+
+本页只做导航：每行「文档 · 一句话 · 适用版本」。版本与日期以各文档文首元数据与 `CHANGELOG.md` 为准，本页不复述。只索引本仓（公开仓）内的文件；完整历史、过程件与私有文档见档案仓 `AirAI-Lab/robot_platform_archive`。
+
+## 1. 新人十分钟路径
+
+1. 根 `README.md`：本仓是什么、十个仓库各做什么、当前版本与下一版。
+2. `docs/repository-guide.md`：仓库地图（技术栈、归属岗位组、谁调用谁、协作规则）。
+3. `contracts/README.md`：契约怎么读、怎么改。
+4. `docs/PLAN.md` 第 6 节：研发路线与阶段门。
+5. `docs/team/repo-position-mapping.md`：哪个仓归谁、找谁。
+6. `docs/manuals/02-快速开始.md`：从哪开始用。
+
+读完应能回答：有哪些仓库、各自做什么、当前版本与下一版范围、谁负责什么、从哪开始。
+
+## 2. 契约
+
+| 文档 | 一句话 | 适用版本 |
+|---|---|---|
+| `contracts/README.md` | 契约真源入口：目录结构、修订流程、门禁规则 | 随仓库演进 |
+| `contracts/mqtt-topics.yaml` | MQTT 主题表（唯一注册处） | 随仓库演进 |
+| `contracts/schemas/` | 消息 Schema（JSON Schema） | 随仓库演进 |
+| `contracts/gen/` | 生成类型与契约检查脚本 | 随仓库演进 |
+| `contracts/samples/` | 每份 Schema 的合法与应拒绝样例 | 随仓库演进 |
+| `contracts/drafts/` | 草案与字段提案（未冻结，不参与生成类型） | 随仓库演进 |
+| `contracts/SYNC-STATUS.md` | 契约修订的逐消费仓同步清单 | 随仓库演进 |
+| `contracts/rest-resources.md` | REST 资源名词表 | 随仓库演进 |
+| `contracts/obstacle-tier-mapping.md` | 避障等级对照表 | 随仓库演进 |
+| `contracts/waypoint-action-vocabulary.md` | 到点动作词表 | 随仓库演进 |
+| `contracts/task-progress-phase-vocabulary.md` | 任务进度阶段词表 | 随仓库演进 |
+| `contracts/cross-carrier-confirmation-design.md` | 跨载体确认设计 | 随仓库演进 |
+| `contracts/CODEGEN.md` | 契约生成流程 | 随仓库演进 |
+| `contracts/CODEGEN-QUICKSTART.md` | 契约生成快速上手 | 随仓库演进 |
+| `protocol/README.md` | 无人系统状态协议与视频中继协议入口 | 随仓库演进 |
+| `protocol/unmanned-system-state-v1.md` | 状态协议 v1 规范 | v1 |
+| `protocol/schemas/` | 状态协议与视频中继协议 Schema | 随仓库演进 |
+| `protocol/examples/` | 协议正例与反例 | 随仓库演进 |
+| `templates/adapter/README.md`、`templates/plugin/README.md` | 载体接入模板与算法插件模板说明 | 随仓库演进 |
+| `profiles/robot-dog/README.md` | 机器狗载体接入 profile 与端点映射 | 随仓库演进 |
+| `bridge/README.md` | 机器狗载体平台状态桥与视频桥参考实现 | 随仓库演进 |
+| `examples/README.md` | 示例与模板索引 | 随仓库演进 |
+
+## 3. 规范
+
+| 文档 | 一句话 | 适用版本 |
+|---|---|---|
+| `docs/STANDARDS.md` | 工程规范：协议、目录、发布门禁、安全与禁止事项 | 随仓库演进 |
+| `docs/TERMINOLOGY-AND-NAMING.md` | 术语与命名规范（正式名称表、分支命名） | 随仓库演进 |
+| `docs/DOCUMENTATION-STANDARDS.md` | 文档规范（结构、元数据、变更日志、索引） | 随仓库演进 |
+| `docs/DOCUMENT-CONTROL.md` | 文件权威关系、版本控制与归档规则 | 随仓库演进 |
+| `docs/ci-action-versions.md` | 持续集成动作版本基线 | 随仓库演进 |
+| `docs/compatibility-matrix.md` | 兼容矩阵 | v1.0.3 |
+| `docs/manuals/版本基线-统一口径.md` | 运行时与依赖基线统一口径 | 随仓库演进 |
+| `docs/security/credential-baseline.md` | 凭据基线 | 随仓库演进 |
+| `docs/security/security-response.md` | 安全响应口径 | 随仓库演进 |
+
+## 4. 手册
+
+手册索引见 `docs/manuals/README.md`（01 至 10、12 至 16、18、19 与建图操作手册）。入口：产品概述、快速开始、部署指南、开发指南、接入协议、验收与安全、授权说明、兼容性矩阵、版本发布流程、密钥轮换、演示与验收、运维问答、稳定性测试基线、能力状态口径、仓库门禁、文档骨架与套件发布清单、商用合规口径。
+
+## 5. 计划与分工
+
+| 文档 | 一句话 | 适用版本 |
+|---|---|---|
+| `docs/PLAN.md` | 总体计划：产品定义、市场与客户、研发路线与阶段门、组织、风险（不含定价与财务） | 随仓库演进 |
+| `docs/plan-facts.yaml` | 指标、时间、岗位、硬件、编号等结构化口径（不含财务区块） | 随仓库演进 |
+| `docs/repository-guide.md` | 仓库地图：十仓定位、技术栈、运行位置、归属岗位组、调用关系 | 随仓库演进 |
+| `docs/team/team-plan.md` | 团队总体计划与工作方式 | 随仓库演进 |
+| `docs/team/repo-position-mapping.md` | 仓库与岗位匹配表 | 随仓库演进 |
+| `docs/team/team-capability-matrix.md` | 团队能力矩阵 | 随仓库演进 |
+| `docs/team/platform-group-plan.md` | 平台组计划 | 随仓库演进 |
+| `docs/team/carrier-group-plan.md` | 载体组计划 | 随仓库演进 |
+| `docs/team/perception-group-plan.md` | 感知组计划 | 随仓库演进 |
+| `docs/team/governance-group-plan.md` | 治理组计划 | 随仓库演进 |
+| `docs/agents/ai-agent-organization-design.md` | 研发协作智能体的职责、权限与治理 | 随仓库演进 |
+| `docs/agents/role-document-agent-usage-guide.md` | 各岗位必读文件与智能体使用指南 | 随仓库演进 |
+| `docs/release/v1.1.0-scope.md` | v1.1.0 版本范围清单（进行中） | v1.1.0 |
+
+## 6. 决策
+
+| 文档 | 一句话 | 适用版本 |
+|---|---|---|
+| `docs/adr/` | 架构决策记录 002 至 014（安全边界、硬件平台、载体内核库、巡检中心、无人机载体选型、巡检契约、站点自治智能体、载体后端边界、告警图链路、降级恢复原则）与模板 | 随仓库演进 |
+| `docs/architecture/空地协同系统总体架构设计.md` | 全系统唯一总体架构基线 | 随仓库演进 |
+| `docs/architecture/产品理解与资产基线.md` | 各仓能力与资产基线 | 随仓库演进 |
+| `docs/architecture/digital-twin-3d-landing-plan-v2.4.md` | 数字孪生三维落地计划 | v2.4 |
+| `docs/architecture/navigation-framework-evaluation-20261220.md` | 导航框架评估 | 2026-12 |
+| `docs/architecture/ros2-zero-copy-evaluation-20261220.md` | ROS 2 零拷贝评估 | 2026-12 |
+| `docs/design/` | 设计说明：巡检任务与命令回路的契约差距、载荷收紧、视频投影核对、帧位姿契约、回调转发架构、命令回路集成对齐、文档骨架迁移、遗留技术问题复核表 | 随仓库演进 |
+| `docs/evaluation/external-evaluation-guide.md` | 外部评估任务说明 | 随仓库演进 |
+
+## 7. 证据
+
+| 文档 | 一句话 | 适用版本 |
+|---|---|---|
+| `docs/ACCEPTANCE-TEST-CATALOG.md` | 阶段 0 验收门与工程测试目录 | 随仓库演进 |
+| `docs/acceptance/STG-0/` | 验收门 G0-01 至 G0-08 定义、状态与清单 | STG-0 |
+| `docs/release/v1.0.3-release-notes.md` | v1.0.3 总发布说明 | v1.0.3 |
+| `docs/release/v1.0.3-tag-checklist.md` | v1.0.3 打标签清单与读数 | v1.0.3 |
+| `docs/release/v1.0.3-compatibility-matrix.md`、`docs/release/v1.0.3-ops-faq.md` | v1.0.3 兼容矩阵与运维问答 | v1.0.3 |
+| `docs/release/github-release/v1.0.3/` | v1.0.3 发布页文案副本（十仓） | v1.0.3 |
+| `docs/release/github-release/v1.0.0/`、`docs/release/github-release/v1.0.1/`、`docs/release/github-release/v1.0.2/` | v1.0.0 至 v1.0.2 发布页文案副本 | 已发布 |
+| `docs/release/v1.0.0-release-notes.md`、`docs/release/v1.0.1-release-notes.md`、`docs/release/v1.0.2-release-notes.md` | v1.0.0 至 v1.0.2 发布说明 | 已发布 |
+| `docs/release/v1.0.0-tag-move-checklist.md`、`docs/release/v1.0.2-tag-checklist.md` | v1.0.0 标签移动与 v1.0.2 打标签清单 | 已发布 |
+| `docs/release/v1.0.0-release-notes-template.md`、`docs/release/release-acceptance-record-template.md` | 发布说明模板与验收记录模板 | 随仓库演进 |
+| `docs/release/naming-final-v1.md` | 命名终审记录 | v1 |
+| `docs/release/zlm-fork-statement.md` | 流媒体引擎定制分支说明文案 | 随仓库演进 |
+| `docs/release/v1.1.0-tag-checklist.md`、`docs/release/v1.1.0-release-redaction-checklist.md` | v1.1.0 打标签清单（草稿，待各仓变更日志定稿后回填）与发布前脱敏核对单 | v1.1.0 |
+| `docs/RELEASE-MANIFEST.json` | 套件 V1.1 历史清单（2026-12-06 生成，历史存证） | V1.1 |
+| `qa/stability/` | 稳定性测试矩阵、基线与验收记录模板 | 随仓库演进 |
+| `release/acceptance-record-template.md` | 验收记录模板 | 随仓库演进 |
+| `CHANGELOG.md` | 版本级变更日志（自 v1.0.3 起） | 随仓库演进 |

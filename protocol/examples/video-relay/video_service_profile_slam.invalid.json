@@ -1,0 +1,8 @@
+{
+  "schema": "robot_platform.video_service_profile.v1",
+  "unit": "robotdog-slam.service",
+  "provides": ["slam", "webrtc"],
+  "depends": ["ros-camera-driver.target", "robotdog-video-relay.service"],
+  "cost": { "cpu": "60-105%", "gpu": "70-90%", "mem": "1.5-2.5GB" },
+  "modeDefault": { "mapping": "on", "inspection": "on-demand", "monitoring": "off", "custom": "on-demand" }
+}

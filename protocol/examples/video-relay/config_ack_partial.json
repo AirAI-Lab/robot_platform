@@ -1,0 +1,16 @@
+{
+  "schema": "robot_platform.config_ack.v1",
+  "deviceId": "${deviceId}",
+  "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "status": "PARTIAL",
+  "appliedAt": "2026-11-18T10:05:00+08:00",
+  "errors": [
+    {
+      "taskId": "${helmetTaskId}",
+      "field": "modelRuntime.thresholds.person",
+      "code": "THRESHOLD_OUT_OF_RANGE",
+      "message": "person 阈值必须在 0.05-0.95 之间"
+    }
+  ],
+  "restartedChannels": ["frontColor"]
+}

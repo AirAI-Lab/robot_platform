@@ -1,0 +1,262 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://airai-lab.github.io/robot_platform/contracts/schemas/inspection-task.v1.json",
+  "title": "InspectionTask v1.1（巡检/建图任务）",
+  "description": "双载体统一任务契约（总体架构设计 §2.4 / ADR-010 决策 3）。v1.1 为加性升级：新增可选 mission_type 字段（inspection/mapping/cross_carrier_confirmation），消费端不再依赖 route_ref.type 隐式分流。生命周期：DRAFT→ISSUED→ACK→EXECUTING→PAUSED→COMPLETED|FAILED|ABORTED。carrier_params 按 carrier_type 分支；命令下发走 task-command.v1，状态回报走 task-progress.v1。v1.2 为加性修订（过渡键收编）：顶层新增可选 target_position（单点任务目标点，收编过渡键 payload.extras.target）；mission_type=cross_carrier_confirmation 的机器狗任务，carrier_params 允许取 $defs/crossCarrierParams（展示参考字段，非权威）。导出类型名沿用 v1.1 的命名，三端既有引用不变。v1.3（2026-12-27）为词表登记并显式化条件必填：`$defs/eventTriggerCategory` 登记事件触发类别词表，`schedule.event_trigger` 引用该枚举；`schedule` 增加按 `mode` 分支的条件必填与互斥约束（`mode=cron` 时 `cron` 必填且不得携带 `event_trigger`，`mode=event` 时反之，`mode=once|manual` 时两者均不得出现）。约束显式化属收紧型：修订前只读核对现网任务表（触发模式只有 once 与 manual，无 cron 与 event；任务命令表为空），对现网数据零影响。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "carrier_type",
+    "carrier_id",
+    "site_id",
+    "route_ref",
+    "schedule",
+    "status",
+    "carrier_params",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "inspection-task.v1"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_:-]{1,128}$"
+    },
+    "carrier_type": {
+      "type": "string",
+      "enum": ["DOG", "UAV"]
+    },
+    "carrier_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "site_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "target_position": {
+      "description": "v1.2 加性（可选）：单点任务的目标点（如无人机单点初检），结构同 task-command.v1 的 cross_carrier_confirmation.target_position——WGS84 用 lat/lon（z=相对地面高度，米），LOCAL_SLAM/PARK_FRAME 用 x/y/z（米）。收编过渡键 payload.extras.target：新生产方写本字段；消费方先读本字段，缺失时兼容读过渡键，过渡键退役后删除兼容读取",
+      "$ref": "#/$defs/targetPosition"
+    },
+    "mission_type": {
+      "type": "string",
+      "enum": ["inspection", "mapping", "cross_carrier_confirmation"],
+      "default": "inspection",
+      "description": "任务类型语义分离：inspection=巡检；mapping=建图；cross_carrier_confirmation=跨载体协同确认（B 载体检测→A 载体复核）。消费端应优先使用本字段分流，而非 route_ref.type"
+    },
+    "route_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "ref"],
+      "properties": {
+        "type": { "type": "string", "enum": ["kmz", "waypoint_route", "preset_route"] },
+        "ref": { "type": "string", "minLength": 1, "maxLength": 512, "description": "路线资产引用（UAV=DJI KMZ 文件；DOG=路点路线 ID）" },
+        "version": { "type": "string", "maxLength": 64 }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "description": "调度：mode=once 一次性 / cron 定时 / event 事件触发 / manual 手动。v1.3 起条件必填与互斥为结构约束（见 allOf）：mode=cron 时 cron 必填且不得携带 event_trigger；mode=event 时 event_trigger 必填且不得携带 cron；mode=once 与 manual 时两者均不得出现",
+      "allOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": { "type": "string", "enum": ["once", "cron", "event", "manual"] },
+            "cron": { "type": "string", "maxLength": 128, "description": "mode=cron 时必填（5 段 cron 表达式）；其余模式下不得出现（v1.3 起为结构约束）" },
+            "event_trigger": {
+              "description": "mode=event 时必填（事件触发类别，取值限于 $defs/eventTriggerCategory 登记的词表）；其余模式下不得出现（v1.3 起为结构约束）。规则 ID 不写入本字段，随事件本身携带",
+              "allOf": [{ "$ref": "#/$defs/eventTriggerCategory" }]
+            },
+            "window": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "start": { "type": "string", "format": "date-time" },
+                "end": { "type": "string", "format": "date-time" }
+              }
+            }
+          }
+        },
+        { "if": { "properties": { "mode": { "const": "cron" } }, "required": ["mode"] }, "then": { "required": ["cron"], "not": { "required": ["event_trigger"] } } },
+        { "if": { "properties": { "mode": { "const": "event" } }, "required": ["mode"] }, "then": { "required": ["event_trigger"], "not": { "required": ["cron"] } } },
+        { "if": { "properties": { "mode": { "enum": ["once", "manual"] } }, "required": ["mode"] }, "then": { "not": { "anyOf": [{ "required": ["cron"] }, { "required": ["event_trigger"] }] } } }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["DRAFT", "ISSUED", "ACK", "EXECUTING", "PAUSED", "COMPLETED", "FAILED", "ABORTED"]
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "issued_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "type": "string", "enum": ["human", "system", "agent"] },
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 64 }
+      }
+    },
+    "carrier_params": {
+      "type": "object",
+      "description": "载体特定参数包（按 carrier_type 分支，见 $defs/dogParams 与 $defs/uavParams）"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "carrier_type": { "const": "DOG" }, "mission_type": { "not": { "const": "cross_carrier_confirmation" } } } },
+      "then": { "properties": { "carrier_params": { "$ref": "#/$defs/dogParams" } } }
+    },
+    {
+      "if": { "properties": { "carrier_type": { "const": "DOG" }, "mission_type": { "const": "cross_carrier_confirmation" } }, "required": ["mission_type"] },
+      "then": { "properties": { "carrier_params": { "anyOf": [{ "$ref": "#/$defs/crossCarrierParams" }, { "$ref": "#/$defs/dogParams" }] } } }
+    },
+    {
+      "if": { "properties": { "carrier_type": { "const": "UAV" } } },
+      "then": { "properties": { "carrier_params": { "$ref": "#/$defs/uavParams" } } }
+    }
+  ],
+  "$defs": {
+    "eventTriggerCategory": {
+      "type": "string",
+      "description": "v1.3 加性登记：事件触发类别词表（schedule.event_trigger 的取值集合）。取值按事件来源的消息契约归类：inference_alert=推理事件（inference-event.v1，主题 edge/events/{device_id}）；obstacle_event=障碍分级事件（obstacle-event.v1）；carrier_status=载体状态变化（carrier-status.v1）；media_event=媒体事件（主题 media/{channel_id}/event，契约待登记）。不写规则 ID、设备 ID 与通道 ID（随事件本身携带，由消费方按类别与来源匹配）。新增类别走契约变更（加枚举值为加性修订）；未登记的取值不合法",
+      "enum": ["inference_alert", "obstacle_event", "carrier_status", "media_event"]
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "description": "LOCAL_SLAM/PARK_FRAME 下为米；WGS84 下为经度" },
+        "y": { "type": "number", "description": "LOCAL_SLAM/PARK_FRAME 下为米；WGS84 下为纬度" },
+        "z": { "type": "number", "description": "高程/相对高度（米）" }
+      }
+    },
+    "targetPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["crs"],
+      "description": "v1.2 加性：单点任务目标点，结构同 task-command.v1 的 cross_carrier_confirmation.target_position（按 crs 选字段）",
+      "properties": {
+        "crs": { "type": "string", "enum": ["WGS84", "LOCAL_SLAM", "PARK_FRAME"] },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "crossCarrierParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "v1.2 加性：机器狗跨载体复核任务（mission_type=cross_carrier_confirmation）的载体参数，收编过渡键 carrier_params.od_target_lat / od_target_lon。展示参考字段，非权威——复核目标的权威来源为命令顶层 cross_carrier_confirmation.target_position，载体实现不得依赖本组字段",
+      "properties": {
+        "od_target_lat": { "type": "number", "minimum": -90, "maximum": 90, "description": "复核目标的展示参考纬度（WGS84；非权威）" },
+        "od_target_lon": { "type": "number", "minimum": -180, "maximum": 180, "description": "复核目标的展示参考经度（WGS84；非权威）" }
+      }
+    },
+    "dogParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["waypoints", "speed_mps", "safety_policy", "slam_mode"],
+      "properties": {
+        "crs": {
+          "type": "string",
+          "enum": ["LOCAL_SLAM", "PARK_FRAME", "WGS84"],
+          "default": "LOCAL_SLAM",
+          "description": "waypoints 坐标系（MVP=LOCAL_SLAM；GA 期园区锚点坐标系）"
+        },
+        "waypoints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["waypoint_id", "position"],
+            "properties": {
+              "waypoint_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "label": { "type": "string", "maxLength": 128 },
+              "position": { "$ref": "#/$defs/position" },
+              "yaw_deg": { "type": "number" },
+              "dwell_seconds": { "type": "number", "minimum": 0, "default": 0 },
+              "actions": {
+                "type": "array",
+                "description": "到点动作数组；取值限于《到点动作词表》（contracts/waypoint-action-vocabulary.md）：capture_image（抓拍图）、start_inference（启动推理）、stop_inference（停止推理）、wait（等待）。词表外字符串在载体受理时拒绝（原因码 UNSUPPORTED_WAYPOINT_ACTION），不进入执行；扩展词表须走契约修订流程并同步三端",
+                "items": { "type": "string", "maxLength": 64 }
+              }
+            }
+          }
+        },
+        "speed_mps": { "type": "number", "exclusiveMinimum": 0 },
+        "safety_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_speed_mps": { "type": "number", "exclusiveMinimum": 0 },
+            "obstacle_strategy": {
+              "type": "string",
+              "enum": ["slowdown", "detour", "stop", "emergency_stop"],
+              "description": "避障分级（客户需求第5条：减速预警→绕行→停车→紧急制动）"
+            },
+            "trigger_distance_m": { "type": "number", "exclusiveMinimum": 0 },
+            "min_clearance_m": { "type": "number", "exclusiveMinimum": 0 },
+            "allow_detour": { "type": "boolean", "default": true, "description": "绕行不造成巡检点漏检（策略由载体 runtime 执行）" }
+          }
+        },
+        "slam_mode": {
+          "type": "string",
+          "enum": ["mapping", "localization", "idle"],
+          "description": "mapping=建图 / localization=定位 / idle"
+        }
+      }
+    },
+    "uavParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kmz_route", "altitude_m", "rth_policy"],
+      "properties": {
+        "kmz_route": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "DJI KMZ 航线文件引用（MVP=预置航线，不做编辑器）"
+        },
+        "altitude_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "相对起飞点高度（米，AGL）"
+        },
+        "speed_mps": { "type": "number", "exclusiveMinimum": 0 },
+        "rth_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["trigger", "action"],
+          "properties": {
+            "trigger": {
+              "type": "string",
+              "enum": ["battery_low", "link_lost", "task_complete", "manual"]
+            },
+            "action": { "type": "string", "enum": ["return_home", "hover", "land"] }
+          }
+        },
+        "camera_profile": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "相机工作档（广角/变焦/红外；透传机场侧执行）"
+        }
+      }
+    }
+  }
+}

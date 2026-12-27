@@ -1,0 +1,3 @@
+object_id,object_name,category,longitude,latitude,region_code,layer_code,ref_type,ref_id,status,address,description,altitude,heading,metadata
+OBJ-CAMERA-001,一号楼北侧摄像头,摄像头,<经度>,<纬度>,A区,camera,VIDEO_CHANNEL,VCf6b274f291a5,NORMAL,<客户园区地址>,,,,{}
+OBJ-SENSOR-001,一号楼消防栓传感器,传感器,<经度>,<纬度>,A区,sensor,DEVICE,DEV-001,NORMAL,<客户园区地址>,,,,{}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://airai-lab.github.io/robot_platform/schemas/edge_cloud_config_v3_envelope.json",
+  "title": "replace_cloud_config Envelope v3",
+  "description": "云→边 MQTT 信封。复用既有 edge_cloud/{deviceId}/config/replace_cloud_config 主题；version 必须是规范化 config JSON 的 sha256 内容指纹（64 位十六进制）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["action", "mode", "version", "issuedBy", "reason", "config"],
+  "properties": {
+    "action": { "const": "replace_cloud_config" },
+    "mode": { "enum": ["cloud", "local"] },
+    "version": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "issuedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "reason": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "config": { "$ref": "https://airai-lab.github.io/robot_platform/schemas/edge_config_v3.json" }
+  }
+}

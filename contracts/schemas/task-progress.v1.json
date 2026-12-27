@@ -1,0 +1,148 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://airai-lab.github.io/robot_platform/contracts/schemas/task-progress.v1.json",
+  "title": "TaskProgress v1.1（任务进度回报）",
+  "description": "载体→云任务进度契约（topic: task/{task_id}/progress，QoS1+断网队列）。v1.1 为加性升级：phase 枚举新增 mapping 任务专用词汇（preparing/turning/advancing/settling/finalizing/reconstructing）与跨载体确认词汇 confirming。旧消费者必须容忍未知 phase 字符串。断网期间本地缓存（EDQ/SyncQueue），恢复后按 sequence 对账重发；云端按 task_status 终态收敛，不依赖顺序到达。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "carrier_id",
+    "phase",
+    "reported_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "task-progress.v1"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_:-]{1,128}$"
+    },
+    "carrier_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "issued",
+        "acknowledged",
+        "navigating",
+        "inspecting",
+        "paused",
+        "returning",
+        "completed",
+        "failed",
+        "aborted",
+        "preparing",
+        "turning",
+        "advancing",
+        "settling",
+        "finalizing",
+        "reconstructing",
+        "confirming"
+      ]
+    },
+    "task_status": {
+      "type": "string",
+      "enum": ["ISSUED", "ACK", "EXECUTING", "PAUSED", "COMPLETED", "FAILED", "ABORTED"],
+      "description": "回报时刻的任务状态镜像（inspection-task.v1 的 status 子集）"
+    },
+    "coverage_points": {
+      "type": "array",
+      "description": "已覆盖巡检点（业务口径：漏检=计划 waypoints 减去 coverage_points）",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["point_id", "reached_at"],
+        "properties": {
+          "point_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "position": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["crs"],
+            "properties": {
+              "crs": { "type": "string", "enum": ["WGS84", "LOCAL_SLAM", "PARK_FRAME"] },
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "z": { "type": "number" },
+              "lat": { "type": "number" },
+              "lon": { "type": "number" }
+            }
+          },
+          "reached_at": { "type": "string", "format": "date-time", "description": "到点或判定时刻：result 为 ok / partial 时写到达判定时刻；result 为 missed / skipped 时未到点没有真实到达时刻，写结果判定时刻（该航点的收口时刻）" },
+          "result": { "type": "string", "enum": ["ok", "missed", "partial", "skipped"], "default": "ok" }
+        }
+      }
+    },
+    "event_refs": {
+      "type": "array",
+      "description": "本周期内产生的推理/告警事件引用（inference-event.v1 的 event_id 列表）",
+      "items": { "type": "string", "minLength": 1, "maxLength": 128 }
+    },
+    "current_position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["crs"],
+      "properties": {
+        "crs": { "type": "string", "enum": ["WGS84", "LOCAL_SLAM", "PARK_FRAME"] },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "lat": { "type": "number" },
+        "lon": { "type": "number" }
+      }
+    },
+    "battery_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string", "maxLength": 64 },
+        "message": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "reported_at": { "type": "string", "format": "date-time" },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "每任务自增序列号（断网对账用；乱序时云端按 reported_at 排序收敛）"
+    },
+    "confirmation_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_event_id", "result"],
+      "properties": {
+        "source_event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "被复核的来源推理事件 ID"
+        },
+        "result": {
+          "type": "string",
+          "enum": ["confirmed", "rejected", "inconclusive"],
+          "description": "A 载体复核结论"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "distance_to_target_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "description": "复核证据引用（图片/事件/报告 ID）"
+        },
+        "note": { "type": "string", "maxLength": 500 }
+      }
+    }
+  }
+}

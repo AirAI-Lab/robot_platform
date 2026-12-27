@@ -1,0 +1,279 @@
+# =============================================================================
+# MQTT 统一主题表（L0 契约层 · 唯一主题真相源）
+# =============================================================================
+# 权威依据：
+#   - ADR-010《云↔载体巡检任务契约》§4（决策 2 主题表）
+#   - 《空地协同系统总体架构设计》§2.2（通信总线规范）
+# 契约冻结：首批
+#
+# 治理规则（详见同目录 README.md）：
+#   1. 本表与 schemas/ 由 robot_platform 唯一维护；各仓 codegen 消费，
+#      禁止任何仓手写第二份主题或 Schema 真相（ADR-010 决策 1）。
+#   2. 影响 ≥3 仓的变更：先在 robot_platform 提 PR 冻结 → 各仓适配 →
+#      过渡期双订阅新旧主题并告警旧主题流量。
+#   3. 加字段 = v1.x；破坏性变更 = v2（需新 topic 或新 schema 文件并存过渡）。
+#   4. schema 为空的条目须写 status：existing=存量部署（现网在用，契约待补）、
+#      planned=规划中未实装（另写 plan：补契约的条件）；检查脚本逐条核对。
+# =============================================================================
+
+meta:
+  version: "1.0"
+  frozen_at: "2026-12-17"
+  repository: robot_platform
+  scope: 云端(spatial_platform) / 载体(robotdog_runtime, uav_runtime) / 边缘(edge_infer, edge_agent) 三端 MQTT 通信
+  schema_home: contracts/schemas/
+
+conventions:
+  placeholders:
+    "{device_id}": 边缘/推理设备 ID（edge_infer device_id，如 jetson_orin_001）
+    "{carrier_id}": 载体 ID（如 robotdog_edge_001 / uav_dock_001）
+    "{task_id}": 巡检任务 ID（inspection-task.v1 的 task_id）
+    "{channel_id}": 视频通道 ID（spatial_platform video_channels.channel_id）
+
+  qos_policy:
+    commands: 1        # 命令 QoS1 + 幂等键 + expires_at，防重放与悬挂
+    events: 1          # 事件 QoS1 + 断网队列持久化（EDQ/SyncQueue），恢复后对账重发
+    telemetry: 0       # 遥测 QoS0（30s 周期，允许丢失，靠下一条覆盖；离线判定走 carrier-status）
+
+  iron_rules:
+    - 命令走载体安全网关，事件走总线：云端永不直连本体/飞控（ADR-002/ADR-010 铁律）
+    - task 命令必须含 idempotency_key + expires_at；载体对重复幂等键返回首次结果不重复执行
+    - 事件上行必须走断网队列；恢复后按 sequence/对账机制补发（MET-NET 断网 24h 零丢失方向）
+    - 主题命名保留 edge/events/{device_id} 现状（edge_infer 现网口径，ADR-010 方案 C 否决全面重命名）
+
+topics:
+  # ---------- 1. 推理事件（边→云，全系统唯一推理事件入口） ----------
+  - id: inference-event
+    topic: "edge/events/{device_id}"
+    direction: edge_to_cloud
+    schema: schemas/inference-event.v1.json
+    contract: inference-event.v1
+    qos: 1
+    delivery: "断网队列（edge_infer EDQ：JSONL+WAL 持久化、指数退避 1s→5min、dead_letter 50 次后人工处置；云端事务提交后才回 ack）"
+    producers: [edge_infer]
+    consumers: [spatial_platform(EdgeEventListener), edge_agent(本地分级, E2)]
+    description: 推理/告警事件唯一上行入口（保留现网命名）
+    notes:
+      - 云端按 event_id 幂等落库（edge_event_receipts 表 PK 去重）
+      - 断网重发由 attempt_count / enqueue_ts_ms 可观测
+
+  # ---------- 2. 推理事件回执（云→边，EDQ inflight 清理闭环） ----------
+  - id: inference-event-ack
+    topic: "edge/events/{device_id}/ack"
+    direction: cloud_to_edge
+    schema: null            # 极简回执，字段内联：{event_id, ack_ts(ms), status:"consumed"}
+    contract: inference-event.v1（投递控制半环）
+    status: existing
+    qos: 1
+    delivery: "云端 DB 事务提交后发布（afterCommit）；发送失败仅告警，边缘重发会被幂等表跳过并补 ack"
+    producers: [spatial_platform(MqttService.publishEventAck)]
+    consumers: [edge_infer(EDQ Acknowledge)]
+    description: 推理事件消费回执——无 ack 则边缘 30s inflight 超时重发（H4 实测事故的机制闭环）
+
+  # ---------- 3. 载体遥测（载→云，30s 心跳） ----------
+  - id: carrier-telemetry
+    topic: "carrier/{carrier_id}/telemetry"
+    direction: carrier_to_cloud
+    schema: schemas/telemetry.v1.json
+    contract: telemetry.v1
+    qos: 0
+    delivery: "30s 周期心跳+遥测（电量/位姿/链路）；QoS0 允许丢失，新鲜度由 carrier-status 判定"
+    producers: [robotdog_runtime, uav_runtime]
+    consumers: [spatial_platform(设备在线判定/态势仪表盘), edge_agent(台账)]
+    description: 载体遥测心跳（pose 必须带 crs 字段，不伪造坐标体系）
+
+  # ---------- 4. 载体状态（载→云，建议 retained + LWT） ----------
+  - id: carrier-status
+    topic: "carrier/{carrier_id}/status"
+    direction: carrier_to_cloud
+    schema: schemas/carrier-status.v1.json
+    contract: carrier-status.v1
+    qos: 1
+    delivery: "retained 消息；客户端配置 LWT 掉线时由 broker 自动发布 offline——消灭『采集器在但云端永远 OFFLINE』的历史口径分裂"
+    producers: [robotdog_runtime, uav_runtime]
+    consumers: [spatial_platform(设备列表/巡检中心载具状态), edge_agent]
+    description: 在线/离线/降级/自治四态；autonomous 态恢复后云端按 current_task_ref 恢复 desired_state
+
+  # ---------- 4b. SLAM 地图元数据（载→云，独立契约，B 方案） ----------
+  - id: carrier-slam-map
+    topic: "carrier/{carrier_id}/slam_map"
+    direction: carrier_to_cloud
+    schema: schemas/slam-map.v1.json
+    contract: slam-map.v1
+    qos: 1
+    delivery: "retained 消息；仅描述栅格 PNG 的定位与尺寸，不承载点云/体素数据"
+    producers: [robotdog_runtime, uav_runtime]
+    consumers: [spatial_platform(空间态势/巡检中心), edge_agent(台账)]
+    description: SLAM 栅格地图元数据；替代 telemetry.extras.slam_map 过渡实现
+
+  # ---------- 4c. 障碍事件（载→云，客户需求5 障碍分级避障） ----------
+  - id: carrier-obstacle-event
+    topic: "carrier/{carrier_id}/obstacle_event"
+    direction: carrier_to_cloud
+    schema: schemas/obstacle-event.v1.json
+    contract: obstacle-event.v1
+    qos: 1
+    delivery: "事件触发上报（非周期）；Level≥2 必须 QoS1 送达；断网期间由边缘队列缓存重发（复用 inference-event EDQ 幂等语义，event_id 去重）"
+    producers: [robotdog_runtime(ObstacleClassificationService)]
+    consumers: [spatial_platform(态势告警/巡检记录), edge_agent(台账)]
+    description: 障碍分级事件 Level 0-4（减速预警/停车告警/绕行/紧急制动）；Level 4 由本体原生安全链路执行，本事件仅为通知
+
+  # ---------- 4d. 视频帧位姿（载→云，数字孪生 3D 视频投影配对双件套） ----------
+  - id: carrier-frame-pose
+    topic: "carrier/{carrier_id}/frame_pose"
+    direction: carrier_to_cloud
+    schema: schemas/video-frame-pose.v1.json
+    contract: video-frame-pose.v1
+    qos: 0
+    delivery: "高频流（指引 ≥10Hz）QoS0 允许丢失，非 retained；消费端按最近邻/线性插值取位姿，未配对帧记 frame.pose.pair.unmatched 指标"
+    producers: [robotdog_runtime(模拟生产者/SLAM 真机), uav_runtime(ActorSim 模拟/OSD 真机后续)]
+    consumers: [spatial_platform(数字孪生 3D 视频投影)]
+    description: 逐帧位姿流——与 inference-event.v1 v1.2 加性 frame_ts_ms（事件侧锚点）构成配对双件套；定稿（2026-12-22），描述修订（2026-12-27，结构不变）
+    notes:
+      - 配对=管线时延标定参数（静止场景连续采样「事件 frame_ts − 最近 pose frame_ts」取中位数，offset 按 carrier:channel 维度配置）+校正后 ±1.5 帧周期配对窗（15fps→±100ms）
+      - 打点主机：位姿生产与事件锚点可同机也可异机（机器狗位姿流由边缘计算单元上的载体后端进程产生，现网与视频中继同机；无人机模拟链路的位姿生产在站点服务器）——同机共享时钟；异机两打点主机必须 NTP 同步（偏移 <50ms 级），接线前置核查 chrony/NTP 状态
+      - frame_ts_ms 与位姿采样时刻的容差：偏差不超过一个发布周期（缺省不超过 100 毫秒），超过则消费端按未配对处理；取 0 视为未标注
+      - 推流链路无逐帧元数据，不作为锚点来源，配对以事件侧锚点为准；推理事件信封不含载体标识，配对前按设备登记表（设备→载体）映射，契约不新增字段
+      - 重启语义：seq 回退=流重启（消费方清空该通道缓冲+重置配对窗+不计丢帧告警）；显式 session/epoch 字段待多生产方混流需求再升级 v1.x
+      - 频率指引 ≥10Hz；标定配合模式=静止/悬停场景
+
+  # ---------- 5. 任务命令（云→载，经安全网关） ----------
+  - id: task-command
+    topic: "task/{task_id}/cmd"
+    direction: cloud_to_carrier
+    schema: schemas/task-command.v1.json
+    contract: task-command.v1
+    qos: 1
+    delivery: "幂等键+expires_at；载体安全网关执行权限/联锁/急停优先级检查后才触达本体（云端不得绕过）"
+    producers: [spatial_platform(巡检中心), edge_agent(自动复核调度, L2 白名单)]
+    consumers: [robotdog_runtime(3581 安全网关+3582 执行器), uav_runtime]
+    description: 任务生命周期命令（issue/start/pause/resume/cancel/abort/update_params/query_status）
+
+  # ---------- 6. 任务进度（载→云，断网队列） ----------
+  - id: task-progress
+    topic: "task/{task_id}/progress"
+    direction: carrier_to_cloud
+    schema: schemas/task-progress.v1.json
+    contract: task-progress.v1
+    qos: 1
+    delivery: "断网队列缓存，恢复后对账重发；云端按终态收敛，不依赖顺序到达"
+    producers: [robotdog_runtime(3582 执行器), uav_runtime]
+    consumers: [spatial_platform(巡检中心任务视图/报告覆盖统计), edge_agent(工单关联)]
+    description: 任务生命周期+覆盖点+事件引用（event_refs 关联 inference-event 的 event_id）
+
+  # ---------- 7. OTA 命令与回报（双向） ----------
+  - id: ota-command
+    topic: "ota/{device_id}/cmd"
+    direction: cloud_to_edge
+    schema: null            # 沿用现网 OTA 契约（edge_infer ota_handler 已闭环）；v1.x 阶梯内补 schemas/ota.v1.json
+    contract: ota.v1
+    status: existing
+    qos: 1
+    delivery: "PUBACK deadline 10s（现网 MqttService 已实现 publishRequired）；签名校验+断点续传+回滚目录"
+    producers: [spatial_platform(OTA 模块)]
+    consumers: [edge_infer(ota_executor), robotdog_runtime(升级通道)]
+    description: 升级命令下发（含模型/插件/固件包引用与校验和）
+  - id: ota-report
+    topic: "ota/{device_id}/report"
+    direction: edge_to_cloud
+    schema: null            # 同上，契约冻结在 ota.v1 批次
+    contract: ota.v1
+    status: existing
+    qos: 1
+    delivery: "下载/校验/安装/自检/回滚五阶段回报；终态必须回（含失败）"
+    producers: [edge_infer, robotdog_runtime]
+    consumers: [spatial_platform(OTA 状态页)]
+    description: 升级结果回报
+
+  # ---------- 8. 媒体事件（边→云，规划中：现网无发布方与订阅方） ----------
+  - id: media-event
+    topic: "media/{channel_id}/event"
+    direction: edge_to_cloud
+    schema: null            # 规划中：契约待补（流上线/降级/录像完成）
+    contract: media-event.v1
+    status: planned
+    plan: "出现首个实现方时按其线格式回写 schemas/media-event.v1.json，status 改为 existing，并同步巡检任务契约事件触发类别 media_event 的描述"
+    qos: 1
+    delivery: "流状态变化时发布（非周期），断网队列兜底"
+    producers: []
+    consumers: []
+    description: 流上线/降级/录像完成事件（规划中，未实装）；现网流状态经流媒体引擎的回调进入空间智能平台，不经本主题
+    notes:
+      - 用途（规划）：消除「通道在线但视频墙黑屏」的状态口径分裂；规划角色为推理侧流链路发布、平台侧视频通道状态机订阅
+      - 2026-12-27 只读核对十个正式仓库：没有发布或订阅本主题的实现，流状态走流媒体引擎的 HTTP 回调
+      - 巡检任务契约（inspection-task.v1.json）的事件触发类别已登记 media_event，所指的本主题契约以上述 plan 为准
+
+  # ---------- 9. 站点规则集（云→边缘，认知层） ----------
+  - id: rule-set
+    topic: "site/{site_id}/rule_set"
+    direction: cloud_to_edge
+    schema: schemas/rule-set.v1.json
+    contract: rule-set.v1
+    qos: 1
+    delivery: "retained 消息；规则集整体替换；sha256 完整性校验；rules=[] 语义=清空本地规则"
+    producers: [spatial_platform(规则配置/模型工厂)]
+    consumers: [edge_agent(认知层 RuleEngine)]
+    description: 站点规则硬约束集下发（断云后本地继续生效，恢复后按 version 对账）
+
+  # ---------- 10. 站点规则集回执（边缘→云） ----------
+  - id: rule-set-ack
+    topic: "site/{site_id}/rule_set/ack"
+    direction: edge_to_cloud
+    schema: null            # 极简回执，字段内联：{rule_set_id, version, status:"applied"|"rejected", error?}
+    contract: rule-set.v1（投递控制半环）
+    status: existing
+    qos: 1
+    delivery: "edge_agent 校验 sha256/version 后发布；applied=已生效，rejected=校验失败并保留旧规则"
+    producers: [edge_agent(认知层)]
+    consumers: [spatial_platform(规则配置页)]
+    description: 站点规则集应用回执（闭环确认，不确认则云端可重发）
+
+  # ---------- 11. 关键帧转发（边→云，人工查看） ----------
+  - id: cloud-frame
+    topic: "device/{device_id}/cloud/frame"
+    direction: edge_to_cloud
+    schema: schemas/cloud-frame.v1.json
+    contract: cloud-frame.v1
+    qos: 1
+    delivery: "推理侧转发关键帧；QoS 取生产方配置（配置项默认 1，以部署配置为准），帧频与缓存按生产方配置，允许丢失，不入断网队列"
+    producers: [edge_infer]
+    consumers: []
+    description: 推理关键帧转发（现网主题收编登记，2026-12-27）；只供人工查看告警现场，不作三维投影的数据源——投影配对以 inference-event.v1 的事件侧锚点与 video-frame-pose.v1 的位姿流为准
+    notes:
+      - 载荷：设备标识、帧序号（整数）、Base64 编码的 JPEG 与生成时刻（生产方本地时间）；可选 channel_id 与预留的 frame_ts_ms
+      - 推理侧三处发布分支中两处未携带 channel_id（登记为实现侧整改项）；消费方缺该键时按设备登记表回退
+      - 空间智能平台保留向本主题发布的云端推理触发方法，现无调用方（登记为实现侧处置项）
+      - 消息服务访问控制已放行本主题（空间智能平台部署源的消息服务访问控制配置）
+      - 订阅方：现网无（2026-12-27 核对空间智能平台的订阅清单不含本主题）；规划订阅方为空间智能平台（人工查看告警现场），订阅与查看入口待实现，登记为平台侧同步项
+
+# =============================================================================
+# 存量部署主题（现网已在用、尚未纳入 L0 契约冻结——迁移期监控清单）
+# =============================================================================
+# 来源：spatial_platform MqttService.subscribeAllTopics() 实测 + mqtt.gateway
+# 断裂事故（ADR-010 §1）。首批后续各批次按需收编或下线；过渡期必须保留双订阅。
+legacy_in_deployment:
+  - topic: "device/+/ota/status"
+    consumer: spatial_platform
+    disposition: 与 ota/{device_id}/report 并存过渡，后续批次收编为 ota.v1
+  - topic: "device/+/config/ack"
+    consumer: spatial_platform
+    disposition: 通道配置 ack（edge_config_v3 体系，归属 protocol/schemas/）
+  # 回执可选顶层字段 agent_version（字符串）：边缘框架版本号（加性，旧版边缘不带该字段时平台行为不变）；定义见 contracts/drafts/heartbeat-ack-local-fallback.v1.json
+  - topic: "edge_cloud/+/config/heartbeat_ack"
+    consumer: spatial_platform
+    disposition: 协同心跳 ack（LOCAL/CLOUD 模式协商，edge_config_v3 体系）
+  - topic: "edge_cloud/+/config/mode_fallback"
+    consumer: spatial_platform
+    disposition: 模式降级回退（保留）
+  - topic: "edge_cloud/+/config/ack"
+    consumer: spatial_platform
+    disposition: 边缘配置 ack（edge_config_v3 体系）
+  - topic: "device/+/inference/results"
+    consumer: spatial_platform
+    disposition: 旧 REST 风格推理结果路径；与 edge/events 并存，收编后下线
+  - topic: "results/#"
+    consumer: spatial_platform
+    disposition: 统一结果（历史遗留，评估后下线）
+  - topic: "robotdog/+/inference/#"
+    consumer: mqtt.gateway（robotdog-inspection）
+    disposition: "已知断裂主题（ADR-010 §1：edge_infer 从未发布过此主题）——robotdog-inspection 终结后随之消灭"

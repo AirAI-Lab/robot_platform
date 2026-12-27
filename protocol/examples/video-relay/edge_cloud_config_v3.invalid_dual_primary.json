@@ -1,0 +1,27 @@
+{
+  "action": "replace_cloud_config",
+  "mode": "cloud",
+  "version": "2222222222222222222222222222222222222222222222222222222222222222",
+  "issuedBy": "device-admin",
+  "reason": "primary-conflict-test",
+  "config": {
+    "schemaVersion": 3,
+    "deviceId": "${deviceId}",
+    "inferenceTasks": [
+      {
+        "taskId": "task-a",
+        "channelId": "frontColor",
+        "pluginKey": "instance_seg",
+        "enabled": true,
+        "modelRuntime": { "primaryDisplay": true, "thresholds": { "person": 0.25 } }
+      },
+      {
+        "taskId": "task-b",
+        "channelId": "frontColor",
+        "pluginKey": "helmet_detect",
+        "enabled": true,
+        "modelRuntime": { "primaryDisplay": true, "thresholds": { "person": 0.2 } }
+      }
+    ]
+  }
+}

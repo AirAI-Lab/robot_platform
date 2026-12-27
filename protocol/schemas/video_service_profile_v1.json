@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://airai-lab.github.io/robot_platform/schemas/video_service_profile_v1.json",
+  "title": "Video/SLAM Service Profile v1",
+  "description": "服务相关性公示档案（Resource Governor / 系统管理页用）。声明 provides/depends/cost/modeDefault，供通用启停建议与静态守护测试使用；SLAM 单元的 depends 禁止引用视频中继，反之亦然。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "unit", "provides", "depends", "cost", "modeDefault"],
+  "properties": {
+    "schema": { "const": "robot_platform.video_service_profile.v1" },
+    "unit": { "type": "string", "pattern": "^[a-zA-Z0-9@:_.-]+\\.(service|target)$" },
+    "provides": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["webrtc", "mjpeg", "rtmp", "snapshot", "aiFeed", "recorder", "slam", "mapping", "telemetry", "diagnostics"]
+      }
+    },
+    "depends": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 128 }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cpu", "gpu", "mem"],
+      "properties": {
+        "cpu": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "gpu": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "mem": { "type": "string", "minLength": 1, "maxLength": 32 }
+      }
+    },
+    "modeDefault": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mapping", "inspection", "monitoring", "custom"],
+      "properties": {
+        "mapping": { "enum": ["on", "off", "snapshot-only", "on-demand"] },
+        "inspection": { "enum": ["on", "off", "snapshot-only", "on-demand"] },
+        "monitoring": { "enum": ["on", "off", "snapshot-only", "on-demand"] },
+        "custom": { "enum": ["on", "off", "snapshot-only", "on-demand"] }
+      }
+    }
+  }
+}

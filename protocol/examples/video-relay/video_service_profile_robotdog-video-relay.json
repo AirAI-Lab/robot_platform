@@ -1,0 +1,8 @@
+{
+  "schema": "robot_platform.video_service_profile.v1",
+  "unit": "robotdog-video-relay.service",
+  "provides": ["webrtc", "mjpeg", "rtmp", "snapshot", "aiFeed", "diagnostics"],
+  "depends": ["ros-camera-driver.target"],
+  "cost": { "cpu": "5-25%", "gpu": "0-18%", "mem": "80-200MB" },
+  "modeDefault": { "mapping": "snapshot-only", "inspection": "on", "monitoring": "on", "custom": "on-demand" }
+}
