@@ -12,7 +12,7 @@
 |---|---|
 | 上游基线 | `5f11d3b3`（上游 master 锁定 commit） |
 | 发布分支 | `release/2026.06.14-5f11d3b` |
-| 本地定制 | **仅 `.github/workflows`（12 文件）**：禁用上游 11 个平台 CI 工作流 + 锁定 `docker.yml` 为唯一 GHCR 发布流 |
+| 本地定制 | **仅 `.github/workflows`（13 文件）**：禁用上游 11 个平台 CI 工作流 + 锁定 `docker.yml` 为唯一 GHCR 发布流 + 仓库门禁工作流 `repo-gate.yml` |
 | 源码改动 | **无**（零业务代码变更） |
 | 许可证 | 上游 MIT（`LICENSE` 原样保留） |
 
