@@ -9,7 +9,7 @@
 1. **脚本与文档一律通过环境变量或 `.env` 运行时读取**，不得出现口令字面量（含演示约定口令）。
    - ✅ 正例（`robotdog_runtime/deploy/scripts/body-telemetry-doctor.sh:29`）：`PLATFORM_PASS="${ROBOTDOG_PLATFORM_PASS:-<默认口令>}"`——环境变量优先+兜底；且 `.env` 读取式：`dashboard_password=$(grep '^DASHBOARD_PASSWORD=' "$PROD/backend/.env" | cut -d= -f2-)`
    - ✅ 修复示例（`rebase-deploy-20261222-0230.sh`，`623c5eb` 修复后）：环境变量注入 `--data "{\"username\":\"$SPATIAL_PLATFORM_USER\",\"password\":\"$SPATIAL_PLATFORM_PASS\"}"` + 顶部 `SPATIAL_PLATFORM_PASS="${SPATIAL_PLATFORM_PASS:-<默认口令>}"` 兜底占位（原 :207 纯硬编码已消除，2026-12-21 23:18 评审确认+23:55 治理复核关闭）
-2. **文档与示例一律用占位符**：`<密码>`、`<TOKEN>`、`<SECRET>`、`<APP_KEY>`（STANDARDS §12.4.2 同口径）。
+2. **文档与示例一律用占位符**：`<密码>`、`<TOKEN>`、`<SECRET>`、`<APP_KEY>`（工程规范第 12 章硬规则第 2 条同口径）。
 3. **智能体任务书只引用凭据位置**，不内嵌值（STANDARDS §8.2.2 保留）。
 4. **sudo 场景**：优先免密 sudo 规则（NOPASSWD 最小授权：仅限目标单元的 restart/start/stop，参考 `robotdog_runtime` rebase 部署的 sudoers.d 模式+文档化回收方式）；确需交互口令用运行时交互，禁 `sudo -S` 管道喂口令。
 
