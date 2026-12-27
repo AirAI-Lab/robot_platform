@@ -1,7 +1,7 @@
 {
   "schema_version": "robot_platform.release.v1",
   "product": "智巡安澜 · 空地协同巡检系统",
-  "release": "v1.0.3",
+  "release": "v1.1.0",
   "channel": "commercial",
   "minimum_runtime": {
     "python": "3.9"
@@ -9,51 +9,51 @@
   "components": {
     "robot_platform": {
       "name": "无人系统契约中枢",
-      "version": "v1.0.3",
+      "version": "v1.1.0",
       "role": "contracts, standards, repository gate and integration templates; no runtime deployment"
     },
     "spatial_platform": {
       "name": "空间智能平台",
-      "version": "v1.0.3",
+      "version": "v1.1.0",
       "role": "cloud management plane: device, video, inference, alarms and inspection center"
     },
     "robotdog_runtime": {
       "name": "机器狗载体平台",
-      "version": "v1.0.3",
+      "version": "v1.1.0",
       "boundary": "local platform remains responsible for motion safety"
     },
     "uav_runtime": {
       "name": "无人机载体平台",
-      "version": "v1.0.3",
+      "version": "v1.1.0",
       "boundary": "flight control and airfield safety stay with the vendor airfield"
     },
     "edge_infer": {
       "name": "边缘推理框架",
-      "version": "v1.0.3"
+      "version": "v1.1.0"
     },
     "edge_agent": {
       "name": "站点自治智能体",
-      "version": "v1.0.3"
+      "version": "v1.1.0"
     },
     "robotdog-inspection": {
       "name": "机器狗巡检业务模块",
-      "version": "v1.0.3",
+      "version": "v1.1.0",
       "deployment": "on demand"
     },
     "carrier-core": {
       "name": "载体内核库",
-      "version": "v1.0.3",
+      "version": "v1.1.0",
       "protocol_package_version": "0.1.0",
       "consumption": "by version tag; vendored copies are not allowed"
     },
     "edge_hw": {
       "name": "硬件资料库",
-      "version": "v1.0.3",
+      "version": "v1.1.0",
       "deployment": "no software"
     },
     "ZLMediaKit": {
       "name": "流媒体引擎定制分支",
-      "version": "v1.0.3",
+      "version": "v1.1.0",
       "upstream_baseline": "5f11d3b3",
       "license": "MIT (upstream, unchanged)"
     }
