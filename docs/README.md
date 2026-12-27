@@ -112,6 +112,7 @@
 | `docs/release/naming-final-v1.md` | 命名终审记录 | v1 |
 | `docs/release/zlm-fork-statement.md` | 流媒体引擎定制分支说明文案 | 随仓库演进 |
 | `docs/release/v1.1.0-tag-checklist.md`、`docs/release/v1.1.0-release-redaction-checklist.md` | v1.1.0 打标签清单（草稿，待各仓变更日志定稿后回填）与发布前脱敏核对单 | v1.1.0 |
+| `docs/release/exemption-review.md` | 整目录豁免复核清单（读数已列；收窄由各仓归属方执行） | v1.1.0 |
 | `docs/RELEASE-MANIFEST.json` | 套件 V1.1 历史清单（2026-12-06 生成，历史存证） | V1.1 |
 | `qa/stability/` | 稳定性测试矩阵、基线与验收记录模板 | 随仓库演进 |
 | `release/acceptance-record-template.md` | 验收记录模板 | 随仓库演进 |
