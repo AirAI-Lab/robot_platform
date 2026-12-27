@@ -53,16 +53,16 @@ reality:
     rule: "组内人类<3人时对应批次降级单载体推进；智能体不计入编制；13FTE保留为扩充后情景"
     agent_roles_total: 13
   validation_events:
-    - {id: VAL-2026-11-TRACK2, name: "揭榜挂帅赛道二（园区智慧巡检）", evidence: "真机实飞+云端推理+官方报告导出", grade: "国家级赛事验证"}
+    - {id: VAL-2026-11-FIELD-VERIFY, name: "园区智慧巡检现场验证任务", evidence: "真机实飞+云端推理+官方报告导出", grade: "国家级赛事验证"}
     - {id: VAL-2026-12-DOGREQ, name: "机器狗客户需求清单", evidence: "delivery/robotdog-customer-requirements-analysis.md 7条需求", grade: "客户需求验证"}
     - {id: VAL-2026-12-V103, name: "十仓 v1.0.3 正式发布", evidence: "十仓附注标签与发布页（2026-12-25 至 12-26）；机器狗真机项（零位移任务复验、最小位移冒烟、真实断电 / 上电、电量显示）闭环；空地协同巡检模拟闭环", grade: "发布验证"}
   hardware_actual:
     edge_main: "边缘计算盒 Jetson Orin (JetPack 6.2.1, Ubuntu 22.04) 主力"
     edge_backup: "机器狗载体盒（已淘汰备用）"
-    dev_machine: "开发与演示一体机（与站点服务器同机；Win+WSL+Docker，RTX 5060Ti）"  # 2026-12-26 按 v1.1.0 已确认范围更正（原表述为站点服务器本机）
-    server_future: "战99（无GPU，airslab.me 公网）"
+    dev_machine: "开发与演示一体机（与站点服务器同机；Windows + WSL + Docker，带独立显卡）"  # 2026-12-26 按 v1.1.0 已确认范围更正（原表述为站点服务器本机）
+    server_future: "无图形处理器服务器（公网接入）"
     dock: "DJI 机场3（Cloud API 2）"
-    robot_body: "璇玑四足机器狗 + Gemini 335 双目"
+    robot_body: "四足机器狗本体 + 双目深度相机"
 
 product:
   id: PROD-001

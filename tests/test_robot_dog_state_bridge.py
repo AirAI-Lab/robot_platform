@@ -135,6 +135,7 @@ class RobotDogStateBridgeTests(unittest.TestCase):
             "ROBOT_BACKEND_URL": "http://carrier.local:3581",
             "DEVICE_ID": "robot_dog_001",
         }
+        # 999.168.0.1 是故意写出的非法地址（八位组越界），用例断言它被拒绝
         for setting, value in (
             ("ROBOT_BACKEND_URL", "http://999.168.0.1:3581"),
             ("CLOUD_API_BASE_URL", "http://<cloud-ip>:8081/api/v1"),

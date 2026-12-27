@@ -110,6 +110,7 @@ class RobotDogVideoBridgeTests(unittest.TestCase):
                 load_settings(parse_args([]))
 
     def test_video_settings_reject_invalid_and_placeholder_addresses(self):
+        # 999.168.0.1 是故意写出的非法地址（八位组越界），用例断言它被拒绝
         for setting, value in (
             ("ROBOT_MJPEG_URL", "http://999.168.0.1:8091/color"),
             ("CLOUD_RTMP_URL", "rtmp://<cloud-ip>:1935/stream/test"),
