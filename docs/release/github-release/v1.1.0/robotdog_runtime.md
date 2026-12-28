@@ -51,7 +51,6 @@
 ## 兼容性
 
 - 契约：障碍事件契约 v1.1 加性修订，新增可选 `geometry` 字段组，检测源有几何读数才携带；档位与动作对照表为发布守卫依据，表外组合不拒绝发布、输出带标记告警。位姿流契约副本对齐现行描述修订，结构不变。
-- 任务原因码：受理与执行原因码新增 `NAVIGATION_UNAVAILABLE`、`ACTION_UNAVAILABLE`、`CRS_MISMATCH`（坐标系不一致）等可区分取值；采集器电量原因码集合定稿为 `ok / query_failed / all_zero / value_out_of_range`，集合外取值按读数无效处理。
 - 遥测与消息：imu 消息只发弧度键 `pitch_rad / roll_rad / yaw_rad`，角度制旧键退役；采集器 v1.0.0 至 v1.0.1 配本版页面时姿态无数据，须先升级采集器（兼容矩阵见设计说明第十七节）。
 - 任务原因码：受理与执行原因码新增 `NAVIGATION_UNAVAILABLE`、`ACTION_UNAVAILABLE`、`CRS_MISMATCH`（坐标系不一致）等可区分取值；采集器电量原因码集合定稿为 `ok / query_failed / all_zero / value_out_of_range`，集合外取值按读数无效处理。
 - 配置与环境变量：新增避障策略存储路径、隧道融合退化与丢失阈值、带载约束来源、逐帧位姿发布等配置键，样例见 `backend/.env.example`；旧策略文件读回时自动补默认带载约束节。
