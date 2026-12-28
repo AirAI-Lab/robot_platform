@@ -1099,7 +1099,7 @@ toast 风暴或误导性报错（现场案例：观看租约 409、GET 轮询风
 | 文档总索引与新人路径 | `docs/README.md` |
 | 手册索引 | `docs/manuals/README.md` |
 | 十个仓库的文档入口与调用关系 | `docs/repository-guide.md` |
-| 索引链接核对与套件发布清单 | `docs/manuals/18-文档骨架与发布清单.md`、`tools/release-manifest.mjs` |
+| 索引链接核对与版本清单 | `docs/manuals/18-文档骨架与发布清单.md`、`tools/release-manifest.mjs` |
 
 保留的硬规则（细则以上述文档为准）：
 

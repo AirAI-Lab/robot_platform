@@ -1218,6 +1218,73 @@ async function main(): Promise<number> {
       assert.match(titlesOf(clean).note ?? "", /标题未出现过程用语/);
       record("提交标题·通过样例", true, "合规标题通过，说明写明核对提交数");
     }
+    // 二十五、适用版本：活文档文首「适用版本」须等于仓库版本串；缺省报告模式，已发布材料与归档目录不核对
+    {
+      const verDir = join(tmp, "doc-versions");
+      const OLD_VERSION = ["v1.0", ".3"].join("");
+      const RELEASED = ["docs/release/", OLD_VERSION, "-release-notes.md"].join("");
+      writeFiles(verDir, {
+        "repo-gate.config.json": JSON.stringify({ repoType: "product" }, null, 2) + "\n",
+        "package.json": JSON.stringify({ name: "demo", version: "1.1.0" }, null, 2) + "\n",
+        "docs/version-ok.md": ["# 设计说明", "", "> 适用版本：1.1.0", "> 更新日期：2026-12-29", "", "正文。", ""].join("\n"),
+        "docs/version-old.md": ["# 旧说明", "", "> 适用版本：" + OLD_VERSION, "", "正文。", ""].join("\n"),
+        "docs/facts.yaml": ["# 适用版本：1.1.0", "# 更新日期：2026-12-29", 'document_version: "1.1.0"', "repos: []", ""].join("\n"),
+        "docs/none.md": ["# 没有版本行的说明", "", "正文。", ""].join("\n"),
+        [RELEASED]: ["# 发布说明", "", "> 适用版本：" + OLD_VERSION, ""].join("\n"),
+        "docs/release/github-release/v1.1.0/demo.md": ["# 发布页", "", "> 适用版本：" + OLD_VERSION, ""].join("\n"),
+        "docs/archive/old.md": ["# 归档件", "", "> 适用版本：" + OLD_VERSION, ""].join("\n"),
+      });
+      const verOf = (r: GateReport) => r.checks.find((c) => c.id === "doc-versions")!;
+
+      const advise = run({ root: verDir, noGit: true, only: ["doc-versions"] });
+      assert.equal(statusOf(advise, "doc-versions"), "pass", "缺省报告模式不影响结论");
+      assert.equal(verOf(advise).findings.length, 0);
+      assert.equal(verOf(advise).scanned, 4, `核对 4 份活文档（实际 ${verOf(advise).scanned}）`);
+      assert.match(verOf(advise).advice[0], /报告模式：1 处/);
+      assert.deepEqual(
+        verOf(advise).advice.slice(1).map((a) => a.split(" ")[0]),
+        ["docs/version-old.md:3"],
+        `只报取值不一致的活文档；已发布材料、发布页副本与归档目录不核对（实际 ${JSON.stringify(verOf(advise).advice)}）`,
+      );
+      record("适用版本·报告模式", true, "取值一致、无版本行、已发布材料与归档目录均不报；不一致只列建议并写明位置");
+
+      writeFiles(verDir, {
+        "repo-gate.config.json": JSON.stringify({ repoType: "product", docVersions: { mode: "enforce" } }, null, 2) + "\n",
+      });
+      const enforced = run({ root: verDir, noGit: true, only: ["doc-versions"] });
+      assert.equal(statusOf(enforced, "doc-versions"), "fail");
+      assert.deepEqual(
+        verOf(enforced).findings.map((f) => `${f.path}:${f.line}:${f.category}`),
+        ["docs/version-old.md:3:doc-version-mismatch"],
+        `阻断模式判失败并写明文件、行号与类别（实际 ${JSON.stringify(verOf(enforced).findings)}）`,
+      );
+      record("适用版本·阻断模式", true, "配置 enforce 后不一致判失败，写明文件、行号与类别");
+
+      writeFiles(verDir, {
+        "repo-gate.config.json":
+          JSON.stringify(
+            {
+              repoType: "product",
+              docVersions: {
+                mode: "enforce",
+                allow: [{ path: "docs/version-old.md", reason: "自测样例：模板类写法登记豁免", until: "v1.1.1" }],
+              },
+            },
+            null,
+            2,
+          ) + "\n",
+      });
+      const exempted = run({ root: verDir, noGit: true, only: ["doc-versions"] });
+      assert.equal(statusOf(exempted, "doc-versions"), "pass", "登记豁免后放行");
+      assert.equal(exempted.checks[0].exempted, 1);
+      record("适用版本·豁免登记", true, "按路径登记豁免并写理由后放行，豁免条数计入结果");
+
+      removeFile(verDir, "package.json");
+      const skipped = run({ root: verDir, noGit: true, only: ["doc-versions"] });
+      assert.equal(statusOf(skipped, "doc-versions"), "skip");
+      assert.match(skipped.checks[0].note ?? "", /非 Node 仓/);
+      record("适用版本·无版本串来源", true, "仓库没有版本串来源（package.json）时整项跳过并说明原因");
+    }
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

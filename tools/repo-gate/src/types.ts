@@ -12,7 +12,10 @@ export type CheckId =
   | "local-paths"
   | "credentials"
   | "db-exports"
-  | "changelog";
+  | "changelog"
+  | "file-endings"
+  | "commit-titles"
+  | "doc-versions";
 
 export type CheckStatus = "pass" | "fail" | "skip";
 
@@ -71,6 +74,7 @@ export const CHECK_ORDER: CheckId[] = [
   "changelog",
   "file-endings",
   "commit-titles",
+  "doc-versions",
 ];
 
 export const CHECK_TITLES: Record<CheckId, string> = {
@@ -82,4 +86,7 @@ export const CHECK_TITLES: Record<CheckId, string> = {
   credentials: "凭据与过程产物",
   "db-exports": "数据库导出",
   changelog: "变更日志",
+  "file-endings": "文末换行",
+  "commit-titles": "提交标题",
+  "doc-versions": "适用版本",
 };

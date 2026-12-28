@@ -1,5 +1,5 @@
 /**
- * 仓库门禁入口：对一个仓库根目录运行十项检查，输出人读摘要与机器可读结果。
+ * 仓库门禁入口：对一个仓库根目录运行十一项检查，输出人读摘要与机器可读结果。
  *
  * 用法：npx tsx tools/repo-gate/src/gate.ts --root <仓库根目录> [--config <配置文件>] [--repo-type <类型>]
  *       [--tracked-list <清单文件> | --no-git] [--terminology <术语规范路径>] [--only <检查项,逗号分隔>]
@@ -26,6 +26,7 @@ import { parseContextRules, parseRepoNames, parseTerms, type Term } from "./term
 import { CHECK_ORDER, CHECK_TITLES, type CheckId, type CheckResult, type GateReport } from "./types.ts";
 import { checkChangelog } from "./checks/changelog.ts";
 import { checkCredentials } from "./checks/credentials.ts";
+import { checkDocVersions } from "./checks/doc-versions.ts";
 import { checkDbExports } from "./checks/db-exports.ts";
 import { checkCommitTitles } from "./checks/commit-titles.ts";
 import { checkFileEndings } from "./checks/file-endings.ts";
@@ -159,7 +160,7 @@ export function parseArgs(argv: string[]): ParsedArgs {
 
 export function helpText(): string {
   return [
-    "仓库门禁：对一个仓库运行十项检查（术语、文档骨架、根目录准入、大文件、本机路径与内部信息、凭据与过程产物、数据库导出、变更日志、文末换行、提交标题）。",
+    "仓库门禁：对一个仓库运行十一项检查（术语、文档骨架、根目录准入、大文件、本机路径与内部信息、凭据与过程产物、数据库导出、变更日志、文末换行、提交标题、适用版本）。",
     "",
     "用法：npx tsx tools/repo-gate/src/gate.ts [选项]",
     "",
@@ -183,7 +184,7 @@ export function helpText(): string {
   ].join("\n");
 }
 
-/** 运行十项检查并返回报告；不打印、不退出。 */
+/** 运行十一项检查并返回报告；不打印、不退出。 */
 export function run(opts: RunOptions): GateReport {
   const started = Date.now();
   const warnings: string[] = [];
@@ -328,6 +329,7 @@ export function run(opts: RunOptions): GateReport {
     changelog: () => checkChangelog(src, cfg, cfg.repoType, opts.base ?? null),
     "file-endings": () => checkFileEndings(src, cfg, opts.base ?? null),
     "commit-titles": () => checkCommitTitles(src, cfg, opts.base ?? null),
+    "doc-versions": () => checkDocVersions(src, cfg),
   };
   for (const id of CHECK_ORDER) {
     if (!only.has(id)) continue;

@@ -133,6 +133,12 @@ export interface RepoGateConfig {
     /** 追加的提交标题禁用正则（内置规则之外，逐条给出合法的正则表达式）。 */
     processPatterns?: string[];
   };
+  docVersions?: {
+    /** 缺省 advise：文首「适用版本」与仓库版本串不一致只列为建议；enforce：不一致即失败。 */
+    mode?: "advise" | "enforce";
+    /** 模板等确需保留其他写法的文件：逐文件登记豁免并写明理由；临时项写 until。 */
+    allow?: Exemption[];
+  };
   upstreamFork?: {
     /** 上游基线提交：上游定制分支只检查相对它的增量文件；命令行 --upstream-baseline 覆盖。 */
     baseline?: string;
@@ -434,6 +440,13 @@ export function loadConfig(path: string | null, warnings: string[]): RepoGateCon
     warnUnknown(titles, ["processPatterns"], "commitTitles", warnings);
   }
 
+  const versions = expectSubsection(raw, "docVersions");
+  if (versions) {
+    const mode = expectEnum(versions, "mode", "docVersions", ["advise", "enforce"] as const);
+    cfg.docVersions = { ...(mode ? { mode } : {}), allow: expectExemptions(versions, "allow", "docVersions") };
+    warnUnknown(versions, ["mode", "allow"], "docVersions", warnings);
+  }
+
   const known = new Set([
     "repoType",
     "repoName",
@@ -448,6 +461,7 @@ export function loadConfig(path: string | null, warnings: string[]): RepoGateCon
     "changelog",
     "fileEndings",
     "commitTitles",
+    "docVersions",
     "upstreamFork",
   ]);
   for (const key of Object.keys(raw)) {
@@ -476,5 +490,6 @@ export function collectExpiringExemptions(
   visit("credentials", cfg.credentials?.allow);
   visit("db-exports", cfg.dbExports?.allow);
   visit("file-endings", cfg.fileEndings?.allow);
+  visit("doc-versions", cfg.docVersions?.allow);
   return out;
 }

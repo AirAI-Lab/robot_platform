@@ -97,5 +97,13 @@
   },
   "dbExports": {
     "allow": []
+  },
+  "docVersions": {
+    "allow": [
+      {
+        "path": "docs/adr/ADR-000-template.md",
+        "reason": "架构决策记录模板：文首「适用版本」为占位写法，实例化时按《文档规范》第 2.3 节写仓库版本串"
+      }
+    ]
   }
 }

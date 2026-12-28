@@ -1,9 +1,12 @@
 #!/usr/bin/env node
-// 套件发布清单与文档索引核对工具。无第三方依赖，Node.js 22 及以上直接运行。
+// 版本清单与文档索引核对工具。无第三方依赖，Node.js 22 及以上直接运行。
 // 子命令：
-//   write  --suite <套件版本> [--description <说明>] [--out <路径>] [--source-commit <提交>] [--root <仓库根>]
-//   check  --manifest <清单文件> [--at <提交>] [--base <目录>] [--root <仓库根>] [--json <结果文件>]
+//   write  --version <产品版本> [--description <说明>] [--out <路径>] [--source-commit <提交>] [--root <仓库根>]
+//   check  [--manifest <清单文件>] [--at <提交>] [--base <目录>] [--strict] [--root <仓库根>] [--json <结果文件>]
 //   index  [--root <仓库根>] [--files <索引文件,逗号分隔>] [--json <结果文件>]（缺省核对 docs/README.md 与 docs/manuals/README.md）
+// 版本清单按产品版本命名：docs/RELEASE-MANIFEST-<版本>.json，字段 version 须等于 package.json 的 version。
+// 文件集取来源提交的活文档清单：docs/**/*.md|yaml|yml|json 与根目录 *.md，
+// 排除 docs/release/github-release/、docs/archive/、文件名含版本号的发布材料与清单自身。
 // 退出码：0 全部通过；1 有不符项；2 参数或环境错误。
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -29,10 +32,18 @@ const BRANCH_PREFIXES = ["feat", "fix", "docs", "refactor", "test", "chore", "re
 const TEXT_EXT = /\.(md|json|ya?ml|ts|js|mjs|cjs|txt|py|sh|ps1|toml)$/i;
 // 常见文件扩展名：末段带这些扩展名的一律按文件路径核对，不按分支名处理
 const FILE_EXT = /\.(md|markdown|json|ya?ml|txt|ts|tsx|js|mjs|cjs|py|sh|ps1|toml|html?|css|csv|tsv|sql|xml|pdf|png|jpe?g|gif|svg|zip|bundle|jsonl|proto|c|h|cpp|hpp|cmake|ini|cfg|conf|env|lock)$/i;
+// 活文档清单口径（版本清单的文件集）：docs 下的文档类文件与根目录 Markdown
+const LIVE_DOC_PATH = /^(docs\/.*\.(md|ya?ml|json)|[^/]+\.md)$/;
+// 不进清单的目录：发布页文案与归档目录
+const LIVE_DOC_EXCLUDED_DIR = /^docs\/(release\/github-release|archive)\//;
+// 文件名带版本号的发布材料（如某版本的发布说明、打标签清单）不进清单
+const VERSIONED_NAME = /(^|[^A-Za-z0-9])v\d+(\.\d+)+/i;
+// 清单自身不进清单
+const MANIFEST_NAME = /^docs\/RELEASE-MANIFEST(?:-[^/]+)?\.json$/;
 
 function usage(message) {
   console.error(message);
-  console.error("用法：node tools/release-manifest.mjs <write|check|index> [选项]（见文件首注释或《文档骨架与套件发布清单》手册）");
+  console.error("用法：node tools/release-manifest.mjs <write|check|index> [选项]（见文件首注释或《文档骨架与发布清单》手册）");
   process.exit(2);
 }
 
@@ -63,7 +74,7 @@ function parseArgs(argv) {
 }
 
 function runGit(root, gitArgs) {
-  const r = spawnSync("git", ["-C", root, ...gitArgs], {
+  const r = spawnSync("git", ["-C", root, "-c", "core.quotePath=false", ...gitArgs], {
     encoding: "buffer",
     maxBuffer: 256 * 1024 * 1024,
     windowsHide: true,
@@ -95,31 +106,45 @@ function localDate() {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-// 解析 docs/README.md 第 2.1 节表：取每行第一列反引号里的路径；没有该节时返回 null
-function parseSuiteTable(markdown) {
-  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
-  const start = lines.findIndex((l) => /^### 2\.1\b/.test(l));
-  if (start < 0) return null;
-  const paths = [];
-  for (let i = start + 1; i < lines.length; i += 1) {
-    const l = lines[i];
-    if (/^#{1,3} /.test(l)) break;
-    const m = l.match(/^\|\s*`([^`]+)`/);
-    if (m) paths.push(m[1]);
+// 判断路径是否属于活文档清单
+function isLiveDoc(path) {
+  if (!LIVE_DOC_PATH.test(path)) return false;
+  if (LIVE_DOC_EXCLUDED_DIR.test(path) || MANIFEST_NAME.test(path)) return false;
+  return !VERSIONED_NAME.test(path);
+}
+
+// 取某提交的活文档清单（路径按字典序）；用 -z 取原始路径，避免非 ASCII 文件名被转义
+function listLiveDocs(root, commit) {
+  const out = runGit(root, ["ls-tree", "-r", "--name-only", "-z", commit]).toString("utf8");
+  return out.split("\0").filter(Boolean).filter(isLiveDoc).sort();
+}
+
+// 读取某提交里 package.json 的版本串；读不到返回 null
+function packageVersionAt(root, commit) {
+  const buf = commit ? showAt(root, commit, "package.json") : null;
+  const text = buf ? buf.toString("utf8") : (existsSync(join(root, "package.json")) ? readFileSync(join(root, "package.json"), "utf8") : "");
+  if (!text) return null;
+  try {
+    const v = JSON.parse(text).version;
+    return typeof v === "string" && v.trim() ? v.trim() : null;
+  } catch {
+    return null;
   }
-  return paths;
 }
 
 function cmdWrite(args) {
   const root = resolve(args.root || REPO_ROOT);
-  const suite = typeof args.suite === "string" ? args.suite.trim() : "";
-  if (!suite) usage("write 需要 --suite <套件版本>");
-  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(suite)) fail(`套件版本号只能含字母、数字、点、下划线与短横线：${suite}`);
+  if (args.suite !== undefined) fail("清单不再按套件版本生成：请改用 --version <产品版本>");
+  const version = typeof args.version === "string" ? args.version.trim() : "";
+  if (!version) usage("write 需要 --version <产品版本>");
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(version)) fail(`版本号只能含字母、数字、点、下划线与短横线：${version}`);
   const commit = runGit(root, ["rev-parse", "--verify", `${args["source-commit"] || "HEAD"}^{commit}`]).toString("utf8").trim();
-  const indexBuf = showAt(root, commit, "docs/README.md");
-  if (!indexBuf) fail(`提交 ${commit.slice(0, 7)} 没有 docs/README.md`);
-  const paths = parseSuiteTable(indexBuf.toString("utf8"));
-  if (!paths || paths.length === 0) fail("docs/README.md 没有可解析的第 2.1 节表（标题须为「### 2.1 …」，首列为反引号路径）");
+  const packageVersion = packageVersionAt(root, commit);
+  if (!packageVersion) fail(`提交 ${commit.slice(0, 7)} 的 package.json 没有可解析的 version 字段`);
+  if (version !== packageVersion) fail(`清单版本 ${version} 与 package.json 的 version（${packageVersion}）不一致`);
+
+  const paths = listLiveDocs(root, commit);
+  if (paths.length === 0) fail(`提交 ${commit.slice(0, 7)} 没有活文档（docs/**/*.md|yaml|yml|json 与根目录 *.md）`);
 
   const files = {};
   const missing = [];
@@ -131,31 +156,42 @@ function cmdWrite(args) {
     }
     files[p] = { size: buf.length, sha256: sha256(buf) };
   }
-  if (missing.length > 0) fail(`以下套件文件在提交 ${commit.slice(0, 7)} 中不存在：\n  ${missing.join("\n  ")}`);
+  if (missing.length > 0) fail(`以下文件在提交 ${commit.slice(0, 7)} 中不存在：\n  ${missing.join("\n  ")}`);
 
   // 清单记录提交里的内容；工作区另有未提交改动时只提示，不改变结果
-  const status = runGit(root, ["status", "--porcelain", "--", ...paths]).toString("utf8").trim();
-  if (status) {
-    console.warn(`提示：以下套件文件在工作区有未提交改动，清单记录的是提交 ${commit.slice(0, 7)} 的内容：\n${status}`);
+  const status = runGit(root, ["status", "--porcelain", "--untracked-files=no"]).toString("utf8");
+  const changed = status.split(/\r?\n/).filter(Boolean).map((l) => l.slice(3).trim()).filter((p) => files[p]);
+  if (changed.length > 0) {
+    console.warn(`提示：以下文件在工作区有未提交改动，清单记录的是提交 ${commit.slice(0, 7)} 的内容：\n  ${changed.join("\n  ")}`);
   }
 
   const manifest = {
-    suite_version: suite,
+    version,
     generated_at: localDate(),
     source_commit: commit,
     description: typeof args.description === "string" ? args.description : "",
     files,
   };
-  const out = resolve(root, args.out || join("docs", `RELEASE-MANIFEST-${suite}.json`));
+  const out = resolve(root, args.out || join("docs", `RELEASE-MANIFEST-${version}.json`));
   writeFileSync(out, `${JSON.stringify(manifest, null, 2)}\n`);
   const shown = relative(root, out).startsWith("..") ? out : relative(root, out);
-  console.log(`已写入 ${shown}：套件 ${suite}，${Object.keys(files).length} 个文件，来源提交 ${commit}`);
+  console.log(`已写入 ${shown}：版本 ${version}，${Object.keys(files).length} 个文件，来源提交 ${commit}`);
 }
 
 function cmdCheck(args) {
   const root = resolve(args.root || REPO_ROOT);
-  const manifestPath = resolve(root, args.manifest || join("docs", "RELEASE-MANIFEST.json"));
-  if (!existsSync(manifestPath)) fail(`清单文件不存在：${relative(root, manifestPath)}`);
+  let manifestPath;
+  if (typeof args.manifest === "string") {
+    manifestPath = resolve(root, args.manifest);
+  } else {
+    // 缺省按 package.json 的版本推定清单文件
+    const v = packageVersionAt(root, null);
+    if (!v) fail("工作区 package.json 没有可解析的 version 字段，请用 --manifest 指定清单");
+    manifestPath = join(root, "docs", `RELEASE-MANIFEST-${v}.json`);
+  }
+  if (!existsSync(manifestPath)) {
+    fail(`清单文件不存在：${relative(root, manifestPath)}${typeof args.manifest === "string" ? "" : "（按 package.json 的版本推定，可用 --manifest 指定）"}`);
+  }
   let manifest;
   try {
     manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
@@ -167,13 +203,17 @@ function cmdCheck(args) {
   }
 
   // 新清单带 source_commit，路径相对仓库根；旧清单不带，路径相对 --base 给出的目录
+  const legacy = !manifest.source_commit;
   let base = typeof args.base === "string" ? args.base.replace(/\\/g, "/").replace(/\/+$/, "") : "";
-  if (!manifest.source_commit && typeof args.base !== "string") {
+  if (legacy && typeof args.base !== "string") {
     usage("这份清单没有 source_commit 字段（旧版写法，路径相对 docs/），请同时给出 --base docs 与 --at <提交>");
   }
   const at = runGit(root, ["rev-parse", "--verify", `${args.at || manifest.source_commit || "HEAD"}^{commit}`]).toString("utf8").trim();
+  const strict = args.strict === true;
   const problems = [];
+  const notes = [];
   let matched = 0;
+  let drifted = 0;
   for (const [p, rec] of Object.entries(manifest.files)) {
     const full = base ? `${base}/${p}` : p;
     const buf = showAt(root, at, full);
@@ -183,39 +223,47 @@ function cmdCheck(args) {
     }
     const actual = { size: buf.length, sha256: sha256(buf) };
     if (actual.size !== rec.size || actual.sha256 !== rec.sha256) {
-      problems.push({ path: p, kind: "字节数或摘要不符", expected: rec, actual });
+      // 字节数与摘要按来源提交判定；核对其它提交时只有 --strict 才判不符，否则只提示漂移
+      if (legacy || strict || at === manifest.source_commit) {
+        problems.push({ path: p, kind: "字节数或摘要不符", expected: rec, actual });
+      } else {
+        drifted += 1;
+        notes.push(`提示：${p} 在提交 ${at.slice(0, 7)} 相对来源提交 ${manifest.source_commit.slice(0, 7)} 的字节数或摘要不同（未用 --strict，不判不符）`);
+      }
     } else {
       matched += 1;
     }
   }
 
-  // 清单文件集须与该提交 docs/README.md 第 2.1 节表一致；旧版索引没有该表时跳过并说明
-  let indexNote = "";
-  const indexPath = base ? `${base}/README.md` : "docs/README.md";
-  const indexBuf = showAt(root, at, indexPath);
-  const indexed = indexBuf ? parseSuiteTable(indexBuf.toString("utf8")) : null;
-  if (!indexed) {
-    indexNote = indexBuf
-      ? `提交 ${at.slice(0, 7)} 的 ${indexPath} 没有第 2.1 节表，未核对清单与索引的文件集`
-      : `提交 ${at.slice(0, 7)} 没有 ${indexPath}，未核对清单与索引的文件集`;
+  // 新清单的文件集须与 --at 提交的活文档清单一致；旧版清单（套件口径）没有这一口径，跳过并说明
+  let setNote = "";
+  if (legacy) {
+    setNote = "旧版清单（套件口径）：不核对文件集";
   } else {
+    const live = listLiveDocs(root, at);
     const inManifest = new Set(Object.keys(manifest.files));
-    const inIndex = new Set(indexed);
-    for (const p of inManifest) if (!inIndex.has(p)) problems.push({ path: p, kind: "清单有而索引第 2.1 节表没有" });
-    for (const p of inIndex) if (!inManifest.has(p)) problems.push({ path: p, kind: "索引第 2.1 节表有而清单没有" });
+    const inLive = new Set(live);
+    for (const p of inManifest) if (!inLive.has(p)) problems.push({ path: p, kind: "清单有而该提交的活文档清单没有" });
+    for (const p of inLive) if (!inManifest.has(p)) problems.push({ path: p, kind: "该提交的活文档清单有而清单没有" });
   }
 
   const shown = relative(root, manifestPath).startsWith("..") ? manifestPath : relative(root, manifestPath);
-  console.log(`清单 ${shown}：套件 ${manifest.suite_version || "（未写）"}，${Object.keys(manifest.files).length} 个文件；核对提交 ${at}${base ? `，路径相对 ${base}/` : ""}`);
-  if (indexNote) console.log(`说明：${indexNote}`);
+  console.log(`清单 ${shown}：版本 ${manifest.version || manifest.suite_version || "（未写）"}，${Object.keys(manifest.files).length} 个文件；核对提交 ${at}${base ? `，路径相对 ${base}/` : ""}`);
+  for (const n of notes) console.log(n);
+  if (setNote) console.log(`说明：${setNote}`);
   for (const p of problems) {
     console.log(`不符：${p.path}：${p.kind}${p.actual ? `（清单 ${p.expected.size} 字节 / ${p.expected.sha256.slice(0, 12)}…，提交 ${p.actual.size} 字节 / ${p.actual.sha256.slice(0, 12)}…）` : ""}`);
   }
-  console.log(problems.length === 0 ? `通过：${matched} 个文件的字节数与摘要一致` : `不通过：${problems.length} 处不符`);
+  if (problems.length === 0) {
+    const driftText = drifted ? `，${drifted} 个文件相对来源提交有漂移（未按严格口径判定）` : "";
+    console.log(`通过：${matched} 个文件的字节数与摘要一致${driftText}${legacy ? "" : "，文件集与活文档清单一致"}`);
+  } else {
+    console.log(`不通过：${problems.length} 处不符`);
+  }
   if (typeof args.json === "string") {
     writeFileSync(resolve(root, args.json), `${JSON.stringify({
-      command: "check", manifest: relative(root, manifestPath), suite_version: manifest.suite_version || null,
-      commit: at, base: base || null, matched, problems, index_note: indexNote,
+      command: "check", manifest: shown, version: manifest.version || manifest.suite_version || null,
+      commit: at, base: base || null, matched, drifted, file_set_checked: !legacy, problems, notes,
     }, null, 2)}\n`);
   }
   process.exit(problems.length === 0 ? 0 : 1);
