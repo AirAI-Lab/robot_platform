@@ -87,8 +87,10 @@ mAP@0.5为正式门，但报告必须同时给出AP50:95、每类Precision/Recal
 
 ## 6. 证据包目录建议
 
+现行验收记录直接放在 `docs/acceptance/STG-0/`，索引见该目录的 `README.md` 与 `manifest.md`；按版本分建子目录是建议布局，尚未建立。
+
 ```text
-acceptance/STG-0/V1.0/
+docs/acceptance/STG-0/v<版本>/
   00-test-plan.md
   01-environment-and-hardware.yaml
   02-code-and-model-versions.yaml
