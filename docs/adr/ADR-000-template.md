@@ -1,6 +1,9 @@
 # ADR-000：决策标题
 
-**文档编号：ADR-000 | 文档版本：V1.0 | 套件版本：V1.0 | 状态：Proposed / Accepted / Superseded**
+> 文档编号：ADR-000
+> 适用版本：<版本号>
+> 更新日期：YYYY-MM-DD
+> 状态：Proposed / Accepted / Superseded
 
 - 日期：YYYY-MM-DD
 - 提案人：

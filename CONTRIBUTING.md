@@ -18,7 +18,7 @@
 ```bash
 npm ci
 npm run -s check:contracts
-npm run -s index:check    # 文档索引里的本仓路径可达（《文档骨架与套件发布清单》手册第 3 节）
+npm run -s index:check    # 文档索引里的本仓路径可达（《文档骨架与发布清单》手册第 3 节）
 
 python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -p "test_*.py" -v
@@ -37,7 +37,7 @@ python -m unittest discover -s tests -p "test_*.py" -v
 
 1. `contracts/schemas/*.json` 与 `contracts/mqtt-topics.yaml` 是各仓类型的唯一来源；TypeScript、Java、C++ 三端的取源方式与版本钉住见[契约 Codegen 接线规范](contracts/CODEGEN.md)。
 2. 修改契约后执行 `npm run -s gen:contracts` 重新生成 `contracts/gen/types`，再执行 `npm run -s check:contracts`；生成物与契约在同一提交入库，不手改生成文件。
-3. 套件发布清单在套件文件全部入库后生成与核对：`npm run -s manifest:write -- --suite <套件版本>`、`npm run -s manifest:check -- --manifest docs/RELEASE-MANIFEST-<套件版本>.json`；做法见《文档骨架与套件发布清单》手册第 2 节。
+3. 版本清单在文档全部入库后生成与核对：`npm run -s manifest:write -- --version <产品版本>`、`npm run -s manifest:check -- --manifest docs/RELEASE-MANIFEST-<产品版本>.json`；做法见《文档骨架与发布清单》手册第 2 节。
 4. 涉及三个及以上仓库的变更，先在本仓合入契约，再由各仓升级引用并重新生成（工程规范第 4.1 节第 4 条）；契约的版本策略与变更门禁见[契约治理规约](contracts/README.md)。
 
 ## 安全

@@ -53,7 +53,7 @@
 git clone <本仓地址> && cd robot_platform
 npm ci --ignore-scripts        # 门禁与契约检查工具链
 npm run check:contracts        # 契约漂移检查
-npm run gate                   # 仓库门禁十项
+npm run gate                   # 仓库门禁十一项
 python -m pip install -r requirements-dev.txt
 python tools/dev.py doctor                 # 本机环境自检
 python tools/dev.py new plugin my-detector   # 生成算法插件模板
