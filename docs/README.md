@@ -78,6 +78,9 @@
 | `docs/team/carrier-group-plan.md` | 载体组计划 | 1.1.0 |
 | `docs/team/perception-group-plan.md` | 感知组计划 | 1.1.0 |
 | `docs/team/governance-group-plan.md` | 治理组计划 | 1.1.0 |
+| `docs/team/personal-development-plan.md` | 岗位与个人发展计划：双线模型、五阶段框架、成长卡与命题卡模板、软硬交接表（填写件不入仓） | 1.1.0 |
+| `docs/team/algorithm-post-stage-tables.md` | 算法岗四岗阶段全表（附表） | 1.1.0 |
+| `docs/team/software-hardware-post-stage-tables.md` | 软件岗与硬件岗阶段全表（附表） | 1.1.0 |
 | `docs/agents/ai-agent-organization-design.md` | 研发协作智能体的职责、权限与治理 | 1.1.0 |
 | `docs/agents/role-document-agent-usage-guide.md` | 各岗位必读文件与智能体使用指南 | 1.1.0 |
 | `docs/release/v1.1.0-scope.md` | v1.1.0 版本范围清单（已发布版本的范围依据） | v1.1.0 |
