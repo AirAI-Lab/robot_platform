@@ -1,8 +1,7 @@
 # 术语与命名规范
 
-> 适用版本：随仓库演进（v1.1.0 起执行）
-> 文档版本：V1.9
-> 更新日期：2026-12-27
+> 适用版本：1.1.0
+> 更新日期：2026-12-29
 > 状态：正式
 >
 > 维护：契约维护方
@@ -281,7 +280,7 @@
 | 规范类 | `docs/<大写英文短横线>.md` | `docs/TERMINOLOGY-AND-NAMING.md` | `docs/命名规范(终稿2).md` |
 | 手册类 | `docs/manuals/<两位序号>-<中文名>.md` | `docs/manuals/09-版本发布流程.md` | `docs/manuals/发布流程-最终版.md` |
 | 设计、部署、运维类 | `docs/design/`、`docs/deployment/`、`docs/operations/` 下用小写英文短横线 | `docs/deployment/zlm-callback-forwarding.md` | `docs/deployment/DEPLOY-20261222-0230-rebase.md`（带日期的一次性记录，应归档） |
-| 版本发布材料 | `docs/release/v<版本号>-<类型>.md`（唯一允许带版本号的文件名） | `docs/release/v1.0.3-tag-checklist.md` | `docs/release/v1.0.3-tag-checklist-最终.md` |
+| 版本发布材料 | `docs/release/v<版本号>-<类型>.md`（唯一允许带版本号的文件名；发布说明模板等非冻结模板不带版本号） | `docs/release/v1.0.3-tag-checklist.md` | `docs/release/v1.0.3-tag-checklist-最终.md` |
 | 归档件 | `docs/archive/<YYYY-MM>-<主题>/`，内容不改 | `docs/archive/2026-12-command-loop/` | 在归档件上继续编辑 |
 | 验收与测试证据记录 | `docs/acceptance/`、`docs/qa/` 下用小写英文短横线，文件名允许带证据发生日期（同主题的多份记录按日期区分，不批量改名） | `docs/acceptance/STG-0/G0-06-offline-autonomy-smoke-20261219.md` | `docs/acceptance/STG-0/offline-autonomy-smoke-第二版.md`（用状态词区分多份记录） |
 
@@ -393,6 +392,7 @@
 | 24 | 非规范分支名的处置 | 按协作约定沿用的非规范分支名（如 feature/repo-gate-v2）使用期间不改名，合入主干前改为规范名；提交哈希不变，不影响各仓对固定提交的引用 | 按默认建议执行（2026-12-26 起；项目负责人可否决） | 本规范第 3.3 节第 6 条 |
 | 25 | 术语豁免的登记方式 | 优先用上下文规则与点名旧称的逐文件豁免，不按整目录豁免旧称，历史存证位置除外；到期版本与摘要口径见《文档规范》第 7.2 节 | 评审确认（规范评审，2026-12-26；项目负责人可否决） | 本规范第 2.4 节第 5 条 |
 | 26 | 架构决策编号与过程批次代号 | `ADR-数字` 属正式引用，可出现在活跃文档、变更日志与源码注释；过程批次代号与沟通编号不得出现在活跃文档、变更日志与源码注释，历史存证位置除外 | 评审确认（规范评审，2026-12-27；项目负责人可否决） | 本规范第 6.3 节第 3 条 |
+| 27 | 文档版本与套件版本 | 取消文档私有版本号与套件版本：文首只写「适用版本」，取值为仓库版本串（`package.json` 的 `version`）；文件名与标题不带文档版本号；节标题的版本标注用日期 | 评审确认（2026-12-29；项目负责人可否决） | 本规范第 6.1 节规则行；`docs/DOCUMENT-CONTROL.md` 第 3 节 |
 
 ## 10. 评审记录
 

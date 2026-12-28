@@ -3,7 +3,7 @@
 用法、判定口径、配置写法与接入持续集成的方式见 `docs/manuals/16-仓库门禁.md`。
 
 - `src/gate.ts`：命令行入口（`npm run gate`）。
-- `src/checks/`：十项检查，每项一个文件。
+- `src/checks/`：十一项检查，每项一个文件。
 - `src/config.ts`、`src/files.ts`、`src/text.ts`、`src/report.ts`、`src/sanitize.ts`、`src/terminology-source.ts`：配置、文件来源、文本辅助、结果输出、理由防泄漏与术语规范解析。
 - `tests/selftest.ts`：自测（`npm run test:repo-gate`），样例在系统临时目录生成，不入仓。
 

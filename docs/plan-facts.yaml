@@ -1,20 +1,19 @@
-# 单一事实源：本套件内所有正式指标、编号和规划数值以此文件为准。
-# 文档版本：V1.4 | 套件版本：V1.2 | 发布日期：2026-12-26
+# 单一事实源：本版本内所有正式指标、编号和规划数值以此文件为准。
+# 适用版本：1.1.0 | 更新日期：2026-12-29 | 状态：正式
 # 修改规则：指标/时间/岗位/硬件事实先改本文件，再同步PLAN、团队计划与验收目录。
 # 公开副本说明：定价、付款条款、收入与利润目标、成本与融资规划不随本仓公开，相关区块已移除；完整版见档案仓。
-# V1.3（2026-12-26）：按 v1.0.3 十仓发布终态复核——仓库拓扑改为十仓正式仓库、代码资产状态改为已发布、补发布验证事件；指标、预算、时间、岗位与硬件数值未改动。
-# V1.4（2026-12-26）：按 v1.1.0 已确认范围复核——开发机口径更正为「开发与演示一体机（与站点服务器同机）」（原表述为站点服务器本机）；指标、预算、时间、岗位与硬件数值未改动。
+# 修订一（2026-12-26）：按 v1.0.3 十仓发布终态复核——仓库拓扑改为十仓正式仓库、代码资产状态改为已发布、补发布验证事件；指标、预算、时间、岗位与硬件数值未改动。
+# 修订二（2026-12-26）：按 v1.1.0 已确认范围复核——开发机口径更正为「开发与演示一体机（与站点服务器同机）」（原表述为站点服务器本机）；指标、预算、时间、岗位与硬件数值未改动。
 
 meta:
   document_id: FACTS-001
-  document_version: "V1.4"
-  suite_version: "V1.2"
+  document_version: "1.1.0"
   release_date: "2026-12-26"
   timezone: "Asia/Shanghai"
   status: "approved-baseline"
   source_of_truth_for: [metrics, stage_dates, staffing, hardware, identifiers]
 
-# 现实基线字段（V1.2 新增，2026-12-17 用户裁决回灌；来源=《产品理解与资产基线》V1.0 三轮审计）
+# 现实基线字段（2026-12-17 新增，用户裁决回灌；来源=《产品理解与资产基线》三轮审计）
 reality:
   repo_topology:
     active_repos: 10
@@ -35,8 +34,8 @@ reality:
       edge_hw: "7de6c60"
       ZLMediaKit: "3d67d52（发布分支 release/2026.06.14-5f11d3b）"
     authority_docs:
-      - "docs/architecture/空地协同系统总体架构设计.md (V1.1)"
-      - "docs/repository-relationship.md (V4.2)"
+      - "docs/architecture/空地协同系统总体架构设计.md"
+      - "docs/repository-relationship.md"
   edge_agent:
     status: "已随 v1.0.3 发布（站点自治智能体，标签指向提交 1c1a24d，仅版本对齐；随空间智能平台部署于站点服务器）"
     role: "站点自治智能体：工单引擎+对象台账+认知决策+断网自治（闭环面，非管理面重建）"
@@ -398,7 +397,7 @@ identifiers:
   quality_delivery_roles: [T1, D1]
 
 code_assets:
-  # 状态口径（V1.3）：十个正式仓库均已随 v1.0.3 发布；标签指向的提交见 reality.repo_topology.tag_commits。
+  # 状态口径（2026-12-26 修订）：十个正式仓库均已随 v1.0.3 发布；标签指向的提交见 reality.repo_topology.tag_commits。
   - id: CODE-HUB
     repository: "robot_platform"
     product_name: "无人系统契约中枢"
