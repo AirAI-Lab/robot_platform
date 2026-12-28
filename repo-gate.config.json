@@ -36,21 +36,6 @@
           "机器狗平台"
         ],
         "reason": "第 2.1 节命名禁令条文需点名禁用旧称（术语规范第 2.4 节第 2 条）"
-      },
-      {
-        "path": "docs/release/v1.0.3-ops-faq.md",
-        "reason": "已发布版本的发布说明与打标签清单，历史存证不改写",
-        "until": "v1.1.1"
-      },
-      {
-        "path": "docs/release/v1.0.3-compatibility-matrix.md",
-        "reason": "已发布版本的发布说明与打标签清单，历史存证不改写",
-        "until": "v1.1.1"
-      },
-      {
-        "path": "docs/release/release-acceptance-record-template.md",
-        "reason": "v1.0.3 验收记录模板，待发布收尾后统一更正术语",
-        "until": "v1.1.1"
       }
     ],
     "context": [
@@ -69,73 +54,7 @@
   },
   "docsSkeleton": {
     "exempt": [],
-    "exemptMetadata": [
-      {
-        "path": "docs/manuals/03-部署指南.md",
-        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
-        "until": "v1.1.0"
-      },
-      {
-        "path": "docs/manuals/05-接入协议.md",
-        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
-        "until": "v1.1.0"
-      },
-      {
-        "path": "docs/manuals/06-验收与安全.md",
-        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
-        "until": "v1.1.0"
-      },
-      {
-        "path": "docs/manuals/08-兼容性矩阵.md",
-        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
-        "until": "v1.1.0"
-      },
-      {
-        "path": "docs/manuals/09-版本发布流程.md",
-        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
-        "until": "v1.1.0"
-      },
-      {
-        "path": "docs/manuals/10-密钥轮换.md",
-        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
-        "until": "v1.1.0"
-      },
-      {
-        "path": "docs/manuals/12-演示与验收手册.md",
-        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
-        "until": "v1.1.0"
-      },
-      {
-        "path": "docs/manuals/14-商业GA稳定性测试基线.md",
-        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
-        "until": "v1.1.0"
-      },
-      {
-        "path": "docs/manuals/15-能力状态与发布口径.md",
-        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
-        "until": "v1.1.0"
-      },
-      {
-        "path": "docs/manuals/R1.4-建图操作手册.md",
-        "reason": "存量手册无文首元数据，随商用规范化版本补齐（文档规范第 2.3 节、第 9 节第 13 项）",
-        "until": "v1.1.0"
-      },
-      {
-        "path": "docs/manuals/13-运维FAQ与现场排障.md",
-        "reason": "存量手册缺「维护」行，随商用规范化版本补齐（文档规范第 2.3 节第 1 条、第 9 节第 13 项）",
-        "until": "v1.1.0"
-      },
-      {
-        "path": "docs/STANDARDS.md",
-        "reason": "存量规范的文首元数据随商用规范化版本补齐",
-        "until": "v1.1.0"
-      },
-      {
-        "path": "docs/DOCUMENT-CONTROL.md",
-        "reason": "存量规范的文首元数据随商用规范化版本补齐",
-        "until": "v1.1.0"
-      }
-    ]
+    "exemptMetadata": []
   },
   "rootEntries": {
     "allow": [
