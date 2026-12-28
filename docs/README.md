@@ -79,8 +79,8 @@
 | `docs/team/governance-group-plan.md` | 治理组计划 | 随仓库演进 |
 | `docs/agents/ai-agent-organization-design.md` | 研发协作智能体的职责、权限与治理 | 随仓库演进 |
 | `docs/agents/role-document-agent-usage-guide.md` | 各岗位必读文件与智能体使用指南 | 随仓库演进 |
-| `docs/release/v1.1.0-scope.md` | v1.1.0 版本范围清单（进行中） | v1.1.0 |
-| `docs/release/v1.1.0-version-node-steps.md` | v1.1.0 版本节点的中枢侧步骤（草稿：只列步骤，不预填哈希与日期） | v1.1.0 |
+| `docs/release/v1.1.0-scope.md` | v1.1.0 版本范围清单（已发布版本的范围依据） | v1.1.0 |
+| `docs/release/v1.1.0-version-node-steps.md` | v1.1.0 版本节点的中枢侧步骤（已执行；执行记录见打标签清单第十节） | v1.1.0 |
 
 ## 6. 决策
 
@@ -111,8 +111,8 @@
 | `docs/release/v1.0.0-release-notes-template.md`、`docs/release/release-acceptance-record-template.md` | 发布说明模板与验收记录模板 | 随仓库演进 |
 | `docs/release/naming-final-v1.md` | 命名终审记录 | v1 |
 | `docs/release/zlm-fork-statement.md` | 流媒体引擎定制分支说明文案 | 随仓库演进 |
-| `docs/release/v1.1.0-release-notes.md` | v1.1.0 总发布说明（定稿，待执行） | v1.1.0 |
-| `docs/release/v1.1.0-tag-checklist.md`、`docs/release/v1.1.0-release-redaction-checklist.md` | v1.1.0 打标签清单（按各仓主干读回更新状态行）与发布前脱敏核对单 | v1.1.0 |
+| `docs/release/v1.1.0-release-notes.md` | v1.1.0 总发布说明（已执行） | v1.1.0 |
+| `docs/release/v1.1.0-tag-checklist.md`、`docs/release/v1.1.0-release-redaction-checklist.md` | v1.1.0 打标签清单（九仓已执行；无人系统契约中枢标签随后登记）与发布前脱敏核对单 | v1.1.0 |
 | `docs/release/v1.1.0-compatibility-matrix.md`、`docs/release/v1.1.0-ops-faq.md` | v1.1.0 兼容矩阵与运维问答 | v1.1.0 |
 | `docs/release/github-release/v1.1.0/` | v1.1.0 发布页文案（目录说明与十仓正文） | v1.1.0 |
 | `docs/release/exemption-review.md` | 整目录豁免复核清单（读数已列；收窄由各仓归属方执行） | v1.1.0 |
