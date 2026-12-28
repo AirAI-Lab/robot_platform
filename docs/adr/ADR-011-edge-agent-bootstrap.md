@@ -9,7 +9,7 @@
 - 提案人：架构组（基于评审确认）
 - 决策Owner：用户
 - 影响仓：edge_agent（新建·第 7 活跃仓）、spatial_platform、robotdog_runtime、edge_infer、robot_platform
-- 关联文档：《空地协同系统总体架构设计》 §2/§5-E；《产品理解与资产基线》 张力 C 修正
+- 关联文档：《空地协同系统总体架构设计》§2/§5-E；《产品理解与资产基线》张力 C 修正
 
 ## 1. 背景与问题
 

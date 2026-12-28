@@ -29,10 +29,10 @@
 | `contracts/gen/` | 生成类型与契约检查脚本 | 1.1.0 |
 | `contracts/samples/` | 每份 Schema 的合法与应拒绝样例 | 1.1.0 |
 | `contracts/drafts/` | 草案与字段提案（未冻结，不参与生成类型） | 1.1.0 |
-| `contracts/SYNC-STATUS.md` | 契约修订的逐消费仓同步清单 | 1.1.0 |
-| `contracts/rest-resources.md` | REST 资源名词表 | 1.1.0 |
-| `contracts/obstacle-tier-mapping.md` | 避障等级对照表 | 1.1.0 |
-| `contracts/waypoint-action-vocabulary.md` | 到点动作词表 | 1.1.0 |
+| `contracts/SYNC-STATUS.md` | 契约修订的逐消费仓同步清单 | 随仓库演进 |
+| `contracts/rest-resources.md` | REST 资源名词表 | 随仓库演进 |
+| `contracts/obstacle-tier-mapping.md` | 避障等级对照表 | 随仓库演进 |
+| `contracts/waypoint-action-vocabulary.md` | 到点动作词表 | 随仓库演进 |
 | `contracts/task-progress-phase-vocabulary.md` | 任务进度阶段词表 | 1.1.0 |
 | `contracts/cross-carrier-confirmation-design.md` | 跨载体确认设计 | 1.1.0 |
 | `contracts/CODEGEN.md` | 契约生成流程 | 1.1.0 |
@@ -62,7 +62,7 @@
 
 ## 4. 手册
 
-手册索引见 `docs/manuals/README.md`（01 至 10、12 至 16、18、19 与建图操作手册）。入口：产品概述、快速开始、部署指南、开发指南、接入协议、验收与安全、授权说明、兼容性矩阵、版本发布流程、密钥轮换、演示与验收、运维问答、稳定性测试基线、能力状态口径、仓库门禁、18-文档骨架与发布清单、商用合规口径。
+手册索引见 `docs/manuals/README.md`（01 至 10、12 至 16、18、19 与建图操作手册）。入口：产品概述、快速开始、部署指南、开发指南、接入协议、验收与安全、授权说明、兼容性矩阵、版本发布流程、密钥轮换、演示与验收、运维问答、稳定性测试基线、能力状态口径、仓库门禁、文档骨架与发布清单、商用合规口径。
 
 ## 5. 计划与分工
 

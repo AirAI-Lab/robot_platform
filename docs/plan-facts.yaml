@@ -35,7 +35,7 @@ reality:
       ZLMediaKit: "3d67d52（发布分支 release/2026.06.14-5f11d3b）"
     authority_docs:
       - "docs/architecture/空地协同系统总体架构设计.md"
-      - "docs/repository-relationship.md"
+      - "docs/repository-guide.md"
   edge_agent:
     status: "已随 v1.0.3 发布（站点自治智能体，标签指向提交 1c1a24d，仅版本对齐；随空间智能平台部署于站点服务器）"
     role: "站点自治智能体：工单引擎+对象台账+认知决策+断网自治（闭环面，非管理面重建）"
