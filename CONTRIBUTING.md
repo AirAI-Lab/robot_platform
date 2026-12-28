@@ -18,7 +18,7 @@
 ```bash
 npm ci
 npm run -s check:contracts
-npm run -s index:check    # 文档索引里的本仓路径可达（《文档骨架与套件发布清单》手册第 3 节）
+npm run -s index:check    # 文档索引里的本仓路径可达（《文档骨架与发布清单》手册第 3 节）
 
 python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -p "test_*.py" -v

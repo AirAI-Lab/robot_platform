@@ -60,7 +60,7 @@ const UNC_HOST = ["file", "server-01"].join("");
 const UNC_PATH = "\\\\" + [UNC_HOST, "share", "data"].join("\\");
 const UNC_PATH_FWD = "//" + UNC_HOST + "/share/data";
 
-const META = ["> 适用版本：随仓库演进", "> 更新日期：2026-12-26", "> 状态：正式", "> 维护：平台侧"];
+const META = ["> 适用版本：1.1.0", "> 更新日期：2026-12-26", "> 状态：正式", "> 维护：平台侧"];
 const CHANGELOG_OK = [
   "# 变更日志",
   "",
