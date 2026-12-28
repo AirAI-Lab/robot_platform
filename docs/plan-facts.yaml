@@ -4,11 +4,12 @@
 # 公开副本说明：定价、付款条款、收入与利润目标、成本与融资规划不随本仓公开，相关区块已移除；完整版见档案仓。
 # 修订一（2026-12-26）：按 v1.0.3 十仓发布终态复核——仓库拓扑改为十仓正式仓库、代码资产状态改为已发布、补发布验证事件；指标、预算、时间、岗位与硬件数值未改动。
 # 修订二（2026-12-26）：按 v1.1.0 已确认范围复核——开发机口径更正为「开发与演示一体机（与站点服务器同机）」（原表述为站点服务器本机）；指标、预算、时间、岗位与硬件数值未改动。
+# 修订三（2026-12-29）：登记二十八岗与需求当量口径（最小 23.6、最大 26.5，毛口径）；v1.1.0 之后新设治理-05；旧学科岗位代号自本日起停用；发布状态与标签读数刷新为 v1.1.0；指标、时间与硬件数值未改动。
 
 meta:
   document_id: FACTS-001
   document_version: "1.1.0"
-  release_date: "2026-12-26"
+  release_date: "2026-12-29"
   timezone: "Asia/Shanghai"
   status: "approved-baseline"
   source_of_truth_for: [metrics, stage_dates, staffing, hardware, identifiers]
@@ -21,18 +22,20 @@ reality:
     terminating: []
     planning: []
     external_transition: [合作方平台]
-    release_state: "十仓均已打 v1.0.3 附注标签并各建发布页（2026-12-25 至 2026-12-26）；有变更仓为 robot_platform、spatial_platform、robotdog_runtime、edge_infer，其余六仓仅版本对齐；无终止中或规划中的仓库"
+    release_state: "十仓均已随 v1.0.3 发布（附注标签 2026-12-25 至 2026-12-26），并已统一打 v1.1.0 附注标签（2026-12-28 至 2026-12-29）且各建发布页（2026-12-29）；十个仓库统一版本 v1.1.0、各仓独立标签，仅版本对齐仓为 edge_hw 与 ZLMediaKit；无终止中或规划中的仓库。读数以 docs/release/v1.1.0-tag-checklist.md 第十节为准"
+    # v1.1.0 读数（2026-12-29 读回，以 docs/release/v1.1.0-tag-checklist.md 第十节为准）：值为附注标签剥壳后指向的提交；
+    # 标签对象、打标签时间与发布页读回见该清单；v1.0.3 标签读数见文首修订一。
     tag_commits:
-      robot_platform: "7c2b276"
-      spatial_platform: "3d0e5f0"
-      robotdog_runtime: "ccc0c34"
-      uav_runtime: "7fa0bce"
-      edge_infer: "7e86fd7"
-      edge_agent: "1c1a24d"
-      carrier-core: "d84bdcc"
-      robotdog-inspection: "5a49a78"
-      edge_hw: "7de6c60"
-      ZLMediaKit: "3d67d52（发布分支 release/2026.06.14-5f11d3b）"
+      robot_platform: "308b959"
+      spatial_platform: "5e8f61e"
+      robotdog_runtime: "ae6e8ae"
+      uav_runtime: "8f72238"
+      edge_infer: "3a4cc4d"
+      edge_agent: "da6aa6f"
+      carrier-core: "e2557f1"
+      robotdog-inspection: "e48bf01"
+      edge_hw: "adc84bc"
+      ZLMediaKit: "a6f6cc4（发布分支 release/2026.06.14-5f11d3b 的头，与 main 同头）"
     authority_docs:
       - "docs/architecture/空地协同系统总体架构设计.md"
       - "docs/repository-guide.md"
@@ -285,12 +288,20 @@ staffing:
   current_core_team_headcount: 6
   note: "当前核心团队人数不等于FTE；按岗位实际投入折算。FTE目标不受当前人力上限约束。"
   fte_targets: {2027: 13, 2028: 15, 2029: 18, 2030: 22, 2031: 28}
+  post_count: 28
+  post_inventory: "docs/team/team-capability-matrix.md 第 3 节（岗位编号与岗位名称以该表为准；人员映射由各组组内管理，不入事实表）"
+  demand_fte:
+    min: 23.6
+    max: 26.5
+    basis: "毛口径，不含研究工时折算；按能力矩阵第 3 节逐岗求和（载体-06 按 1.0 评估），未扣除可兼岗位的重叠；岗位按目标配置，不按现行编制裁剪"
+  new_posts_after_v1_1_0: [治理-05]
   role_families:
     management_product_commercial: [CEO, CTO, Product, CFO, PMO, BD-CS]
     software: [S1, S2, S3, S4, S5, S6, S7, S8]
     hardware: [H1, H2, H3]
     algorithm: [A1, A2, A3, A4]
     quality_delivery: [T1, D1]
+  role_families_note: "旧学科岗位代号（S、H、A、T、D 系列）自 2026-12-29 起停用，仅作历史对照，不再用于正式文档；岗位编号以 identifiers.posts 与能力矩阵第 3 节为准。"
 
 autonomy:
   levels:
@@ -395,9 +406,12 @@ identifiers:
   hardware_roles: [H1, H2, H3]
   algorithm_roles: [A1, A2, A3, A4]
   quality_delivery_roles: [T1, D1]
+  # 岗位编号（分组名-两位数字；以 docs/team/team-capability-matrix.md 第 3 节为准，2026-12-29 登记）
+  posts: ["感知-01", "感知-02", "感知-03", "感知-04", "载体-01", "载体-02", "载体-03", "载体-04", "载体-05", "载体-06", "平台-01", "平台-02", "平台-03", "平台-04", "平台-05", "平台-06", "平台-07", "治理-01", "治理-02", "治理-03", "治理-04", "治理-05", "产品-01", "产品-02", "产品-03", "QA-01", "QA-02", "机动-01"]
 
 code_assets:
-  # 状态口径（2026-12-26 修订）：十个正式仓库均已随 v1.0.3 发布；标签指向的提交见 reality.repo_topology.tag_commits。
+  # 状态口径（2026-12-26 修订）：十个正式仓库均已随 v1.0.3 发布，下列 status 保留 v1.0.3 的发布与部署口径；
+  # v1.1.0 标签读数见 reality.repo_topology.release_state 与 tag_commits（2026-12-29 刷新）。
   - id: CODE-HUB
     repository: "robot_platform"
     product_name: "无人系统契约中枢"
