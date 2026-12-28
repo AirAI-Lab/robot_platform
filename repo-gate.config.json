@@ -99,6 +99,7 @@
     "allow": []
   },
   "docVersions": {
+    "include": ["contracts/"],
     "allow": [
       {
         "path": "docs/adr/ADR-000-template.md",

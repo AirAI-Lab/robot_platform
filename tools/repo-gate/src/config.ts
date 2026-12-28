@@ -136,6 +136,8 @@ export interface RepoGateConfig {
   docVersions?: {
     /** 缺省 advise：文首「适用版本」与仓库版本串不一致只列为建议；enforce：不一致即失败。 */
     mode?: "advise" | "enforce";
+    /** 把 `docs/` 外的文档目录纳入适用版本核对：路径前缀数组（目录写法带尾斜杠亦可），如 `["contracts/"]`；缺省不纳入。 */
+    include?: string[];
     /** 模板等确需保留其他写法的文件：逐文件登记豁免并写明理由；临时项写 until。 */
     allow?: Exemption[];
   };
@@ -443,8 +445,13 @@ export function loadConfig(path: string | null, warnings: string[]): RepoGateCon
   const versions = expectSubsection(raw, "docVersions");
   if (versions) {
     const mode = expectEnum(versions, "mode", "docVersions", ["advise", "enforce"] as const);
-    cfg.docVersions = { ...(mode ? { mode } : {}), allow: expectExemptions(versions, "allow", "docVersions") };
-    warnUnknown(versions, ["mode", "allow"], "docVersions", warnings);
+    const include = expectStringArray(versions, "include", "docVersions");
+    cfg.docVersions = {
+      ...(mode ? { mode } : {}),
+      ...(include ? { include } : {}),
+      allow: expectExemptions(versions, "allow", "docVersions"),
+    };
+    warnUnknown(versions, ["mode", "allow", "include"], "docVersions", warnings);
   }
 
   const known = new Set([

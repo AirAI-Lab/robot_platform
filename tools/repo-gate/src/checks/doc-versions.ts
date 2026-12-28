@@ -5,7 +5,8 @@
  * （根目录 `package.json` 的 `version`）。
  * - 范围：`docs/` 下被跟踪的 `.md` / `.yaml` / `.yml` / `.json` 与根目录 `.md`；排除 `docs/archive/`、
  *   `docs/release/github-release/`（发布页文案副本）与文件名带版本号的已发布材料（其适用版本即所属版本，发布后不改写）。
- * - 取值：文首前若干行内首个「适用版本：」行（Markdown 引用块、YAML 文首注释或 `document_version:`）；
+ *   配置 `docVersions.include` 给出路径前缀数组时，把 `docs/` 外的文档类文件一并纳入（缺省不纳入）。
+ * - 取值：文首前若干行内首个「适用版本：」行（Markdown 引用块、YAML 文首注释或 `document_version:`），取到分号为止；
  *   没有这一行的文件不补、不报。
  * - 比对：取值去掉前导 v 后须等于仓库版本串；仓库没有版本串来源（无 `package.json`）时整项跳过。
  * - 模式：缺省报告模式，不符只列为建议、不影响整体结论；配置 `docVersions.mode` 为 `enforce` 时判失败。
@@ -38,10 +39,23 @@ export function isDocPath(rel: string): boolean {
   return !VERSIONED_NAME.test(name);
 }
 
+/** 配置 `docVersions.include` 的命中判定：条目按路径前缀（目录写法带尾斜杠亦可）或整文件路径匹配。 */
+function isIncludePath(rel: string, include: string[]): boolean {
+  if (include.length === 0 || EXCLUDED_DIR.test(rel)) return false;
+  const name = rel.split("/").pop() ?? rel;
+  const dot = name.lastIndexOf(".");
+  if (dot <= 0) return false;
+  if (!DOC_EXTS.has(name.slice(dot).toLowerCase())) return false;
+  return include.some((entry) => {
+    const prefix = entry.replace(/\\/g, "/").replace(/\/+$/, "");
+    return prefix !== "" && (rel === prefix || rel.startsWith(`${prefix}/`));
+  });
+}
+
 /** 取文首「适用版本」取值；没有写法的返回 null。 */
 export function docVersionValue(text: string, isYaml: boolean): { line: number; value: string } | null {
   const lines = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n").slice(0, HEAD_LINES);
-  const mdLine = /^\s*(?:>|#)?\s*\**适用版本\**\s*[：:]\s*[`「『"']*([^\s|｜`」』"')）]+)/;
+  const mdLine = /^\s*(?:>|#)?\s*\**适用版本\**\s*[：:]\s*[`「『"']*([^\s|｜`」』"')）；;]+)/;
   const yamlLine = /^\s*#?\s*(?:document_version|applicable_version)\s*:\s*["']?([^\s"']+)/;
   for (let i = 0; i < lines.length; i++) {
     const m = lines[i].match(mdLine) ?? (isYaml ? lines[i].match(yamlLine) : null);
@@ -86,7 +100,8 @@ export function checkDocVersions(src: FileSource, cfg: RepoGateConfig): CheckRes
   const allow = new RuleSet();
   allow.addExemptions(cfg.docVersions?.allow ?? []);
   const tracked = new Set(src.all);
-  const targets = src.physical.filter((p) => tracked.has(p) && isDocPath(p));
+  const include = cfg.docVersions?.include ?? [];
+  const targets = src.physical.filter((p) => tracked.has(p) && (isDocPath(p) || isIncludePath(p, include)));
   const mismatches: { path: string; line: number; value: string }[] = [];
   for (const rel of targets) {
     const buf = src.read(rel);
@@ -101,7 +116,8 @@ export function checkDocVersions(src: FileSource, cfg: RepoGateConfig): CheckRes
     }
     mismatches.push({ path: rel, line: found.line, value: found.value });
   }
-  result.note = `核对 ${result.scanned} 份文档文首，仓库版本串 ${repoVersion}；${enforce ? "阻断模式" : "报告模式"}`;
+  const includeNote = include.length > 0 ? `；纳入目录 ${include.join("、")}` : "";
+  result.note = `核对 ${result.scanned} 份文档文首，仓库版本串 ${repoVersion}${includeNote}；${enforce ? "阻断模式" : "报告模式"}`;
   if (mismatches.length === 0) return result;
   const describe = (m: { path: string; line: number; value: string }) =>
     `文首「适用版本」为「${m.value}」，与仓库版本串 ${repoVersion} 不一致（文档版本与产品版本同号；模板等确需保留的写法登记豁免并写明理由）`;
