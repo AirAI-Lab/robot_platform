@@ -8,7 +8,9 @@
  *   配置 `docVersions.include` 给出路径前缀数组时，把 `docs/` 外的文档类文件一并纳入（缺省不纳入）。
  * - 取值：文首前若干行内首个「适用版本：」行（Markdown 引用块、YAML 文首注释或 `document_version:`），取到分号为止；
  *   没有这一行的文件不补、不报。
- * - 比对：取值去掉前导 v 后须等于仓库版本串；仓库没有版本串来源（无 `package.json`）时整项跳过。
+ * - 比对：取值去掉前导 v 后须等于仓库版本串。版本串缺省读根目录 `package.json` 的 `version`；
+ *   配置 `docVersions.versionSource` 后按来源读（json 文件字段或正则取值），来源文件缺失、字段缺失
+ *   或取值非法时整项跳过并在结果里写明原因。
  * - 模式：缺省报告模式，不符只列为建议、不影响整体结论；配置 `docVersions.mode` 为 `enforce` 时判失败。
  *   模板等确需保留的写法在配置 `docVersions.allow` 里逐文件登记豁免并写明理由。
  * - 全量与合并请求两种模式的核对范围相同：版本号是全仓一致的口径，不只看增量文件。
@@ -68,16 +70,50 @@ function normalizeVersion(v: string): string {
   return v.replace(/^[vV]/, "");
 }
 
-/** 读取仓库版本串（根目录 `package.json` 的 `version`）；没有时返回 null。 */
-export function repoVersionOf(src: FileSource): string | null {
-  const buf = src.read("package.json");
-  if (!buf) return null;
-  try {
-    const v = JSON.parse(readText(buf)).version;
-    return typeof v === "string" && v.trim() ? v.trim() : null;
-  } catch {
-    return null;
+/** 版本串来源的读出结果：`value` 为取到的版本串；`skip` 为整项跳过并写明原因。 */
+export type RepoVersion =
+  | { value: string; sourceNote: string }
+  | { skip: string };
+
+/** 读取仓库版本串：缺省根目录 `package.json` 的 `version`；配置 `docVersions.versionSource` 后按来源读。 */
+export function resolveRepoVersion(src: FileSource, cfg: RepoGateConfig): RepoVersion {
+  const vs = cfg.docVersions?.versionSource;
+  if (!vs) {
+    const buf = src.read("package.json");
+    if (!buf) return { skip: "仓库没有 `package.json` 版本串（非 Node 仓），跳过适用版本核对" };
+    try {
+      const v = JSON.parse(readText(buf))?.version;
+      if (typeof v === "string" && v.trim()) return { value: v.trim(), sourceNote: "根目录 `package.json` 的 `version`" };
+      return { skip: "根目录 `package.json` 的 `version` 字段缺失或为空，跳过适用版本核对" };
+    } catch {
+      return { skip: "根目录 `package.json` 不是合法 JSON，跳过适用版本核对" };
+    }
   }
+  const kind = vs.kind ?? "json";
+  const path = vs.path ?? "package.json";
+  const buf = src.read(path);
+  if (!buf) return { skip: `版本串来源文件 ${path} 不存在（配置 docVersions.versionSource），跳过适用版本核对` };
+  if (kind === "json") {
+    try {
+      let node: unknown = JSON.parse(readText(buf));
+      for (const key of (vs.field ?? "version").split(".")) {
+        if (node === null || typeof node !== "object") {
+          node = undefined;
+          break;
+        }
+        node = (node as Record<string, unknown>)[key];
+      }
+      const v = typeof node === "string" ? node.trim() : "";
+      if (!v) return { skip: `版本串来源 ${path} 的字段 ${vs.field ?? "version"} 缺失或为空，跳过适用版本核对` };
+      return { value: v, sourceNote: `${path} 的 ${vs.field ?? "version"}` };
+    } catch {
+      return { skip: `版本串来源 ${path} 不是合法 JSON，跳过适用版本核对` };
+    }
+  }
+  const m = readText(buf).match(new RegExp(vs.pattern!));
+  const v = (m?.[1] ?? m?.[0])?.trim() ?? "";
+  if (!v) return { skip: `版本串来源 ${path} 未匹配到版本串（按正则首段取值），跳过适用版本核对` };
+  return { value: v, sourceNote: `${path}（正则取值）` };
 }
 
 export function checkDocVersions(src: FileSource, cfg: RepoGateConfig): CheckResult {
@@ -90,12 +126,14 @@ export function checkDocVersions(src: FileSource, cfg: RepoGateConfig): CheckRes
     findings: [],
     advice: [],
   };
-  const repoVersion = repoVersionOf(src);
-  if (!repoVersion) {
+  const version = resolveRepoVersion(src, cfg);
+  if ("skip" in version) {
     result.status = "skip";
-    result.note = "仓库没有 `package.json` 版本串（非 Node 仓），跳过适用版本核对";
+    result.note = version.skip;
     return result;
   }
+  const repoVersion = version.value;
+  const sourceNote = cfg.docVersions?.versionSource ? `（来源 ${version.sourceNote}）` : "";
   const enforce = cfg.docVersions?.mode === "enforce";
   const allow = new RuleSet();
   allow.addExemptions(cfg.docVersions?.allow ?? []);
@@ -117,7 +155,7 @@ export function checkDocVersions(src: FileSource, cfg: RepoGateConfig): CheckRes
     mismatches.push({ path: rel, line: found.line, value: found.value });
   }
   const includeNote = include.length > 0 ? `；纳入目录 ${include.join("、")}` : "";
-  result.note = `核对 ${result.scanned} 份文档文首，仓库版本串 ${repoVersion}${includeNote}；${enforce ? "阻断模式" : "报告模式"}`;
+  result.note = `核对 ${result.scanned} 份文档文首，仓库版本串 ${repoVersion}${sourceNote}${includeNote}；${enforce ? "阻断模式" : "报告模式"}`;
   if (mismatches.length === 0) return result;
   const describe = (m: { path: string; line: number; value: string }) =>
     `文首「适用版本」为「${m.value}」，与仓库版本串 ${repoVersion} 不一致（文档版本与产品版本同号；模板等确需保留的写法登记豁免并写明理由）`;

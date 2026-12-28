@@ -1326,6 +1326,55 @@ async function main(): Promise<number> {
       );
       record("适用版本·范围配置", true, "配置 docVersions.include 后按路径前缀把 docs/ 外的文档目录纳入核对，报告模式列明位置");
     }
+    // 二十七、版本串来源配置：json 自定义字段、text 正则取值、来源缺失时整项跳过并写明原因
+    {
+      const verDir = join(tmp, "doc-versions-source");
+      writeFiles(verDir, {
+        "repo-gate.config.json": JSON.stringify({ repoType: "product" }, null, 2) + "\n",
+        "package.json": JSON.stringify({ name: "demo", version: "9.9.9" }, null, 2) + "\n",
+        "backend/package.json": JSON.stringify({ name: "demo-backend", version: "1.1.0" }, null, 2) + "\n",
+        "docs/version-ok.md": ["# 设计说明", "", "> 适用版本：1.1.0", "", "正文。", ""].join("\n"),
+        "docs/version-old.md": ["# 旧说明", "", "> 适用版本：1.0.3", "", "正文。", ""].join("\n"),
+      });
+      const verOf = (r: GateReport) => r.checks.find((c) => c.id === "doc-versions")!;
+
+      writeFiles(verDir, {
+        "repo-gate.config.json":
+          JSON.stringify(
+            { repoType: "product", docVersions: { versionSource: { kind: "json", path: "backend/package.json" } } },
+            null,
+            2,
+          ) + "\n",
+      });
+      const jsonSrc = run({ root: verDir, noGit: true, only: ["doc-versions"] });
+      assert.equal(statusOf(jsonSrc, "doc-versions"), "pass", "报告模式下来源配置不影响结论");
+      assert.equal(verOf(jsonSrc).scanned, 2, `来源配置后核对范围不变（实际 ${verOf(jsonSrc).scanned}）`);
+      assert.match(verOf(jsonSrc).note ?? "", /仓库版本串 1\.1\.0（来源 backend\/package\.json 的 version）/, `版本串取自配置来源而非根 package.json（实际 ${verOf(jsonSrc).note}）`);
+      record("适用版本·来源 json", true, "配置 versionSource 为 json 后按来源文件的字段取版本串，根目录 package.json 不再参与");
+
+      writeFiles(verDir, {
+        "VERSION.txt": ["v1.1.0"].join("\n") + "\n",
+        "repo-gate.config.json":
+          JSON.stringify(
+            {
+              repoType: "product",
+              docVersions: { versionSource: { kind: "text", path: "VERSION.txt", pattern: "v?(\\d+\\.\\d+\\.\\d+)" } },
+            },
+            null,
+            2,
+          ) + "\n",
+      });
+      const textSrc = run({ root: verDir, noGit: true, only: ["doc-versions"] });
+      assert.equal(statusOf(textSrc, "doc-versions"), "pass", "text 来源的报告模式不影响结论");
+      assert.match(verOf(textSrc).note ?? "", /仓库版本串 1\.1\.0（来源 VERSION\.txt（正则取值））/, `text 来源按正则首段取值并去前导 v（实际 ${verOf(textSrc).note}）`);
+      record("适用版本·来源 text", true, "配置 versionSource 为 text 后按正则第一个捕获组取版本串");
+
+      removeFile(verDir, "VERSION.txt");
+      const missing = run({ root: verDir, noGit: true, only: ["doc-versions"] });
+      assert.equal(statusOf(missing, "doc-versions"), "skip", "来源文件缺失时整项跳过");
+      assert.match(missing.checks[0].note ?? "", /VERSION\.txt.*跳过/, `跳过说明写明来源文件与原因（实际 ${missing.checks[0].note}）`);
+      record("适用版本·来源缺失", true, "版本串来源文件缺失时整项跳过并在结果里写明来源与原因");
+    }
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
