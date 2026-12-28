@@ -27,4 +27,4 @@
 
 ## 3. 能力矩阵联动
 
-编制按能力矩阵现行版本（四个分组加产品与体验、QA、机动三个席位，27 个岗位约 26 人年，分组计划见 `docs/team/`）——分组×能力域×兼任映射见 `docs/team/team-capability-matrix.md` §5；P2/P3 开工前按矩阵核对单点风险（Cesium 渲染、RTK 位姿）。
+编制按能力矩阵现行版本（四个分组加产品与体验、QA、机动三个席位，28 岗，分组计划见 `docs/team/`）——分组×能力域×兼任映射见 `docs/team/team-capability-matrix.md` §5；P2/P3 开工前按矩阵核对单点风险（Cesium 渲染、RTK 位姿）。

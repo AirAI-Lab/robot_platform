@@ -9,7 +9,7 @@
 ## 1. 使用原则
 
 - 每个岗位只需要维护与自身职责相关的任务和证据，但必须知道哪些文件是权威来源：文档给目标、边界和验收条件；智能体帮助检索、分析、编码、测试和起草；人类岗位负责人负责判断、签字并承担结果。
-- 岗位编号与岗位名称以 `docs/team/team-capability-matrix.md` 第 3 节为唯一标识（27 个岗位）。本指南不填姓名，岗位与承担人的对应由各组在组内管理。
+- 岗位编号与岗位名称以 `docs/team/team-capability-matrix.md` 第 3 节为唯一标识（28 个岗位）。本指南不填姓名，岗位与承担人的对应由各组在组内管理。
 - 任务开始时在任务卡（模板为内部过程件，不随本仓公开）记录：所属版本与批次、相关事实源指标编号、人类负责人、主执行角色、独立复验角色、验收证据。
 - 规则全文在 `docs/agents/ai-agent-organization-design.md`；本指南只做索引，不新增规则。
 
@@ -40,6 +40,7 @@
 | 治理-02 | `docs/ACCEPTANCE-TEST-CATALOG.md`；`docs/acceptance/` | 审计-Auditor | 验收结论签字；发布放行复核 |
 | 治理-03 | `docs/manuals/09-版本发布流程.md`；`docs/release/` 下的打标签清单与发布说明；`docs/security/credential-baseline.md` | 运维-Ops | 打标签；建发布页；生产变更 |
 | 治理-04 | `docs/STANDARDS.md` 的文档章节；`docs/DOCUMENT-CONTROL.md`；内部归档仓的归档说明 | 文档-Docs | 正式文档的发布签字 |
+| 治理-05 | `docs/team/governance-group-plan.md` 第 5.3 节（研究课题）；`docs/team/team-plan.md` 第 7 节；`docs/architecture/空地协同系统总体架构设计.md` 的算法层章节；`docs/team/team-capability-matrix.md` 第 6 节 | 架构-Architect | 课题卡评审与阶段门结论确认（规划原型不进产品，不签产品发布） |
 | 产品-01 | `docs/PLAN.md`；`docs/PENDING-DECISIONS.md` | 产品-Product | 需求裁决；交付承诺 |
 | 产品-02 | `docs/PLAN.md`；`docs/architecture/digital-twin-3d-landing-plan-v2.4.md` | 体验-UX | 设计规范签署 |
 | 产品-03 | `docs/ACCEPTANCE-TEST-CATALOG.md`；`docs/release/` 下的发布说明 | 体验-UX | 体验验收结论 |
