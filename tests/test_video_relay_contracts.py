@@ -2,7 +2,7 @@
 
 覆盖：schema/示例/文档示例一致性、阈值边界、单主显示、内容指纹、ACK 状态机、
 能力协商软编兜底、SLAM 服务档案隔离、部署 QA 用例完整性。
-视频中继 M1-M6 里程碑清单已随设计文档归档（docs/archive/qa-video-relay/），不再作为现役清单校验。
+视频中继 M1-M6 里程碑清单已随设计文档内部归档，不再作为现役清单校验。
 """
 
 from __future__ import annotations

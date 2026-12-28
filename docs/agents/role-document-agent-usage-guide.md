@@ -39,7 +39,7 @@
 | 治理-01 | `contracts/README.md`；`docs/adr/`；`docs/STANDARDS.md`；`docs/architecture/空地协同系统总体架构设计.md` | 架构-Architect | 契约合并；架构决策签署 |
 | 治理-02 | `docs/ACCEPTANCE-TEST-CATALOG.md`；`docs/acceptance/` | 审计-Auditor | 验收结论签字；发布放行复核 |
 | 治理-03 | `docs/manuals/09-版本发布流程.md`；`docs/release/` 下的打标签清单与发布说明；`docs/security/credential-baseline.md` | 运维-Ops | 打标签；建发布页；生产变更 |
-| 治理-04 | `docs/STANDARDS.md` 的文档章节；`docs/DOCUMENT-CONTROL.md`；`docs/archive/README.md` | 文档-Docs | 正式文档的发布签字 |
+| 治理-04 | `docs/STANDARDS.md` 的文档章节；`docs/DOCUMENT-CONTROL.md`；内部归档仓的归档说明 | 文档-Docs | 正式文档的发布签字 |
 | 产品-01 | `docs/PLAN.md`；`docs/PENDING-DECISIONS.md` | 产品-Product | 需求裁决；交付承诺 |
 | 产品-02 | `docs/PLAN.md`；`docs/architecture/digital-twin-3d-landing-plan-v2.4.md` | 体验-UX | 设计规范签署 |
 | 产品-03 | `docs/ACCEPTANCE-TEST-CATALOG.md`；`docs/release/` 下的发布说明 | 体验-UX | 体验验收结论 |

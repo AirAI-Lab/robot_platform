@@ -9,7 +9,7 @@
 1. **契约如实反映线上**：差距在登记期间不得以「实现自行约定」长期存在；每条差距都要有收口方向与建议版本。
 2. **加性变更走 v1.x，破坏性变更走 v2 新文件并存**（`contracts/README.md` 的版本演进规则）。加枚举值、加可选字段属加性；收紧 `additionalProperties`、把可选改必填属收紧型，须先确认现网没有违反新约束的载荷。
 3. **契约唯一写者**：差距的修订只经无人系统契约中枢的变更流程落地；实现侧整改在各自仓库进行，不视为契约变更。
-4. **依据文档**：差距的初次核对见归档件 `docs/archive/2026-12-command-loop/command-loop-contract-gap.md`（五维字段核对与三项增补建议）与 `docs/archive/2026-12-command-loop/command-loop-integration-alignment.md`（无人机单点初检与机器狗复核的接口口径）；过渡键的登记位置为 `contracts/README.md`「过渡键登记」小节。归档件的结论以本文的现役登记为准。
+4. **依据文档**：差距的初次核对见已内部归档、不再维护的两份过程文档 [`command-loop-contract-gap.md`](command-loop-contract-gap.md)（五维字段核对与三项增补建议）与 [`command-loop-integration-alignment.md`](command-loop-integration-alignment.md)（无人机单点初检与机器狗复核的接口口径）；过渡键的登记位置为 `contracts/README.md`「过渡键登记」小节。归档件的结论以本文的现役登记为准。
 
 ## 二、现状摘要（初次核对 2026-12-26，整改前的读取）
 

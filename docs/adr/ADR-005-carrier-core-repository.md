@@ -159,6 +159,6 @@ carrier-core/
 
 ## 参考
 
-- 通用性审计报告：`docs/archive/2026-12-audits/carrier-runtime-universality/carrier_runtime-universality-audit-summary.md`（原件为本机忽略目录下的 `artifacts/carrier_runtime-universality-audit-summary.md`，2026-12-23 归档入库；此前引用的文件名 `robotdog_runtime-universality-audit-summary.md` 有误，一并更正）
+- 通用性审计报告：`carrier_runtime-universality-audit-summary.md`（已内部归档，不再维护；原件为本机忽略目录下的 `artifacts/carrier_runtime-universality-audit-summary.md`，2026-12-23 归档入库；此前引用的文件名 `robotdog_runtime-universality-audit-summary.md` 有误，一并更正）
 - 商业落地审计：`robotdog_runtime/docs/audit/robotdog_runtime-commercial-audit-20261217.md`
 - ADR-004 巡检网关边界：`docs/adr/ADR-004-inspection-gateway-boundary.md`
