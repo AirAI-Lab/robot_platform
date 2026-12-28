@@ -6,7 +6,7 @@
 >
 > 维护：契约维护方
 >
-> 对照对象：`contracts/schemas/video-frame-pose.v1.json`、`contracts/schemas/telemetry.v1.json` 与 `docs/architecture/digital-twin-3d-landing-plan-v2.4.md` 第 1 节第二阶段（视频三维投影）及第 2 节分工表
+> 对照对象：`contracts/schemas/video-frame-pose.v1.json`、`contracts/schemas/telemetry.v1.json` 与 `docs/architecture/digital-twin-3d-landing-plan.md` 第 1 节第二阶段（视频三维投影）及第 2 节分工表
 
 ## 一、用途与口径
 

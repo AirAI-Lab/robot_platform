@@ -6,7 +6,7 @@
 >
 > 维护：治理组
 
-本页只做导航：每行「文档 · 一句话 · 适用版本」。版本与日期以各文档文首元数据与 `CHANGELOG.md` 为准，本页不复述。只索引本仓（公开仓）内的文件；完整历史、过程件与私有文档见档案仓 `AirAI-Lab/robot_platform_archive`。
+本页只做导航：每行「文档 · 一句话 · 适用版本」。版本与日期以各文档文首元数据与 `CHANGELOG.md` 为准，本页不复述。只索引本仓（公开仓）内的文件；完整历史、过程件与私有文档见档案仓 `AirAI-Lab/robot_platform_archive`。各文档文首按《文档规范》第 2.3 节写引用块，「适用版本」写仓库版本串。
 
 ## 1. 新人十分钟路径
 
@@ -90,7 +90,7 @@
 | `docs/adr/` | 架构决策记录 002 至 014（安全边界、硬件平台、载体内核库、巡检中心、无人机载体选型、巡检契约、站点自治智能体、载体后端边界、告警图链路、降级恢复原则）与模板 | 1.1.0 |
 | `docs/architecture/空地协同系统总体架构设计.md` | 全系统唯一总体架构基线 | 1.1.0 |
 | `docs/architecture/产品理解与资产基线.md` | 各仓能力与资产基线 | 1.1.0 |
-| `docs/architecture/digital-twin-3d-landing-plan-v2.4.md` | 数字孪生三维落地计划 | 1.1.0 |
+| `docs/architecture/digital-twin-3d-landing-plan.md` | 数字孪生三维落地计划 | 1.1.0 |
 | `docs/architecture/navigation-framework-evaluation-20261220.md` | 导航框架评估 | 2026-12 |
 | `docs/architecture/ros2-zero-copy-evaluation-20261220.md` | ROS 2 零拷贝评估 | 2026-12 |
 | `docs/design/` | 设计说明：巡检任务与命令回路的契约差距、载荷收紧、视频投影核对、帧位姿契约、回调转发架构、命令回路集成对齐、文档骨架迁移、遗留技术问题复核表 | 1.1.0 |

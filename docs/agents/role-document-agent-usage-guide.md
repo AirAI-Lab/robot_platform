@@ -22,7 +22,7 @@
 | 感知-01 | 边缘推理框架仓的自述文件与变更日志；`docs/architecture/空地协同系统总体架构设计.md`；`contracts/README.md` | 推理-DevInfer | 性能与稳定性结论；合入主干；目标板部署窗口放行 |
 | 感知-02 | 边缘推理框架仓的模型评测记录；`contracts/schemas/inference-event.v1.json` | 推理-DevInfer | 数据集划分；阈值结论；模型发布 |
 | 感知-03 | 边缘推理框架仓的部署执行单（`docs/deployment/`） | 运维-Ops | 窗口执行与回滚决定；生产变更签字 |
-| 感知-04 | `contracts/schemas/video-frame-pose.v1.json`；`docs/architecture/digital-twin-3d-landing-plan-v2.4.md` | 推理-DevInfer | 同步精度验收；契约口径的确认（报治理组） |
+| 感知-04 | `contracts/schemas/video-frame-pose.v1.json`；`docs/architecture/digital-twin-3d-landing-plan.md` | 推理-DevInfer | 同步精度验收；契约口径的确认（报治理组） |
 | 载体-01 | 机器狗载体平台仓的自述文件与变更日志；`docs/adr/ADR-002-safety-boundary.md` | 机器狗-DevDog | 真机运动放行；安全边界确认 |
 | 载体-02 | 机器狗载体平台仓的建图与定位说明；`contracts/README.md` 中位姿与地图相关契约 | 机器狗-DevDog | 定位精度验收；建图成果发布 |
 | 载体-03 | 机器狗载体平台仓的自述文件与变更日志；`contracts/mqtt-topics.yaml` 的任务下发与回执部分；载体内核库的漂移检查说明 | 机器狗-DevDog、无人机-DevUAV | 合入主干；命令链变更确认 |
@@ -30,9 +30,9 @@
 | 载体-05 | 机器狗载体平台仓的前端说明；`docs/STANDARDS.md` 的品牌命名口径 | 机器狗-DevDog、体验-UX | 体验验收签字；对外文案确认 |
 | 载体-06 | 硬件资料库的自述文件；机器狗载体平台仓的部署执行单（`docs/deployment/`） | 运维-Ops | 上电与现场操作；设备验收 |
 | 平台-01 | 空间智能平台仓的自述文件与变更日志；`contracts/mqtt-topics.yaml`；`docs/design/inspection-task-contract-gaps.md` | 云端-DevCloud | 数据库迁移执行；任务契约放行 |
-| 平台-02 | 空间智能平台仓的前端说明；`docs/architecture/digital-twin-3d-landing-plan-v2.4.md` | 云端-DevCloud、体验-UX | 体验验收 |
-| 平台-03 | `docs/architecture/digital-twin-3d-landing-plan-v2.4.md`；`contracts/schemas/od-asset.v1.json` | 云端-DevCloud | 三维里程碑验收 |
-| 平台-04 | `docs/architecture/digital-twin-3d-landing-plan-v2.4.md` 第三阶段；硬件资料库的采集设备资料 | 云端-DevCloud | 数据来源选型；资产授权确认 |
+| 平台-02 | 空间智能平台仓的前端说明；`docs/architecture/digital-twin-3d-landing-plan.md` | 云端-DevCloud、体验-UX | 体验验收 |
+| 平台-03 | `docs/architecture/digital-twin-3d-landing-plan.md`；`contracts/schemas/od-asset.v1.json` | 云端-DevCloud | 三维里程碑验收 |
+| 平台-04 | `docs/architecture/digital-twin-3d-landing-plan.md` 第三阶段；硬件资料库的采集设备资料 | 云端-DevCloud | 数据来源选型；资产授权确认 |
 | 平台-05 | 机器狗载体平台仓的建图坐标系说明；`contracts/schemas/od-asset.v1.json` | 云端-DevCloud | 坐标基准确认；空间精度验收 |
 | 平台-06 | 空间智能平台仓的部署目录（`docs/deployment/`）与容器编排定义；流媒体引擎定制分支的说明文件 | 云端-DevCloud、运维-Ops | 部署窗口执行；回滚 |
 | 平台-07 | 站点自治智能体仓的自述文件与变更日志；`contracts/schemas/workorder.v1.json` | 边缘-DevEdge | 断网自治行为验收；合入主干 |
@@ -41,7 +41,7 @@
 | 治理-03 | `docs/manuals/09-版本发布流程.md`；`docs/release/` 下的打标签清单与发布说明；`docs/security/credential-baseline.md` | 运维-Ops | 打标签；建发布页；生产变更 |
 | 治理-04 | `docs/STANDARDS.md` 的文档章节；`docs/DOCUMENT-CONTROL.md`；内部归档仓的归档说明 | 文档-Docs | 正式文档的发布签字 |
 | 产品-01 | `docs/PLAN.md`；`docs/PENDING-DECISIONS.md` | 产品-Product | 需求裁决；交付承诺 |
-| 产品-02 | `docs/PLAN.md`；`docs/architecture/digital-twin-3d-landing-plan-v2.4.md` | 体验-UX | 设计规范签署 |
+| 产品-02 | `docs/PLAN.md`；`docs/architecture/digital-twin-3d-landing-plan.md` | 体验-UX | 设计规范签署 |
 | 产品-03 | `docs/ACCEPTANCE-TEST-CATALOG.md`；`docs/release/` 下的发布说明 | 体验-UX | 体验验收结论 |
 | QA-01 | `docs/ACCEPTANCE-TEST-CATALOG.md`；各仓的验证入口（`docs/team/repo-position-mapping.md` 第 2.2 节） | 测试-QA | 验收报告签字 |
 | QA-02 | 各仓的部署执行单；`docs/team/carrier-group-plan.md` 的真机窗口要求 | 测试-QA | 现场验收；真机窗口安全确认 |
@@ -73,7 +73,7 @@
 向智能体提供明确的文件、口径与边界，例如：
 
 - 「按 `contracts/schemas/inference-event.v1.json` 核对这条事件上报的字段与枚举，列出不一致处；不要修改契约文件。」
-- 「按 `docs/architecture/digital-twin-3d-landing-plan-v2.4.md` 第一阶段的里程碑判据，为二维 / 三维切换写渲染断言；不改页面逻辑。」
+- 「按 `docs/architecture/digital-twin-3d-landing-plan.md` 第一阶段的里程碑判据，为二维 / 三维切换写渲染断言；不改页面逻辑。」
 - 「按机器狗载体平台部署执行单的回滚步骤，逐条核对本次部署记录是否完整；缺失项只列出，不补写。」
 - 「按术语与命名规范检查这批页面文案的旧称，给出改前改后对照；不改代码。」
 - 「按任务卡模板把这项需求整理成任务卡草稿，标出需要我裁决的字段。」

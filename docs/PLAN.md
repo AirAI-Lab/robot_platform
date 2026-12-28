@@ -145,7 +145,7 @@
 
 **发布判据**（2026-12-28 口径修订，详见范围清单第一节）：十个正式仓库版本串与标签统一为 1.1.0（十仓统一版本对齐，各仓独立标签）；每项任务达到完成定义并通过四步门；夜间回归通过；真机项模拟先行，仿真读数为发版判据，真机复核登记为本体开机后的受监督窗口项，不阻塞发版；载荷标定不在本版发版判据内，带载钳制按声明等级发布；无人机链路以模拟席跑通为判据；商用规范化各仓整改分支合入且仓库门禁通过；发布说明、打标签清单与发布页按《版本发布流程手册》执行并读回一致。
 
-**主线一：数字孪生 3D**（落地计划 `docs/architecture/digital-twin-3d-landing-plan-v2.4.md`；契约 `od-asset.v1` 与 `video-frame-pose.v1` 均已冻结）
+**主线一：数字孪生 3D**（落地计划 `docs/architecture/digital-twin-3d-landing-plan.md`；契约 `od-asset.v1` 与 `video-frame-pose.v1` 均已冻结）
 
 | 阶段 | 内容 | 本版范围 | 任务与岗位 | 完成定义 | 前置 |
 |---|---|---|---|---|---|
@@ -349,9 +349,9 @@
 | 任务执行 | 任务记录不随本仓公开 |
 | STG-0 验收证据 | `docs/acceptance/STG-0/` |
 | 组织与智能体 | `docs/agents/ai-agent-organization-design.md` |
-| 组织配置终版（PLAN V2.3 评审确认的落点；该文件现为 V2.7） | `docs/agents/ai-agent-organization-design.md`（§2.6） |
-| 数字孪生 3D 落地计划（PLAN V2.4） | `docs/architecture/digital-twin-3d-landing-plan-v2.4.md` |
-| 团队能力矩阵（需求驱动岗位清单：27 岗位≈26 FTE + 单点风险表 + 缺口表；**岗位编号/岗位名称为唯一标识，不填姓名**——V2.4，2026-12-26 按 v1.0.3 十仓发布终态复核并同步 v1.1.0 已确认范围） | `docs/team/team-capability-matrix.md` |
+| 组织配置终版 | `docs/agents/ai-agent-organization-design.md`（§2.6） |
+| 数字孪生 3D 落地计划 | `docs/architecture/digital-twin-3d-landing-plan.md` |
+| 团队能力矩阵（需求驱动岗位清单：27 岗位≈26 FTE + 单点风险表 + 缺口表；**岗位编号/岗位名称为唯一标识，不填姓名**——2026-12-26 按 v1.0.3 十仓发布终态复核并同步 v1.1.0 已确认范围） | `docs/team/team-capability-matrix.md` |
 | 文档治理 | `docs/DOCUMENT-CONTROL.md` |
 | 旧版完整计划 | 档案仓 `AirAI-Lab/robot_platform_archive` |
 
