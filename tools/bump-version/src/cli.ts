@@ -120,6 +120,11 @@ function main(): void {
   process.stdout.write(`计划变更：${result.planned.length} 条\n`);
   process.stdout.write(`跳过（幂等）：${result.skipped.length} 条\n`);
   process.stdout.write(`问题：${result.issues.length} 条\n`);
+  // 陈旧锚点提示：只提示、不阻断，逐行列出供清单编制时处置
+  process.stdout.write(`陈旧锚点提示：${result.hints.length} 条\n`);
+  for (const hint of result.hints) {
+    process.stdout.write(`  [锚点·提示] ${hint.repoId} ${hint.file}:${hint.line}：${hint.summary}\n`);
+  }
 
   // 文首扫描的全部落点：改写与保持不动（附理由）逐文件列出，供核对
   const scanPlanned = result.planned.filter((p) => p.kind === 'doc_header_scan');

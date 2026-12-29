@@ -1,7 +1,7 @@
 /**
  * 十仓一键升版脚本的自测。
  *
- * 覆盖十类场景：
+ * 覆盖十一类场景：
  * 1. 正例：多动作升版成功
  * 2. 幂等：写入后重跑无计划变更
  * 3. 禁触命中：报错不写
@@ -12,13 +12,14 @@
  * 8. 变更日志新节标题模板
  * 9. 锁文件：第三方依赖版本与根包同号时只改根包两处
  * 10. 整行字面量替换：写入后重跑按已到目标版本跳过
+ * 11. 陈旧锚点提示：正例、text_literal 已覆盖不提示、第三方仓锚点与历史节不扫、禁触路径注记、旧版本取 --from、围栏代码块内注释行不当作标题
  */
 
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { runBump } from './runner.js';
-import type { BumpManifest } from './types.js';
+import type { BumpAction, BumpManifest } from './types.js';
 
 /** 创建临时目录 */
 function makeTmpDir(): string {
@@ -370,6 +371,177 @@ function main(): void {
       `字面量：重跑按已到目标版本跳过（实际 ${result2.planned.length} 计划 / ${result2.skipped.length} 跳过 / ${result2.issues.length} 问题）`,
     );
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  // 11. 陈旧锚点提示：自述文件里仍指向旧版本的自引用依赖示例，未被 text_literal 覆盖才提示；第三方仓、历史节与其它版本不提示
+  {
+    const buildFixture = (dir: string): void => {
+      writeFile(dir, 'package.json', JSON.stringify({ name: 'carrier-core', version: '1.1.0' }, null, 2) + '\n');
+      writeFile(dir, 'README.md', [
+        '# carrier-core 载体内核库',
+        '',
+        '## 依赖方式',
+        '',
+        '### Node.js backend',
+        '',
+        '```json',
+        '  "@airlab/carrier-backend": "git+ssh://git@github.com/AirAI-Lab/carrier-core.git#v1.1.0"',
+        '```',
+        '',
+        '### C++ video_relay',
+        '',
+        '```bash',
+        'cmake -DFETCHCONTENT_BASE_DIR=build/_deps --build-arg GIT_TAG v1.1.0)',
+        '```',
+        '',
+        '上一版入口 carrier-core#v1.1.0；已到目标版本的写法 carrier-core.git#v1.1.1 不提示。',
+        '',
+        '## 版本历史',
+        '',
+        '- v1.1.0：依赖地址 carrier-core.git#v1.1.0',
+        '- v1.0.3：依赖地址 carrier-core.git#v1.0.3',
+        '',
+      ].join('\n'));
+      writeFile(dir, 'docs/README.md', [
+        '# 文档索引',
+        '',
+        '- [说明](../carrier-core#v1.1.0)',
+        '- 第三方依赖 `git+ssh://git@github.com/AirAI-Lab/other-lib.git#v1.1.0` 与 `other-lib#v1.1.0` 不提示',
+        '- 带构建参数 GIT_TAG=v1.1.0',
+        '',
+      ].join('\n'));
+      writeFile(dir, 'CHANGELOG.md', '# 变更记录\n\n## v1.1.0\n\n- 依赖地址 carrier-core.git#v1.1.0\n');
+      writeFile(dir, 'docs/archive/README.md', '# 归档\n\n- carrier-core.git#v1.1.0\n');
+    };
+    const manifestFor = (actions: BumpAction[], forbiddenPaths?: string[]): BumpManifest => ({
+      schemaVersion: 1,
+      defaultFrom: '1.1.0',
+      defaultTo: '1.1.1',
+      date: '2026-12-29',
+      forbiddenPaths,
+      repos: { 'carrier-core': { repoId: 'carrier-core', description: '载体内核库', actions } },
+    });
+    const packageAction: BumpAction = { kind: 'package_version', file: 'package.json' };
+    const literal = (file: string, oldText: string, newText: string): BumpAction => ({ kind: 'text_literal', file, oldText, newText });
+    const gitOld = '"@airlab/carrier-backend": "git+ssh://git@github.com/AirAI-Lab/carrier-core.git#v1.1.0"';
+    const gitNew = gitOld.replace('#v1.1.0', '#v1.1.1');
+    const docOld = '- [说明](../carrier-core#v1.1.0)';
+    const docNew = docOld.replace('#v1.1.0', '#v1.1.1');
+    const tagOld = '--build-arg GIT_TAG v1.1.0)';
+    const tagNew = tagOld.replace('v1.1.0', 'v1.1.1');
+    const entryOld = '上一版入口 carrier-core#v1.1.0；';
+    const entryNew = entryOld.replace('#v1.1.0', '#v1.1.1');
+    const argOld = '- 带构建参数 GIT_TAG=v1.1.0';
+    const argNew = argOld.replace('v1.1.0', 'v1.1.1');
+    const run = (mode: 'dry-run' | 'write', dir: string, manifest: BumpManifest, from?: string, to?: string) =>
+      runBump({ mode, repoRoot: dir, repoIds: ['carrier-core'], manifest, from, to });
+    const where = (result: { hints: { file: string; line: number }[] }): string =>
+      result.hints.map((h) => `${h.file}:${h.line}`).join('、');
+
+    // 11a. 正例：未被覆盖的自引用锚点逐处提示（文件、行号、锚点文本）；不计入问题、不进计划；第三方仓、历史节、已到目标版本与扫描范围外的文件不提示
+    {
+      const dir = makeTmpDir();
+      buildFixture(dir);
+      const result = run('dry-run', dir, manifestFor([packageAction]));
+      assert(
+        where(result) === 'README.md:8、README.md:14、README.md:17、docs/README.md:3、docs/README.md:5',
+        `陈旧锚点：提示 5 处且行号正确（实际 ${where(result)}）`,
+      );
+      assert(result.hints.every((h) => h.repoId === 'carrier-core' && h.summary.includes('v1.1.1') && h.summary.includes('text_literal')), '陈旧锚点：提示写明仓库、目标版本与处置方式');
+      assert(result.hints.some((h) => h.line === 8 && h.summary.includes('carrier-core.git#v1.1.0')), '陈旧锚点：Git 地址形态给出锚点文本');
+      assert(result.hints.some((h) => h.line === 14 && h.summary.includes('GIT_TAG v1.1.0')), '陈旧锚点：构建参数形态给出锚点文本');
+      assert(result.issues.length === 0 && result.planned.length === 1, `陈旧锚点：提示不计入问题、不进计划（实际 ${result.issues.length} 问题 / ${result.planned.length} 计划）`);
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 11b. 反例：被同一文件 text_literal 动作覆盖的锚点不提示，未覆盖的仍提示；干跑与写入两种模式的提示一致
+    {
+      const dir = makeTmpDir();
+      buildFixture(dir);
+      const manifest = manifestFor([packageAction, literal('README.md', gitOld, gitNew), literal('docs/README.md', docOld, docNew)]);
+      const result = run('dry-run', dir, manifest);
+      assert(where(result) === 'README.md:14、README.md:17、docs/README.md:5', `陈旧锚点：已覆盖的两处不提示（实际 ${where(result)}）`);
+      const written = run('write', dir, manifest);
+      assert(where(written) === where(result), '陈旧锚点：写入模式的提示与干跑一致');
+      assert(readFile(dir, 'README.md').includes(gitNew), '陈旧锚点：覆盖动作照常改写');
+      assert(readFile(dir, 'README.md').includes(tagOld), '陈旧锚点：未覆盖的锚点保持不动');
+      const again = run('write', dir, manifest);
+      assert(again.planned.length === 0 && again.hints.length === 3, `陈旧锚点：重跑仍提示残留的三处（实际 ${again.hints.length}）`);
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 11c. 反例：全部登记 text_literal 后写入，报告不再出现陈旧锚点提示
+    {
+      const dir = makeTmpDir();
+      buildFixture(dir);
+      const manifest = manifestFor([
+        packageAction,
+        literal('README.md', gitOld, gitNew),
+        literal('README.md', tagOld, tagNew),
+        literal('README.md', entryOld, entryNew),
+        literal('docs/README.md', docOld, docNew),
+        literal('docs/README.md', argOld, argNew),
+      ]);
+      const result = run('write', dir, manifest);
+      assert(result.hints.length === 0 && result.issues.length === 0, `陈旧锚点：全部覆盖后无提示（实际 ${result.hints.length} 提示 / ${result.issues.length} 问题）`);
+      // 历史节（「## 版本历史」起）按设计不扫也不改，只核对活文档部分
+      const readmeParts = readFile(dir, 'README.md').split('## 版本历史');
+      const docsReadme = readFile(dir, 'docs/README.md');
+      assert(
+        !readmeParts[0].includes('#v1.1.0') && !docsReadme.includes('carrier-core#v1.1.0') && !docsReadme.includes('GIT_TAG=v1.1.0'),
+        '陈旧锚点：自述文件活文档部分不再含旧版本的自引用锚点',
+      );
+      assert(docsReadme.includes('other-lib.git#v1.1.0'), '陈旧锚点：第三方仓锚点保持不动');
+      assert((readmeParts[1] ?? '').includes('carrier-core.git#v1.1.0'), '陈旧锚点：历史节保持不动');
+      assert(readFile(dir, 'CHANGELOG.md').includes('carrier-core.git#v1.1.0'), '陈旧锚点：变更日志不扫也不改');
+      assert(readFile(dir, 'docs/archive/README.md').includes('carrier-core.git#v1.1.0'), '陈旧锚点：归档目录不扫也不改');
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 11d. 禁触路径上的自述文件仍提示并注明；禁触路径上的 text_literal 动作不计为覆盖
+    {
+      const dir = makeTmpDir();
+      buildFixture(dir);
+      const result = run('dry-run', dir, manifestFor([packageAction, literal('docs/README.md', docOld, docNew)], ['docs/README.md']));
+      const docHints = result.hints.filter((h) => h.file === 'docs/README.md');
+      assert(docHints.length === 2 && docHints.every((h) => h.summary.includes('禁触路径')), `陈旧锚点：禁触文件的两处提示注明禁触（实际 ${docHints.length}）`);
+      assert(result.hints.filter((h) => h.file === 'README.md').length === 3, '陈旧锚点：其它文件的提示不受影响');
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 11e. 反例：旧版本取 --from，锚点不等于 --from 时不提示
+    {
+      const dir = makeTmpDir();
+      buildFixture(dir);
+      const result = run('dry-run', dir, manifestFor([packageAction]), '1.0.9', '1.1.0');
+      assert(result.hints.length === 0, `陈旧锚点：锚点不等于 --from 时不提示（实际 ${result.hints.length}）`);
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 11f. 围栏代码块内的「#」行是注释不是标题：历史节内的代码块不会提前结束历史节，活文档代码块内的锚点照常提示
+    {
+      const dir = makeTmpDir();
+      writeFile(dir, 'package.json', JSON.stringify({ name: 'carrier-core', version: '1.1.0' }, null, 2) + '\n');
+      writeFile(dir, 'README.md', [
+        '## 安装',
+        '',
+        '```bash',
+        '# 拉取源码并切换到本版本',
+        'git checkout carrier-core.git#v1.1.0',
+        '```',
+        '',
+        '## 版本历史',
+        '',
+        '```bash',
+        '# 历史版本的安装方式',
+        '```',
+        '- v1.1.0：依赖地址 carrier-core.git#v1.1.0',
+        '',
+      ].join('\n'));
+      const result = run('dry-run', dir, manifestFor([packageAction]));
+      assert(where(result) === 'README.md:5', `陈旧锚点：围栏内的注释行不当作标题，历史节不提前结束（实际 ${where(result)}）`);
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   }
 
   if (failures > 0) {
