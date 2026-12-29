@@ -29,10 +29,10 @@
 | `contracts/gen/` | 生成类型与契约检查脚本 | 1.1.1 |
 | `contracts/samples/` | 每份 Schema 的合法与应拒绝样例 | 1.1.1 |
 | `contracts/drafts/` | 草案与字段提案（未冻结，不参与生成类型） | 1.1.1 |
-| `contracts/SYNC-STATUS.md` | 契约修订的逐消费仓同步清单 | 随仓库演进 |
-| `contracts/rest-resources.md` | REST 资源名词表 | 随仓库演进 |
-| `contracts/obstacle-tier-mapping.md` | 避障等级对照表 | 随仓库演进 |
-| `contracts/waypoint-action-vocabulary.md` | 到点动作词表 | 随仓库演进 |
+| `contracts/SYNC-STATUS.md` | 契约修订的逐消费仓同步清单 | 1.1.1 |
+| `contracts/rest-resources.md` | REST 资源名词表 | 1.1.1 |
+| `contracts/obstacle-tier-mapping.md` | 避障等级对照表 | 1.1.1 |
+| `contracts/waypoint-action-vocabulary.md` | 到点动作词表 | 1.1.1 |
 | `contracts/task-progress-phase-vocabulary.md` | 任务进度阶段词表 | 1.1.1 |
 | `contracts/cross-carrier-confirmation-design.md` | 跨载体确认设计 | 1.1.1 |
 | `contracts/CODEGEN.md` | 契约生成流程 | 1.1.1 |
