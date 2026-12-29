@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "7e4ec70ce81828a0f0e3402f68637501fd720aa0",
+  "source_commit": "d623d0a4841cb01cffacd228ac3e2f3cd145d6ef",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 68183,
-      "sha256": "3350a02d23c0eeef2d10bcb99ca932ee5f3fc57cd160f2f3be9612b8247fb6da"
+      "size": 68264,
+      "sha256": "dd19d4715decd1f8b34e739e0053c06ddd5488eb8fdb77b85631d9d8b3a9eb19"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -342,7 +342,7 @@
     },
     "docs/repository-guide.md": {
       "size": 12983,
-      "sha256": "0faca608690acc64f47dc92d706ee036798657dd017f66bea20eb1f78f0e9973"
+      "sha256": "97927a3a2a2c9527c65e5db637ceb4ec9181cb5a0ee2b9eb478e63a0b2af157f"
     },
     "docs/security/credential-baseline.md": {
       "size": 6329,
