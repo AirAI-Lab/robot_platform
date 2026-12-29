@@ -1,6 +1,6 @@
 # robot_platform 文档索引
 
-> 适用版本：1.1.1
+> 适用版本：1.1.0
 > 更新日期：2026-12-29
 > 状态：正式
 >
@@ -78,6 +78,19 @@
 | `docs/team/carrier-group-plan.md` | 载体组计划 | 1.1.0 |
 | `docs/team/perception-group-plan.md` | 感知组计划 | 1.1.0 |
 | `docs/team/governance-group-plan.md` | 治理组计划 | 1.1.0 |
+| `docs/team/personal-development-plan.md` | 岗位与个人发展计划：双线模型、四阶段框架、成长卡与命题卡模板、软硬交接表（填写件不入仓） | 1.1.0 |
+| `docs/team/algorithm-post-stage-tables.md` | 算法岗四岗阶段全表（附表） | 1.1.0 |
+| `docs/team/software-hardware-post-stage-tables.md` | 软件岗与硬件岗阶段全表（附表） | 1.1.0 |
+| `docs/team/newcomer-onboarding.md` | 新成员上手指南：第一天、第一周、第一月，文档地图、环境与权限、任务流转、完成定义、各组上手任务与第 1 月验收 | 1.1.0 |
+| `docs/team/role-methods/perception-role-methods.md` | 感知组岗位详细方法（感知-01～04），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
+| `docs/team/role-methods/carrier-role-methods.md` | 载体组岗位详细方法（载体-01～05），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
+| `docs/team/role-methods/hardware-role-methods.md` | 硬件岗位族详细方法（硬件-01～07），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
+| `docs/team/role-methods/platform-role-methods.md` | 平台组岗位详细方法（平台-01～07），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
+| `docs/team/role-methods/governance-role-methods.md` | 治理组岗位详细方法（治理-01～05），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补；算法方向岗（感知-02、载体-02、平台-07）的方法见各组文件 | 1.1.0 |
+| `docs/team/role-methods/product-role-methods.md` | 产品与体验席岗位详细方法（产品-01～03），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
+| `docs/team/role-methods/qa-role-methods.md` | QA 岗位详细方法（QA-01～02），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
+| `docs/team/role-methods/flex-role-methods.md` | 机动席岗位详细方法（机动-01），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补；八份合计覆盖 34 岗 | 1.1.0 |
+| `docs/hardware/edge-box-design.md` | 边缘智能盒子（边缘计算单元）设计：地载盒与机载盒产品线、芯片平台对比、可选模组与接口约定、机载盒方案、共性设计、阶段计划、验收读数 | 1.1.0 |
 | `docs/agents/ai-agent-organization-design.md` | 研发协作智能体的职责、权限与治理 | 1.1.0 |
 | `docs/agents/role-document-agent-usage-guide.md` | 各岗位必读文件与智能体使用指南 | 1.1.0 |
 | `docs/release/v1.1.0-scope.md` | v1.1.0 版本范围清单（已发布版本的范围依据） | v1.1.0 |
@@ -100,7 +113,7 @@
 
 | 文档 | 一句话 | 适用版本 |
 |---|---|---|
-| `docs/ACCEPTANCE-TEST-CATALOG.md` | 阶段 0 验收门与工程测试目录 | 1.1.0 |
+| `docs/ACCEPTANCE-TEST-CATALOG.md` | STG-0 验收门与工程测试目录 | 1.1.0 |
 | `docs/acceptance/STG-0/` | 验收门 G0-01 至 G0-08 定义、状态与清单 | STG-0 |
 | `docs/release/v1.0.3-release-notes.md` | v1.0.3 总发布说明 | v1.0.3 |
 | `docs/release/v1.0.3-tag-checklist.md` | v1.0.3 打标签清单与读数 | v1.0.3 |

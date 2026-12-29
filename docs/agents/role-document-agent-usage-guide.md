@@ -9,7 +9,7 @@
 ## 1. 使用原则
 
 - 每个岗位只需要维护与自身职责相关的任务和证据，但必须知道哪些文件是权威来源：文档给目标、边界和验收条件；智能体帮助检索、分析、编码、测试和起草；人类岗位负责人负责判断、签字并承担结果。
-- 岗位编号与岗位名称以 `docs/team/team-capability-matrix.md` 第 3 节为唯一标识（27 个岗位）。本指南不填姓名，岗位与承担人的对应由各组在组内管理。
+- 岗位编号与岗位名称以 `docs/team/team-capability-matrix.md` 第 3 节为唯一标识（34 个岗位）。本指南不填姓名，岗位与承担人的对应由各组在组内管理。
 - 任务开始时在任务卡（模板为内部过程件，不随本仓公开）记录：所属版本与批次、相关事实源指标编号、人类负责人、主执行角色、独立复验角色、验收证据。
 - 规则全文在 `docs/agents/ai-agent-organization-design.md`；本指南只做索引，不新增规则。
 
@@ -28,7 +28,13 @@
 | 载体-03 | 机器狗载体平台仓的自述文件与变更日志；`contracts/mqtt-topics.yaml` 的任务下发与回执部分；载体内核库的漂移检查说明 | 机器狗-DevDog、无人机-DevUAV | 合入主干；命令链变更确认 |
 | 载体-04 | 无人机载体平台仓的自述文件与变更日志；`contracts/mqtt-topics.yaml` 的状态与直播相关主题 | 无人机-DevUAV | 真机接入放行；机场现场操作 |
 | 载体-05 | 机器狗载体平台仓的前端说明；`docs/STANDARDS.md` 的品牌命名口径 | 机器狗-DevDog、体验-UX | 体验验收签字；对外文案确认 |
-| 载体-06 | 硬件资料库的自述文件；机器狗载体平台仓的部署执行单（`docs/deployment/`） | 运维-Ops | 上电与现场操作；设备验收 |
+| 硬件-01 | `docs/hardware/edge-box-design.md`；硬件资料库的自述文件 | 架构-Architect | 平台选型结论；机载盒方案冻结 |
+| 硬件-02 | `docs/hardware/edge-box-design.md` 的载板里程碑与接口约定 | 架构-Architect | 原理图评审通过；载板定版 |
+| 硬件-03 | `docs/hardware/edge-box-design.md` 的结构与热设计章节 | 架构-Architect | 结构与热设计评审；载荷形态确认 |
+| 硬件-04 | `docs/hardware/edge-box-design.md` 的可选模组与接口约定 | 运维-Ops | 模组选型；链路现场验证 |
+| 硬件-05 | 硬件资料库的板级支持包与镜像记录；`docs/hardware/edge-box-design.md` | 运维-Ops | 镜像与驱动基线；镜像交接 |
+| 硬件-06 | 硬件资料库的自述文件；机器狗载体平台仓的部署执行单（`docs/deployment/`） | 运维-Ops | 上电与现场操作；设备验收；真机窗口安全确认 |
+| 硬件-07 | `docs/hardware/edge-box-design.md` 的供应链与试产章节 | 文档-Docs | 外协定点；量产交接 |
 | 平台-01 | 空间智能平台仓的自述文件与变更日志；`contracts/mqtt-topics.yaml`；`docs/design/inspection-task-contract-gaps.md` | 云端-DevCloud | 数据库迁移执行；任务契约放行 |
 | 平台-02 | 空间智能平台仓的前端说明；`docs/architecture/digital-twin-3d-landing-plan.md` | 云端-DevCloud、体验-UX | 体验验收 |
 | 平台-03 | `docs/architecture/digital-twin-3d-landing-plan.md`；`contracts/schemas/od-asset.v1.json` | 云端-DevCloud | 三维里程碑验收 |
@@ -40,7 +46,8 @@
 | 治理-02 | `docs/ACCEPTANCE-TEST-CATALOG.md`；`docs/acceptance/` | 审计-Auditor | 验收结论签字；发布放行复核 |
 | 治理-03 | `docs/manuals/09-版本发布流程.md`；`docs/release/` 下的打标签清单与发布说明；`docs/security/credential-baseline.md` | 运维-Ops | 打标签；建发布页；生产变更 |
 | 治理-04 | `docs/STANDARDS.md` 的文档章节；`docs/DOCUMENT-CONTROL.md`；内部归档仓的归档说明 | 文档-Docs | 正式文档的发布签字 |
-| 产品-01 | `docs/PLAN.md`；`docs/PENDING-DECISIONS.md` | 产品-Product | 需求裁决；交付承诺 |
+| 治理-05 | `docs/team/governance-group-plan.md` 第 5.3 节（研究课题）；`docs/team/team-plan.md` 第 7 节；`docs/architecture/空地协同系统总体架构设计.md` 的算法层章节；`docs/team/team-capability-matrix.md` 第 6 节 | 架构-Architect | 课题卡评审与阶段门结论确认（规划原型不进产品，不签产品发布） |
+| 产品-01 | `docs/PLAN.md`；`docs/release/v1.1.0-scope.md`；决策台账（不随本仓公开） | 产品-Product | 需求裁决；交付承诺 |
 | 产品-02 | `docs/PLAN.md`；`docs/architecture/digital-twin-3d-landing-plan.md` | 体验-UX | 设计规范签署 |
 | 产品-03 | `docs/ACCEPTANCE-TEST-CATALOG.md`；`docs/release/` 下的发布说明 | 体验-UX | 体验验收结论 |
 | QA-01 | `docs/ACCEPTANCE-TEST-CATALOG.md`；各仓的验证入口（`docs/team/repo-position-mapping.md` 第 2.2 节） | 测试-QA | 验收报告签字 |
