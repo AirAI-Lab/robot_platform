@@ -1,5 +1,10 @@
 # 口令与凭据安全基线（2026-12-21）
 
+> 适用版本：1.1.0
+> 更新日期：2026-12-29
+> 状态：正式
+> 维护：契约维护方
+
 **状态**：Accepted（2026-12-21 23:18 评审确认驱动：重定基脚本默认口令硬编码事件沉淀）| **权威层级**：STANDARDS §8.2 之下的执行细则（原则层见 STANDARDS，本文件给可执行口径）
 **适用范围**：全仓（spatial_platform / edge_infer / robotdog_runtime / uav_runtime / robotdog-inspection / edge_agent / carrier-core / edge_hw / robot_platform / ZLMediaKit 定制层）
 **相关口径**：安全问题的报告渠道、严重度分级、响应目标、支持版本与披露口径见 `docs/security/security-response.md`（统一安全响应口径，2026-12-26）；本文件规定口令与凭据的预防规则和上线前自查门禁。
