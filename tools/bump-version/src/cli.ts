@@ -135,6 +135,22 @@ function main(): void {
     for (const s of scanKept) process.stdout.write(`  [文首·留] ${s.repoId} ${s.file}：${s.summary}\n`);
   }
 
+  // 残留旧版本守卫：扫描份数、命中、跳过与行级豁免逐仓列出；关闭的仓库注明
+  const guardOn = result.residualGuard.filter((g) => g.enabled);
+  const sum = (pick: (g: (typeof guardOn)[number]) => number): number => guardOn.reduce((n, g) => n + pick(g), 0);
+  process.stdout.write(
+    `残留守卫：扫描 ${sum((g) => g.scanned.length)} 份，命中 ${sum((g) => g.hits.length)} 处，跳过 ${sum((g) => g.skipped.length)} 份，行级豁免 ${sum((g) => g.exempted.length)} 处\n`,
+  );
+  for (const g of result.residualGuard) {
+    if (!g.enabled) {
+      process.stdout.write(`  [守卫·关] ${g.repoId}：清单已关闭残留守卫\n`);
+      continue;
+    }
+    for (const s of g.skipped) process.stdout.write(`  [守卫·跳过] ${g.repoId} ${s.file}：${s.reason}\n`);
+    for (const e of g.exempted) process.stdout.write(`  [守卫·豁免] ${g.repoId} ${e.file}:${e.line}：${e.reason}\n`);
+    for (const h of g.hits) process.stdout.write(`  [守卫·命中] ${g.repoId} ${h.file}:${h.line}：${h.text}\n`);
+  }
+
   if (result.issues.length > 0) {
     for (const issue of result.issues) {
       const tag = issue.severity === 'error' ? '错误' : '警告';
