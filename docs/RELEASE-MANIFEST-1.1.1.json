@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
-  "generated_at": "2026-12-29",
-  "source_commit": "dafe7f9c5728911bdcfc49d877aa417226ef0113",
+  "generated_at": "2026-12-30",
+  "source_commit": "d53fb1c3cb0c75daa09d1823027fc833b642a3f1",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 62570,
-      "sha256": "98701e1109fe16817ffdca8375aacfa639094985cc1493950c46be51095329af"
+      "size": 64777,
+      "sha256": "5ae118f928bb7d8028a3df93dc2b4da26f08e58350d5872cc9fde50a2a873589"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,20 +33,20 @@
       "sha256": "67fd012410f65c1d9d09fbe783ad7485ac5b8ffe0068c906dcd605ecf29bffd6"
     },
     "docs/PLAN.md": {
-      "size": 36878,
-      "sha256": "e4ad65ef495a91bc46afb3474759fc401fd141f3da2c5f3f1ce23dbfa976b633"
+      "size": 37657,
+      "sha256": "e0ced1483b74bf1a0cf144c1207bbe9403c0965685e1e3c7e60dd6e0906190d9"
     },
     "docs/README.md": {
-      "size": 12794,
-      "sha256": "292296e8a8468878a666e2a4fb12c9c12696d06790ac4141a02d4daac50854a8"
+      "size": 12793,
+      "sha256": "f5e04e492e64469f2b627ce8702cb20a48ae4de737617eb14cb9c95ec4e2d20b"
     },
     "docs/STANDARDS.md": {
-      "size": 90997,
-      "sha256": "36ef6881a2a0d222667c6e22b79d0dcbb08c9808757b1a045b44e3142ff43619"
+      "size": 90976,
+      "sha256": "94a954d9166c69bfb8e88659286e93f3f1243ff04b779f85e67b837ef6d73c6d"
     },
     "docs/TERMINOLOGY-AND-NAMING.md": {
-      "size": 61141,
-      "sha256": "6b6529e1b6fe3e5dd0ca996089ff1c5b181dd520397e69232f24b37c3767145e"
+      "size": 62821,
+      "sha256": "6e9f10054dfbdaab5a84f1a94cbe9bdfa36420f4795748fdba8d7604a975a696"
     },
     "docs/acceptance/STG-0/G0-01-object-registry-plan.md": {
       "size": 4235,
@@ -189,8 +189,8 @@
       "sha256": "fb96193c87479115b6a4e2e2a274cb02dbfe523a36f20dd97a28f152b283b1cc"
     },
     "docs/compatibility-matrix.md": {
-      "size": 3986,
-      "sha256": "17cbec796f1d178f370b42676b4e454d151055b2459d7cdfbad1d3a72880d284"
+      "size": 5429,
+      "sha256": "d6abc9608538817e642ed8f906fc5ffebd03c4d18a9126a074a17fea4fa955eb"
     },
     "docs/design/command-loop-contract-gap.md": {
       "size": 340,
@@ -213,8 +213,8 @@
       "sha256": "b055c160fc039af18c63a0820c04fea2f9c82e760c944c431629ea98dde7ab58"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 18941,
-      "sha256": "67ca9b482449134e47ff03951032641ff4b898abf18dc4764bbb0bb0ef797e4b"
+      "size": 21856,
+      "sha256": "59ff44f1b4d5f27ba29b3fa673452762c39fa45aafd27f6370282414f047f631"
     },
     "docs/design/task-command-payload-tightening-design.md": {
       "size": 7489,
@@ -245,16 +245,16 @@
       "sha256": "9e8b297be48074c769ab462071b9cb372e428fbb8f880c171c66f07617ece9ec"
     },
     "docs/manuals/03-部署指南.md": {
-      "size": 2811,
-      "sha256": "1aaeb1bcf8b5104ac11e94f99783d3b8909c9fde9cb84e9abeb022812f8952ff"
+      "size": 2746,
+      "sha256": "50cad0d1acf6d584a2c3f4f5d4a4a170843bb6a54161c4d419d44b104d2eb57d"
     },
     "docs/manuals/04-开发指南.md": {
       "size": 4402,
       "sha256": "350922a012d589772c52c02cd89d97defce3da4480b3aeb782113accc52265bd"
     },
     "docs/manuals/05-接入协议.md": {
-      "size": 7131,
-      "sha256": "b8b7ae8bf71d0de0738bb97d10ea289070b4815532cd845f062fd48103aaa998"
+      "size": 7080,
+      "sha256": "1ecd720da9aee322617f010fec3621c2e1d7c58b03298878f60a1aaa816a38c5"
     },
     "docs/manuals/06-验收与安全.md": {
       "size": 2312,
@@ -265,8 +265,8 @@
       "sha256": "56cdaedddce1cc0b2674b2d37bfb038eb4ffa994544283b5aa9318019d5eefb0"
     },
     "docs/manuals/08-兼容性矩阵.md": {
-      "size": 9935,
-      "sha256": "101761cf3b2fae74bf446eb3131c22b119ea990a1c25bfa6311d805123f3392f"
+      "size": 10013,
+      "sha256": "a68b4c30fa9780cc879de95f81ddcaaa1c48b1c208afcefa5e41d393ea1ddd71"
     },
     "docs/manuals/09-版本发布流程.md": {
       "size": 19914,
@@ -277,8 +277,8 @@
       "sha256": "fff36e898da09b05a43bc31305ed76293574b565645440d117e08bcae93688ad"
     },
     "docs/manuals/12-演示与验收手册.md": {
-      "size": 8024,
-      "sha256": "4078b5ca52317acf4560141b57bdab7698387ece09a8705035f95042cbed8f5f"
+      "size": 8050,
+      "sha256": "c24504085ba2f0a23c14fcc2f23420a0afe3419c896cf6db23bb0a5313e51f99"
     },
     "docs/manuals/13-运维FAQ与现场排障.md": {
       "size": 14365,
@@ -289,8 +289,8 @@
       "sha256": "4533cf11bceca7d952ae4a14927da1350a7ead23e8f09bc68d6fb02292cb446e"
     },
     "docs/manuals/15-能力状态与发布口径.md": {
-      "size": 3524,
-      "sha256": "079a9ac4c652a4ec3a8e2c6a7157d4f603932bdae8314545435ab7b98550d254"
+      "size": 4112,
+      "sha256": "1632d08ad9f3aca31a4d93943f9fe7ad1834803970e1d93f3aa1fa515080473b"
     },
     "docs/manuals/16-仓库门禁.md": {
       "size": 59047,
@@ -317,8 +317,8 @@
       "sha256": "58789f07000dc81aa0e6d205fc38834187a0484df89b066527627d6bdbf36f03"
     },
     "docs/plan-facts.yaml": {
-      "size": 34799,
-      "sha256": "f7fdbf802ff08f9276b033745ac3ca6322fc298fbf78b3625007b89e7a10378d"
+      "size": 35545,
+      "sha256": "b1fb2e2eb951fd7dfe0db7724a69407721386da9d5dcba9147b10db8e530b7c1"
     },
     "docs/release/exemption-review.md": {
       "size": 15972,
@@ -425,8 +425,8 @@
       "sha256": "eade2908280b26e904722daaf10634ace5147f70e6b79991e774f3662f3c0122"
     },
     "docs/team/team-plan.md": {
-      "size": 28747,
-      "sha256": "4f29710ac231013952c6d962e0f9bc209ba3246044a3994a5a786d3eb6fcda7e"
+      "size": 29445,
+      "sha256": "9a94450e1f7f6d2ad11f2656c785d3fde7eb7f9fb4365f9726bb86f4f3908da9"
     }
   }
 }

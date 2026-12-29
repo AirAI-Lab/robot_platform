@@ -55,7 +55,7 @@
 | `docs/DOCUMENTATION-STANDARDS.md` | 文档规范（结构、元数据、变更日志、索引） | 1.1.1 |
 | `docs/DOCUMENT-CONTROL.md` | 文件权威关系、版本控制与归档规则 | 1.1.1 |
 | `docs/ci-action-versions.md` | 持续集成动作版本基线 | 1.1.1 |
-| `docs/compatibility-matrix.md` | 兼容矩阵 | v1.0.3 |
+| `docs/compatibility-matrix.md` | 兼容矩阵 | 1.1.1 |
 | `docs/manuals/版本基线-统一口径.md` | 运行时与依赖基线统一口径 | 1.1.1 |
 | `docs/security/credential-baseline.md` | 凭据基线 | 1.1.1 |
 | `docs/security/security-response.md` | 安全响应口径 | 1.1.1 |
