@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "15c2533710ea2c4be4666a28945ffe210b13f11d",
+  "source_commit": "c99f6cd7203883cdf54efb27f63a3e38decae54b",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 82485,
-      "sha256": "9e96c6a2a60b039f0b959dc2b7ea0d48bf6967d0e61f800a8a61c501ac76fd75"
+      "size": 83085,
+      "sha256": "92216678b1d015b0dc39ef442ec8420616782668d1715cb5200f357d01f2883c"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -369,8 +369,8 @@
       "sha256": "557e29700b8625fa17938a2109d3f0d7142cf9c779984d0a3a1f8d396041ea50"
     },
     "docs/team/perception-group-plan.md": {
-      "size": 13180,
-      "sha256": "7cfbcfcd246f10071f8c1895f4ad78deb16ee50f98e595c6de2094dd504be308"
+      "size": 13207,
+      "sha256": "0705ba2aeae0e1a90892208e46122d54dc2709f2fede19dfea46d3f999416a6b"
     },
     "docs/team/personal-development-plan.md": {
       "size": 59169,
