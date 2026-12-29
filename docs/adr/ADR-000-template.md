@@ -4,6 +4,7 @@
 > 适用版本：<版本号>
 > 更新日期：YYYY-MM-DD
 > 状态：Proposed / Accepted / Superseded
+> 记录性质：<决策记录，正文保留决策当时口径；现行状态以状态行与变更日志为准>
 
 - 日期：YYYY-MM-DD
 - 提案人：
