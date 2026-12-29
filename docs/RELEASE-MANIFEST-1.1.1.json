@@ -1,20 +1,20 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "fc10189b2865861d60bf4375ebee41418b589035",
+  "source_commit": "c4a868395b2d0945ba18dae5ce27d4554ca03d44",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 74885,
-      "sha256": "a9221cf541e905cbf01df97188da196503727bbc00071bafe7b70cfd3d7e5a0d"
+      "size": 77214,
+      "sha256": "420002556a2653cd943e9d44fc3a5927fad2038ebc1aa4cdcdcdc9ee35d60f50"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
       "sha256": "224a2f1fee4b5c3498fd0923037b8d4874d3241208ccbe63eb04d1665eac6168"
     },
     "README.md": {
-      "size": 5900,
-      "sha256": "45e153a8ae38ed20350069659c2b4aadc7a5c2cc99ff46bc1324c513f8457681"
+      "size": 6247,
+      "sha256": "2e22e1a69d9cb04adc458ecc834455402fe103f571b9c7efe75d1a2518867c4f"
     },
     "SECURITY.md": {
       "size": 1128,
@@ -37,8 +37,8 @@
       "sha256": "4b06d0c9b1844ee7c2c9673cebf63a1db40f2205e56870d0b2d0c6d605631129"
     },
     "docs/README.md": {
-      "size": 12847,
-      "sha256": "50e44187eba9f8261b934c26c73f91645fc2e556ace5057583a308fdfcc87109"
+      "size": 12999,
+      "sha256": "175856b8f6df88f27540f69854972f492a0e649a0b41430db7f3f183aae16004"
     },
     "docs/STANDARDS.md": {
       "size": 90976,
@@ -357,28 +357,28 @@
       "sha256": "488cc530fcbed7f127d3cad4fab9a21cb21d152ad0d175747325668a2711a4b3"
     },
     "docs/team/carrier-group-plan.md": {
-      "size": 17627,
-      "sha256": "d59269d08f472f4b632c21fd3554c23d45ac87dea055392f1b05b215def720dd"
+      "size": 17799,
+      "sha256": "eda47fa6574304e69825e0f9ca0661da6246cf67e3421fed69496c26655dc5f4"
     },
     "docs/team/governance-group-plan.md": {
-      "size": 18443,
-      "sha256": "8ae589df1a1277da4f4b686d9da00f2d18a5439c3f497d18bfe65afd0c4ba605"
+      "size": 18615,
+      "sha256": "cd96f0c71c4b07c113ff8c3cc3dcf6e662f8c2a8fbae6d59e735a00f500baf06"
     },
     "docs/team/newcomer-onboarding.md": {
-      "size": 13301,
-      "sha256": "3dfa783ab63bd535727fabe4a5c6f10cdc69f140640a7715948afa1d1c77fecf"
+      "size": 15919,
+      "sha256": "1d82b43a93fbd01c5eb92550753d840912d86d969c40d24aa6d67734b9c7c81f"
     },
     "docs/team/perception-group-plan.md": {
-      "size": 12998,
-      "sha256": "9f81eb9a5b740262253324f6b496db57aff52cfb08c2866b0af0bd2a507083f5"
+      "size": 13170,
+      "sha256": "b431ff8c9e79b54c4052b15e79b8b0da12b9dc248289edb7daf477f275d96890"
     },
     "docs/team/personal-development-plan.md": {
-      "size": 59052,
-      "sha256": "a2def90d70331e47f894f1f67868393405fbbafa2e2620dffae21d2634a6c676"
+      "size": 59169,
+      "sha256": "4fddd7e892aeae6c5d456379df7f182ef33bbb9b8dcd1d3e6d051a17e09b3fc4"
     },
     "docs/team/platform-group-plan.md": {
-      "size": 18552,
-      "sha256": "1735b3bd40900b62f0a019a193ec18975f8d8419e5b0ffea297d8e62b877cfc5"
+      "size": 18724,
+      "sha256": "1c193eb3055d3a6cb37f0997499510df28fa9d968768877d82fce3cb264cab11"
     },
     "docs/team/repo-position-mapping.md": {
       "size": 16921,
@@ -425,8 +425,8 @@
       "sha256": "af10ed384e94a175c867561486f2062c8add1b4b73a21c27843c6686279fabd5"
     },
     "docs/team/team-plan.md": {
-      "size": 29445,
-      "sha256": "9a94450e1f7f6d2ad11f2656c785d3fde7eb7f9fb4365f9726bb86f4f3908da9"
+      "size": 29462,
+      "sha256": "75d1acc5904024213161b5c66237f7353c6fce0f5432d4650b275335fde8138b"
     }
   }
 }
