@@ -60,6 +60,8 @@ export interface VersionSourceConfig {
   field?: string;
   /** `text` 与 `regex` 的正则：取第一个捕获组，无捕获组时取整段匹配。 */
   pattern?: string;
+  /** 所选 kind 用不到的配置键：解析时收集，在第十一项结果的说明里提示，不静默忽略。 */
+  unusedKeys?: string[];
 }
 
 export interface RepoGateConfig {
@@ -496,8 +498,10 @@ export function loadConfig(path: string | null, warnings: string[]): RepoGateCon
         }
         pattern = rawPattern;
       }
-      warnUnknown(record, ["kind", "path", "field", "pattern"], "docVersions.versionSource", warnings);
-      versionSource = { kind, path, field, pattern };
+      const knownKeys = kind === "json" ? ["kind", "path", "field"] : ["kind", "path", "pattern"];
+      warnUnknown(record, knownKeys, "docVersions.versionSource", warnings);
+      const unusedKeys = Object.keys(record).filter((key) => !knownKeys.includes(key));
+      versionSource = { kind, path, field, pattern, ...(unusedKeys.length > 0 ? { unusedKeys } : {}) };
     }
     cfg.docVersions = {
       ...(mode ? { mode } : {}),
