@@ -23,42 +23,42 @@
 
 | 文档 | 一句话 | 适用版本 |
 |---|---|---|
-| `contracts/README.md` | 契约真源入口：目录结构、修订流程、门禁规则 | 1.1.0 |
-| `contracts/mqtt-topics.yaml` | MQTT 主题表（唯一注册处） | 1.1.0 |
-| `contracts/schemas/` | 消息 Schema（JSON Schema） | 1.1.0 |
-| `contracts/gen/` | 生成类型与契约检查脚本 | 1.1.0 |
-| `contracts/samples/` | 每份 Schema 的合法与应拒绝样例 | 1.1.0 |
-| `contracts/drafts/` | 草案与字段提案（未冻结，不参与生成类型） | 1.1.0 |
+| `contracts/README.md` | 契约真源入口：目录结构、修订流程、门禁规则 | 1.1.1 |
+| `contracts/mqtt-topics.yaml` | MQTT 主题表（唯一注册处） | 1.1.1 |
+| `contracts/schemas/` | 消息 Schema（JSON Schema） | 1.1.1 |
+| `contracts/gen/` | 生成类型与契约检查脚本 | 1.1.1 |
+| `contracts/samples/` | 每份 Schema 的合法与应拒绝样例 | 1.1.1 |
+| `contracts/drafts/` | 草案与字段提案（未冻结，不参与生成类型） | 1.1.1 |
 | `contracts/SYNC-STATUS.md` | 契约修订的逐消费仓同步清单 | 随仓库演进 |
 | `contracts/rest-resources.md` | REST 资源名词表 | 随仓库演进 |
 | `contracts/obstacle-tier-mapping.md` | 避障等级对照表 | 随仓库演进 |
 | `contracts/waypoint-action-vocabulary.md` | 到点动作词表 | 随仓库演进 |
-| `contracts/task-progress-phase-vocabulary.md` | 任务进度阶段词表 | 1.1.0 |
-| `contracts/cross-carrier-confirmation-design.md` | 跨载体确认设计 | 1.1.0 |
-| `contracts/CODEGEN.md` | 契约生成流程 | 1.1.0 |
-| `contracts/CODEGEN-QUICKSTART.md` | 契约生成快速上手 | 1.1.0 |
-| `protocol/README.md` | 无人系统状态协议与视频中继协议入口 | 1.1.0 |
+| `contracts/task-progress-phase-vocabulary.md` | 任务进度阶段词表 | 1.1.1 |
+| `contracts/cross-carrier-confirmation-design.md` | 跨载体确认设计 | 1.1.1 |
+| `contracts/CODEGEN.md` | 契约生成流程 | 1.1.1 |
+| `contracts/CODEGEN-QUICKSTART.md` | 契约生成快速上手 | 1.1.1 |
+| `protocol/README.md` | 无人系统状态协议与视频中继协议入口 | 1.1.1 |
 | `protocol/unmanned-system-state-v1.md` | 状态协议 v1 规范 | v1 |
-| `protocol/schemas/` | 状态协议与视频中继协议 Schema | 1.1.0 |
-| `protocol/examples/` | 协议正例与反例 | 1.1.0 |
-| `templates/adapter/README.md`、`templates/plugin/README.md` | 载体接入模板与算法插件模板说明 | 1.1.0 |
-| `profiles/robot-dog/README.md` | 机器狗载体接入 profile 与端点映射 | 1.1.0 |
-| `bridge/README.md` | 机器狗载体平台状态桥与视频桥参考实现 | 1.1.0 |
-| `examples/README.md` | 示例与模板索引 | 1.1.0 |
+| `protocol/schemas/` | 状态协议与视频中继协议 Schema | 1.1.1 |
+| `protocol/examples/` | 协议正例与反例 | 1.1.1 |
+| `templates/adapter/README.md`、`templates/plugin/README.md` | 载体接入模板与算法插件模板说明 | 1.1.1 |
+| `profiles/robot-dog/README.md` | 机器狗载体接入 profile 与端点映射 | 1.1.1 |
+| `bridge/README.md` | 机器狗载体平台状态桥与视频桥参考实现 | 1.1.1 |
+| `examples/README.md` | 示例与模板索引 | 1.1.1 |
 
 ## 3. 规范
 
 | 文档 | 一句话 | 适用版本 |
 |---|---|---|
-| `docs/STANDARDS.md` | 工程规范：协议、目录、发布门禁、安全与禁止事项 | 1.1.0 |
-| `docs/TERMINOLOGY-AND-NAMING.md` | 术语与命名规范（正式名称表、分支命名） | 1.1.0 |
-| `docs/DOCUMENTATION-STANDARDS.md` | 文档规范（结构、元数据、变更日志、索引） | 1.1.0 |
-| `docs/DOCUMENT-CONTROL.md` | 文件权威关系、版本控制与归档规则 | 1.1.0 |
-| `docs/ci-action-versions.md` | 持续集成动作版本基线 | 1.1.0 |
+| `docs/STANDARDS.md` | 工程规范：协议、目录、发布门禁、安全与禁止事项 | 1.1.1 |
+| `docs/TERMINOLOGY-AND-NAMING.md` | 术语与命名规范（正式名称表、分支命名） | 1.1.1 |
+| `docs/DOCUMENTATION-STANDARDS.md` | 文档规范（结构、元数据、变更日志、索引） | 1.1.1 |
+| `docs/DOCUMENT-CONTROL.md` | 文件权威关系、版本控制与归档规则 | 1.1.1 |
+| `docs/ci-action-versions.md` | 持续集成动作版本基线 | 1.1.1 |
 | `docs/compatibility-matrix.md` | 兼容矩阵 | v1.0.3 |
-| `docs/manuals/版本基线-统一口径.md` | 运行时与依赖基线统一口径 | 1.1.0 |
-| `docs/security/credential-baseline.md` | 凭据基线 | 1.1.0 |
-| `docs/security/security-response.md` | 安全响应口径 | 1.1.0 |
+| `docs/manuals/版本基线-统一口径.md` | 运行时与依赖基线统一口径 | 1.1.1 |
+| `docs/security/credential-baseline.md` | 凭据基线 | 1.1.1 |
+| `docs/security/security-response.md` | 安全响应口径 | 1.1.1 |
 
 ## 4. 手册
 
@@ -68,31 +68,31 @@
 
 | 文档 | 一句话 | 适用版本 |
 |---|---|---|
-| `docs/PLAN.md` | 总体计划：产品定义、市场与客户、研发路线与阶段门、组织、风险（不含定价与财务） | 1.1.0 |
-| `docs/plan-facts.yaml` | 指标、时间、岗位、硬件、编号等结构化口径（不含财务区块） | 1.1.0 |
-| `docs/repository-guide.md` | 仓库地图：十仓定位、技术栈、运行位置、归属岗位组、调用关系 | 1.1.0 |
-| `docs/team/team-plan.md` | 团队总体计划与工作方式 | 1.1.0 |
-| `docs/team/repo-position-mapping.md` | 仓库与岗位匹配表 | 1.1.0 |
-| `docs/team/team-capability-matrix.md` | 团队能力矩阵 | 1.1.0 |
-| `docs/team/platform-group-plan.md` | 平台组计划 | 1.1.0 |
-| `docs/team/carrier-group-plan.md` | 载体组计划 | 1.1.0 |
-| `docs/team/perception-group-plan.md` | 感知组计划 | 1.1.0 |
-| `docs/team/governance-group-plan.md` | 治理组计划 | 1.1.0 |
-| `docs/team/personal-development-plan.md` | 岗位与个人发展计划：双线模型、四阶段框架、成长卡与命题卡模板、软硬交接表（填写件不入仓） | 1.1.0 |
-| `docs/team/algorithm-post-stage-tables.md` | 算法岗四岗阶段全表（附表） | 1.1.0 |
-| `docs/team/software-hardware-post-stage-tables.md` | 软件岗与硬件岗阶段全表（附表） | 1.1.0 |
-| `docs/team/newcomer-onboarding.md` | 新成员上手指南：第一天、第一周、第一月，文档地图、环境与权限、任务流转、完成定义、各组上手任务与第 1 月验收 | 1.1.0 |
-| `docs/team/role-methods/perception-role-methods.md` | 感知组岗位详细方法（感知-01～04），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
-| `docs/team/role-methods/carrier-role-methods.md` | 载体组岗位详细方法（载体-01～05），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
-| `docs/team/role-methods/hardware-role-methods.md` | 硬件岗位族详细方法（硬件-01～07），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
-| `docs/team/role-methods/platform-role-methods.md` | 平台组岗位详细方法（平台-01～07），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
-| `docs/team/role-methods/governance-role-methods.md` | 治理组岗位详细方法（治理-01～05），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补；算法方向岗（感知-02、载体-02、平台-07）的方法见各组文件 | 1.1.0 |
-| `docs/team/role-methods/product-role-methods.md` | 产品与体验席岗位详细方法（产品-01～03），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
-| `docs/team/role-methods/qa-role-methods.md` | QA 岗位详细方法（QA-01～02），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
-| `docs/team/role-methods/flex-role-methods.md` | 机动席岗位详细方法（机动-01），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补；八份合计覆盖 34 岗 | 1.1.0 |
-| `docs/hardware/edge-box-design.md` | 边缘智能盒子（边缘计算单元）设计：地载盒与机载盒产品线、芯片平台对比、可选模组与接口约定、机载盒方案、共性设计、阶段计划、验收读数 | 1.1.0 |
-| `docs/agents/ai-agent-organization-design.md` | 研发协作智能体的职责、权限与治理 | 1.1.0 |
-| `docs/agents/role-document-agent-usage-guide.md` | 各岗位必读文件与智能体使用指南 | 1.1.0 |
+| `docs/PLAN.md` | 总体计划：产品定义、市场与客户、研发路线与阶段门、组织、风险（不含定价与财务） | 1.1.1 |
+| `docs/plan-facts.yaml` | 指标、时间、岗位、硬件、编号等结构化口径（不含财务区块） | 1.1.1 |
+| `docs/repository-guide.md` | 仓库地图：十仓定位、技术栈、运行位置、归属岗位组、调用关系 | 1.1.1 |
+| `docs/team/team-plan.md` | 团队总体计划与工作方式 | 1.1.1 |
+| `docs/team/repo-position-mapping.md` | 仓库与岗位匹配表 | 1.1.1 |
+| `docs/team/team-capability-matrix.md` | 团队能力矩阵 | 1.1.1 |
+| `docs/team/platform-group-plan.md` | 平台组计划 | 1.1.1 |
+| `docs/team/carrier-group-plan.md` | 载体组计划 | 1.1.1 |
+| `docs/team/perception-group-plan.md` | 感知组计划 | 1.1.1 |
+| `docs/team/governance-group-plan.md` | 治理组计划 | 1.1.1 |
+| `docs/team/personal-development-plan.md` | 岗位与个人发展计划：双线模型、四阶段框架、成长卡与命题卡模板、软硬交接表（填写件不入仓） | 1.1.1 |
+| `docs/team/algorithm-post-stage-tables.md` | 算法岗四岗阶段全表（附表） | 1.1.1 |
+| `docs/team/software-hardware-post-stage-tables.md` | 软件岗与硬件岗阶段全表（附表） | 1.1.1 |
+| `docs/team/newcomer-onboarding.md` | 新成员上手指南：第一天、第一周、第一月，文档地图、环境与权限、任务流转、完成定义、各组上手任务与第 1 月验收 | 1.1.1 |
+| `docs/team/role-methods/perception-role-methods.md` | 感知组岗位详细方法（感知-01～04），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.1 |
+| `docs/team/role-methods/carrier-role-methods.md` | 载体组岗位详细方法（载体-01～05），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.1 |
+| `docs/team/role-methods/hardware-role-methods.md` | 硬件岗位族详细方法（硬件-01～07），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.1 |
+| `docs/team/role-methods/platform-role-methods.md` | 平台组岗位详细方法（平台-01～07），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.1 |
+| `docs/team/role-methods/governance-role-methods.md` | 治理组岗位详细方法（治理-01～05），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补；算法方向岗（感知-02、载体-02、平台-07）的方法见各组文件 | 1.1.1 |
+| `docs/team/role-methods/product-role-methods.md` | 产品与体验席岗位详细方法（产品-01～03），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.1 |
+| `docs/team/role-methods/qa-role-methods.md` | QA 岗位详细方法（QA-01～02），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.1 |
+| `docs/team/role-methods/flex-role-methods.md` | 机动席岗位详细方法（机动-01），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补；八份合计覆盖 34 岗 | 1.1.1 |
+| `docs/hardware/edge-box-design.md` | 边缘智能盒子（边缘计算单元）设计：地载盒与机载盒产品线、芯片平台对比、可选模组与接口约定、机载盒方案、共性设计、阶段计划、验收读数 | 1.1.1 |
+| `docs/agents/ai-agent-organization-design.md` | 研发协作智能体的职责、权限与治理 | 1.1.1 |
+| `docs/agents/role-document-agent-usage-guide.md` | 各岗位必读文件与智能体使用指南 | 1.1.1 |
 | `docs/release/v1.1.0-scope.md` | v1.1.0 版本范围清单（已发布版本的范围依据） | v1.1.0 |
 | `docs/release/v1.1.0-version-node-steps.md` | v1.1.0 版本节点的中枢侧步骤（已执行；执行记录见打标签清单第十节） | v1.1.0 |
 
@@ -100,20 +100,20 @@
 
 | 文档 | 一句话 | 适用版本 |
 |---|---|---|
-| `docs/adr/` | 架构决策记录 002 至 014（安全边界、硬件平台、载体内核库、巡检中心、无人机载体选型、巡检契约、站点自治智能体、载体后端边界、告警图链路、降级恢复原则）与模板 | 1.1.0 |
-| `docs/architecture/空地协同系统总体架构设计.md` | 全系统唯一总体架构基线 | 1.1.0 |
-| `docs/architecture/产品理解与资产基线.md` | 各仓能力与资产基线 | 1.1.0 |
-| `docs/architecture/digital-twin-3d-landing-plan.md` | 数字孪生三维落地计划 | 1.1.0 |
+| `docs/adr/` | 架构决策记录 002 至 014（安全边界、硬件平台、载体内核库、巡检中心、无人机载体选型、巡检契约、站点自治智能体、载体后端边界、告警图链路、降级恢复原则）与模板 | 1.1.1 |
+| `docs/architecture/空地协同系统总体架构设计.md` | 全系统唯一总体架构基线 | 1.1.1 |
+| `docs/architecture/产品理解与资产基线.md` | 各仓能力与资产基线 | 1.1.1 |
+| `docs/architecture/digital-twin-3d-landing-plan.md` | 数字孪生三维落地计划 | 1.1.1 |
 | `docs/architecture/navigation-framework-evaluation-20261220.md` | 导航框架评估 | 2026-12 |
 | `docs/architecture/ros2-zero-copy-evaluation-20261220.md` | ROS 2 零拷贝评估 | 2026-12 |
-| `docs/design/` | 设计说明：巡检任务与命令回路的契约差距、载荷收紧、视频投影核对、帧位姿契约、回调转发架构、命令回路集成对齐、文档骨架迁移、遗留技术问题复核表 | 1.1.0 |
-| `docs/evaluation/external-evaluation-guide.md` | 外部评估任务说明 | 1.1.0 |
+| `docs/design/` | 设计说明：巡检任务与命令回路的契约差距、载荷收紧、视频投影核对、帧位姿契约、回调转发架构、命令回路集成对齐、文档骨架迁移、遗留技术问题复核表 | 1.1.1 |
+| `docs/evaluation/external-evaluation-guide.md` | 外部评估任务说明 | 1.1.1 |
 
 ## 7. 证据
 
 | 文档 | 一句话 | 适用版本 |
 |---|---|---|
-| `docs/ACCEPTANCE-TEST-CATALOG.md` | STG-0 验收门与工程测试目录 | 1.1.0 |
+| `docs/ACCEPTANCE-TEST-CATALOG.md` | STG-0 验收门与工程测试目录 | 1.1.1 |
 | `docs/acceptance/STG-0/` | 验收门 G0-01 至 G0-08 定义、状态与清单 | STG-0 |
 | `docs/release/v1.0.3-release-notes.md` | v1.0.3 总发布说明 | v1.0.3 |
 | `docs/release/v1.0.3-tag-checklist.md` | v1.0.3 打标签清单与读数 | v1.0.3 |
@@ -122,9 +122,9 @@
 | `docs/release/github-release/v1.0.0/`、`docs/release/github-release/v1.0.1/`、`docs/release/github-release/v1.0.2/` | v1.0.0 至 v1.0.2 发布页文案副本 | 已发布 |
 | `docs/release/v1.0.0-release-notes.md`、`docs/release/v1.0.1-release-notes.md`、`docs/release/v1.0.2-release-notes.md` | v1.0.0 至 v1.0.2 发布说明 | 已发布 |
 | `docs/release/v1.0.0-tag-move-checklist.md`、`docs/release/v1.0.2-tag-checklist.md` | v1.0.0 标签移动与 v1.0.2 打标签清单 | 已发布 |
-| `docs/release/release-notes-template.md`、`docs/release/release-acceptance-record-template.md` | 发布说明模板与验收记录模板 | 1.1.0 |
+| `docs/release/release-notes-template.md`、`docs/release/release-acceptance-record-template.md` | 发布说明模板与验收记录模板 | 1.1.1 |
 | `docs/release/naming-final-v1.md` | 命名终审记录 | v1 |
-| `docs/release/zlm-fork-statement.md` | 流媒体引擎定制分支说明文案 | 1.1.0 |
+| `docs/release/zlm-fork-statement.md` | 流媒体引擎定制分支说明文案 | 1.1.1 |
 | docs/release/v1.1.0-release-notes.md | v1.1.0 总发布说明（已执行） | v1.1.0 |
 | docs/release/v1.1.1-release-notes.md | v1.1.1 总发布说明 | v1.1.1 |
 | `docs/release/v1.1.0-tag-checklist.md`、`docs/release/v1.1.0-release-redaction-checklist.md` | v1.1.0 打标签清单（十仓已执行，标签对象与发布页读回已登记）与发布前脱敏核对单 | v1.1.0 |
@@ -134,6 +134,6 @@
 | `docs/release/exemption-review.md` | 整目录豁免复核清单（读数已列；收窄由各仓归属方执行） | v1.1.0 |
 | docs/RELEASE-MANIFEST-1.1.0.json | 1.1.0 版本清单（活文档文件集，按产品版本生成与核对） | 1.1.0 |
 | docs/RELEASE-MANIFEST-1.1.1.json | 1.1.1 版本清单（活文档文件集，按产品版本生成与核对） | 1.1.1 |
-| `qa/stability/` | 稳定性测试矩阵、基线与验收记录模板 | 1.1.0 |
-| `release/acceptance-record-template.md` | 验收记录模板 | 1.1.0 |
-| `CHANGELOG.md` | 版本级变更日志（自 v1.0.3 起） | 1.1.0 |
+| `qa/stability/` | 稳定性测试矩阵、基线与验收记录模板 | 1.1.1 |
+| `release/acceptance-record-template.md` | 验收记录模板 | 1.1.1 |
+| `CHANGELOG.md` | 版本级变更日志（自 v1.0.3 起） | 1.1.1 |

@@ -29,6 +29,7 @@
         { "kind": "doc_header", "file": "docs/team/carrier-group-plan.md" },
         { "kind": "doc_header", "file": "docs/team/platform-group-plan.md" },
         { "kind": "doc_header", "file": "docs/team/governance-group-plan.md" },
+        { "kind": "text_literal", "file": "release/manifest.json", "oldText": "\"v1.1.0\"", "newText": "\"v1.1.1\"" },
         { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true },
         { "kind": "doc_header_scan" }
       ]
