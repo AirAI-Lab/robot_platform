@@ -12,6 +12,11 @@
  *   逐处报文件、行号与行文本；不自动跳过注释与历史章节。
  * - 豁免只认清单内显式登记（`residualGuard.exempt`）：整文件豁免，或用 `pattern` 把豁免限定到命中的行；理由必填。
  *   禁触路径上的文件不扫并登记理由。
+ * - 行级豁免不放行同一行的活口径（默认生效，不提供关闭项）：
+ *   1. 命中落在本文件 `text_literal` 动作的旧值或新值所在的片段内，即该行动作所辖的活口径：动作落实后这里不应再有旧版本号，
+ *      报出并指出该行动作（新值仍含旧版本号说明动作没有随本节点更新）。
+ *   2. `pattern` 是字面文本且从行首（不计缩进）匹配，即登记的是整行字面或字面前缀：只放行匹配片段内的命中，片段之外照报。
+ *      不是字面前缀的模式（关键字、行中片段）仍按整行放行，由第 1 条兜底同一行的活口径。
  * - 内容取升版后的结果：动作循环记录的内存改写结果优先（干跑同样准确），没有记录的读磁盘。
  */
 
@@ -74,7 +79,7 @@ export function validateResidualExemptions(repoId: string, exempt: ResidualGuard
     }
     if (entry.pattern) {
       try {
-        new RegExp(entry.pattern);
+        new RegExp(entry.pattern, 'g');
       } catch {
         issues.push({ repoId, file: entry.file, severity: 'error', message: `残留守卫豁免的 pattern 不是合法正则：${entry.pattern}` });
       }
@@ -93,16 +98,86 @@ export function residualSourceFiles(actions: BumpAction[], config?: ResidualGuar
   return [...files].sort();
 }
 
-/** 逐行找出旧版本字面量 */
-function findResidualLines(content: string, pattern: RegExp): Array<{ line: number; raw: string; text: string }> {
-  const found: Array<{ line: number; raw: string; text: string }> = [];
+/** 一行里的一处旧版本字面量：行号、行文本与在行内的起止位置 */
+interface ResidualOccurrence {
+  line: number;
+  raw: string;
+  text: string;
+  start: number;
+  end: number;
+}
+
+/** 行内的一个片段（起止位置） */
+type Span = [number, number];
+
+/** 逐行找出旧版本字面量（连同在行内的位置） */
+function findResidualLines(content: string, pattern: RegExp): ResidualOccurrence[] {
+  const found: ResidualOccurrence[] = [];
+  const scanner = new RegExp(pattern.source, 'g');
   const lines = content.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
   for (let i = 0; i < lines.length; i++) {
-    if (!pattern.test(lines[i])) continue;
     const trimmed = lines[i].trim();
-    found.push({ line: i + 1, raw: lines[i], text: trimmed.length > TEXT_LIMIT ? `${trimmed.slice(0, TEXT_LIMIT)}…` : trimmed });
+    const text = trimmed.length > TEXT_LIMIT ? `${trimmed.slice(0, TEXT_LIMIT)}…` : trimmed;
+    for (const match of lines[i].matchAll(scanner)) {
+      found.push({ line: i + 1, raw: lines[i], text, start: match.index ?? 0, end: (match.index ?? 0) + match[0].length });
+    }
   }
   return found;
+}
+
+/** 字面文本在某一行的全部出现位置 */
+function textSpans(line: string, text: string): Span[] {
+  const spans: Span[] = [];
+  for (let at = line.indexOf(text); at !== -1; at = line.indexOf(text, at + text.length)) spans.push([at, at + text.length]);
+  return spans;
+}
+
+/** 行内正则在某一行的全部匹配片段 */
+function patternSpans(line: string, pattern: string): Span[] {
+  const spans: Span[] = [];
+  let regex: RegExp;
+  try {
+    regex = new RegExp(pattern, 'g');
+  } catch {
+    return spans;
+  }
+  for (const match of line.matchAll(regex)) {
+    const start = match.index ?? 0;
+    spans.push([start, start + match[0].length]);
+    if (match[0].length === 0) regex.lastIndex += 1;
+  }
+  return spans;
+}
+
+/** 命中是否落在某个片段内 */
+function within(hit: ResidualOccurrence, spans: Span[]): boolean {
+  return spans.some(([start, end]) => hit.start >= start && hit.end <= end);
+}
+
+/** 模式是否为字面文本（转义后的字面量，不含正则语法；版本号里的点须转义才算字面） */
+function isLiteralPattern(pattern: string): boolean {
+  for (let i = 0; i < pattern.length; i++) {
+    const char = pattern[i];
+    if (char === '\\') {
+      if (/[dwsbDSW]/.test(pattern[i + 1] ?? '')) return false;
+      i += 1;
+      continue;
+    }
+    if ('\\^$.*+?()[]{}|'.includes(char)) return false;
+  }
+  return true;
+}
+
+/** 字面前缀豁免：模式为字面文本且从行首开始匹配（模式自带缩进，或从首个非空白字符开始） */
+function isPrefixExemption(line: string, pattern: string, spans: Span[]): boolean {
+  if (spans.length === 0 || !isLiteralPattern(pattern)) return false;
+  const indent = line.length - line.trimStart().length;
+  return spans[0][0] === 0 || spans[0][0] === indent;
+}
+
+/** 某文件的整行字面量动作里，新值已在行内且新值本身仍含旧版本号的动作（动作没有随本节点更新） */
+function staleLiteralAction(line: string, literalActions: BumpAction[], from: string): BumpAction | undefined {
+  return literalActions.find((action) => !!action.newText && line.includes(action.newText) && residualPattern(from).test(action.newText));
 }
 
 /** 扫描参数 */
@@ -158,12 +233,40 @@ export function scanResidualVersions(options: ResidualScanOptions): ResidualGuar
     report.scanned.push(file);
 
     const lineExempts = fileExempts.filter((entry) => entry.pattern);
-    for (const hit of findResidualLines(content, pattern)) {
+    const literalActions = actions.filter((action) => action.kind === 'text_literal' && action.file === file);
+    /** 一处命中的判定：`detail` 为空串即无说明；返回 null 即按豁免理由放行 */
+    const judge = (hit: ResidualOccurrence): { detail: string } | null => {
       const matched = lineExempts.find((entry) => new RegExp(entry.pattern ?? '').test(hit.raw));
-      if (matched) {
-        report.exempted.push({ file, line: hit.line, reason: matched.reason });
-      } else {
-        report.hits.push({ file, line: hit.line, text: hit.text });
+      if (!matched) {
+        return { detail: '' };
+      }
+      // 同一行里文本字面量动作所辖的活口径：动作落实后不应再有旧版本号
+      const liveSpans = literalActions.flatMap((action) => [action.oldText, action.newText].filter((text): text is string => !!text).flatMap((text) => textSpans(hit.raw, text)));
+      if (within(hit, liveSpans)) {
+        const stale = staleLiteralAction(hit.raw, literalActions, from);
+        return stale
+          ? { detail: `该行的文本字面量动作新值仍含旧版本号（${stale.newText}）：动作没有随本节点更新，改写 oldText／newText 后重跑` }
+          : { detail: '命中落在同一行文本字面量动作所辖的活口径内：核对该行动作取值与该行文本，活口径须改到目标版本' };
+      }
+      // 字面前缀豁免只放行匹配片段；片段之外（例如同一行后面的活口径）照报
+      const spans = patternSpans(hit.raw, matched.pattern ?? '');
+      if (isPrefixExemption(hit.raw, matched.pattern ?? '', spans) && !within(hit, spans)) {
+        return { detail: '命中在字面前缀豁免片段之外（同一行的活口径未到目标版本）：补改或核对该行的版本字面量，豁免片段不得扩大' };
+      }
+      return null;
+    };
+    // 报告按行计（与既有口径一致）：一行内任一处须报出即报该行，说明取第一处须报出的命中；全部豁免才记一次豁免
+    for (const hit of findResidualLines(content, pattern)) {
+      const verdict = judge(hit);
+      if (verdict === null) {
+        if (!report.exempted.some((entry) => entry.file === file && entry.line === hit.line)) {
+          const matched = lineExempts.find((entry) => new RegExp(entry.pattern ?? '').test(hit.raw));
+          report.exempted.push({ file, line: hit.line, reason: matched?.reason ?? '' });
+        }
+        continue;
+      }
+      if (!report.hits.some((entry) => entry.file === file && entry.line === hit.line)) {
+        report.hits.push({ file, line: hit.line, text: hit.text, ...(verdict.detail ? { detail: verdict.detail } : {}) });
       }
     }
   }

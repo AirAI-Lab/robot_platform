@@ -148,7 +148,7 @@ function main(): void {
     }
     for (const s of g.skipped) process.stdout.write(`  [守卫·跳过] ${g.repoId} ${s.file}：${s.reason}\n`);
     for (const e of g.exempted) process.stdout.write(`  [守卫·豁免] ${g.repoId} ${e.file}:${e.line}：${e.reason}\n`);
-    for (const h of g.hits) process.stdout.write(`  [守卫·命中] ${g.repoId} ${h.file}:${h.line}：${h.text}\n`);
+    for (const h of g.hits) process.stdout.write(`  [守卫·命中] ${g.repoId} ${h.file}:${h.line}：${h.text}${h.detail ? `——${h.detail}` : ''}\n`);
   }
 
   if (result.issues.length > 0) {
