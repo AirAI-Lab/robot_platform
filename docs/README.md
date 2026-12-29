@@ -127,10 +127,11 @@
 | `docs/release/zlm-fork-statement.md` | 流媒体引擎定制分支说明文案 | 1.1.1 |
 | docs/release/v1.1.0-release-notes.md | v1.1.0 总发布说明（已执行） | v1.1.0 |
 | docs/release/v1.1.1-release-notes.md | v1.1.1 总发布说明 | v1.1.1 |
+| docs/release/v1.1.1-tag-checklist.md | v1.1.1 打标签清单（十仓已执行，标签对象与发布页读回已登记） | v1.1.1 |
 | `docs/release/v1.1.0-tag-checklist.md`、`docs/release/v1.1.0-release-redaction-checklist.md` | v1.1.0 打标签清单（十仓已执行，标签对象与发布页读回已登记）与发布前脱敏核对单 | v1.1.0 |
 | `docs/release/v1.1.0-compatibility-matrix.md`、`docs/release/v1.1.0-ops-faq.md` | v1.1.0 兼容矩阵与运维问答 | v1.1.0 |
 | docs/release/github-release/v1.1.0/ | v1.1.0 发布页文案（目录说明与十仓正文） | v1.1.0 |
-| docs/release/github-release/v1.1.1/ | v1.1.1 发布页文案（目录说明与九仓正文） | v1.1.1 |
+| docs/release/github-release/v1.1.1/ | v1.1.1 发布页文案（目录说明与十仓正文） | v1.1.1 |
 | `docs/release/exemption-review.md` | 整目录豁免复核清单（读数已列；收窄由各仓归属方执行） | v1.1.0 |
 | docs/RELEASE-MANIFEST-1.1.0.json | 1.1.0 版本清单（活文档文件集，按产品版本生成与核对） | 1.1.0 |
 | docs/RELEASE-MANIFEST-1.1.1.json | 1.1.1 版本清单（活文档文件集，按产品版本生成与核对） | 1.1.1 |
