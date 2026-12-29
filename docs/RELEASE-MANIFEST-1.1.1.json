@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "d28868e302f1c6b45f91759d989186ff1503fc44",
+  "source_commit": "6fb14757f01df5205fe6c2c9a0c60c34386abe4a",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 72673,
-      "sha256": "356349503dc7118d827de2699c34e9a75d7df7f755acbd46956a3e2681d98858"
+      "size": 73367,
+      "sha256": "7c9709c70291f82735f522b1fb8e377f12774a8604b7890c5761f98214a6b0ff"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -357,28 +357,28 @@
       "sha256": "488cc530fcbed7f127d3cad4fab9a21cb21d152ad0d175747325668a2711a4b3"
     },
     "docs/team/carrier-group-plan.md": {
-      "size": 17744,
-      "sha256": "fb320b293d2c92236c200b841de6b9f0227d68817c83bc1f06403fc655760ba0"
+      "size": 17799,
+      "sha256": "eda47fa6574304e69825e0f9ca0661da6246cf67e3421fed69496c26655dc5f4"
     },
     "docs/team/governance-group-plan.md": {
-      "size": 18560,
-      "sha256": "cadd6b26a52025bce60fc3b87f66e72408dc29b32a8c951563fc4b986f304443"
+      "size": 18615,
+      "sha256": "cd96f0c71c4b07c113ff8c3cc3dcf6e662f8c2a8fbae6d59e735a00f500baf06"
     },
     "docs/team/newcomer-onboarding.md": {
-      "size": 15911,
-      "sha256": "d7269cb17419b485168a71bb462397f9dd6ea6c2990eee0edc6053cec6654646"
+      "size": 15919,
+      "sha256": "1d82b43a93fbd01c5eb92550753d840912d86d969c40d24aa6d67734b9c7c81f"
     },
     "docs/team/perception-group-plan.md": {
-      "size": 13115,
-      "sha256": "4257de914051f4b106e576a5bd878586e8b4521e2bdbe7ffa7026778476dfcd5"
+      "size": 13170,
+      "sha256": "b431ff8c9e79b54c4052b15e79b8b0da12b9dc248289edb7daf477f275d96890"
     },
     "docs/team/personal-development-plan.md": {
       "size": 59169,
       "sha256": "4fddd7e892aeae6c5d456379df7f182ef33bbb9b8dcd1d3e6d051a17e09b3fc4"
     },
     "docs/team/platform-group-plan.md": {
-      "size": 18669,
-      "sha256": "09bea3b619621f3b28221ef30b47fa64238890b71429fac1ffc818db850a275b"
+      "size": 18724,
+      "sha256": "1c193eb3055d3a6cb37f0997499510df28fa9d968768877d82fce3cb264cab11"
     },
     "docs/team/repo-position-mapping.md": {
       "size": 16921,
