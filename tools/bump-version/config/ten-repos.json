@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "defaultFrom": "1.1.0",
+  "defaultTo": "1.1.1",
+  "date": "2026-12-29",
+  "forbiddenPaths": [
+    "docs/archive/**",
+    "docs/release/**",
+    "docs/release/github-release/**",
+    "docs/RELEASE-MANIFEST-*"
+  ],
+  "repos": {
+    "robot_platform": {
+      "repoId": "robot_platform",
+      "description": "无人系统契约中枢",
+      "forbiddenPaths": [
+        "docs/adr/**",
+        "docs/RELEASE-MANIFEST-1.1.0.json"
+      ],
+      "actions": [
+        { "kind": "package_version", "file": "package.json" },
+        { "kind": "package_lock_root", "file": "package-lock.json" },
+        { "kind": "doc_header", "file": "README.md" },
+        { "kind": "doc_header", "file": "CONTRIBUTING.md" },
+        { "kind": "doc_header", "file": "SECURITY.md" },
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+      ]
+    },
+    "spatial_platform": {
+      "repoId": "spatial_platform",
+      "description": "空间智能平台",
+      "forbiddenPaths": [
+        "frontend/e2e/version-badge.spec.ts",
+        "backend/src/test/java/com/edge/cloud/AppVersionConsistencyTest.java"
+      ],
+      "actions": [
+        { "kind": "maven_project_version", "file": "backend/pom.xml" },
+        { "kind": "package_version", "file": "frontend/package.json" },
+        { "kind": "package_lock_root", "file": "frontend/package-lock.json" },
+        { "kind": "doc_header", "file": "README.md" },
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+      ]
+    },
+    "edge_infer": {
+      "repoId": "edge_infer",
+      "description": "边缘推理框架",
+      "forbiddenPaths": [
+        "models/**",
+        "config/**"
+      ],
+      "actions": [
+        { "kind": "text_literal", "file": "CMakeLists.txt", "oldText": "VERSION 1.1.0", "newText": "VERSION 1.1.1" },
+        { "kind": "text_literal", "file": "README.md", "oldText": "当前版本 v1.1.0", "newText": "当前版本 v1.1.1" },
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+      ]
+    },
+    "robotdog_runtime": {
+      "repoId": "robotdog_runtime",
+      "description": "机器狗载体平台",
+      "actions": [
+        { "kind": "package_version", "file": "backend/package.json" },
+        { "kind": "package_lock_root", "file": "backend/package-lock.json" },
+        { "kind": "package_version", "file": "frontend/package.json" },
+        { "kind": "package_lock_root", "file": "frontend/package-lock.json" },
+        { "kind": "metadata_line", "file": "backend/src/version.ts", "anchor": "RUNTIME_VERSION" },
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+      ]
+    },
+    "robotdog-inspection": {
+      "repoId": "robotdog-inspection",
+      "description": "机器狗巡检业务模块",
+      "actions": [
+        { "kind": "package_version", "file": "backend/package.json" },
+        { "kind": "package_lock_root", "file": "backend/package-lock.json" },
+        { "kind": "package_version", "file": "frontend/package.json" },
+        { "kind": "package_lock_root", "file": "frontend/package-lock.json" },
+        { "kind": "text_literal", "file": "backend/src/core/app.ts", "oldText": "'1.1.0'", "newText": "'1.1.1'" },
+        { "kind": "text_literal", "file": "backend/src/openapi.ts", "oldText": "'1.1.0'", "newText": "'1.1.1'" },
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+      ]
+    },
+    "carrier-core": {
+      "repoId": "carrier-core",
+      "description": "载体内核库",
+      "actions": [
+        { "kind": "package_version", "file": "package.json" },
+        { "kind": "package_version", "file": "backend/package.json" },
+        { "kind": "package_lock_root", "file": "backend/package-lock.json" },
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+      ]
+    },
+    "uav_runtime": {
+      "repoId": "uav_runtime",
+      "description": "无人机载体平台",
+      "actions": [
+        { "kind": "package_version", "file": "package.json" },
+        { "kind": "package_lock_root", "file": "package-lock.json" },
+        { "kind": "text_literal", "file": "src/providers/dji_cloud_provider.ts", "oldText": "uav_runtime@1.1.0", "newText": "uav_runtime@1.1.1" },
+        { "kind": "text_literal", "file": "src/providers/sim_pose_provider.ts", "oldText": "uav_runtime@1.1.0", "newText": "uav_runtime@1.1.1" },
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+      ]
+    },
+    "edge_hw": {
+      "repoId": "edge_hw",
+      "description": "硬件资料库",
+      "actions": [
+        { "kind": "version_file", "file": "VERSION" },
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+      ]
+    },
+    "edge_agent": {
+      "repoId": "edge_agent",
+      "description": "站点自治智能体",
+      "forbiddenPaths": [
+        "internal/version/**"
+      ],
+      "actions": [
+        { "kind": "version_file", "file": "VERSION" },
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true },
+        { "kind": "changelog_add_version", "file": "RELEASE-NOTES.md", "migrateUnreleased": false }
+      ]
+    },
+    "ZLMediaKit": {
+      "repoId": "ZLMediaKit",
+      "description": "流媒体引擎定制分支",
+      "forbiddenPaths": [
+        "src/**",
+        "api/**",
+        "server/**",
+        "www/**",
+        "conf/**",
+        "webrtc/**",
+        "ext/**",
+        "docs/**",
+        "README_en.md",
+        "LICENSE",
+        "resource.rc",
+        "CMakeLists.txt",
+        "ZLMVersion.h.ini"
+      ],
+      "actions": [
+        { "kind": "text_literal", "file": "README.md", "oldText": "软件版本 1.1.0", "newText": "软件版本 1.1.1" },
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": false }
+      ]
+    }
+  }
+}
