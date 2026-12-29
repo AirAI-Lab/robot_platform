@@ -78,7 +78,7 @@
 | `docs/team/carrier-group-plan.md` | 载体组计划 | 1.1.0 |
 | `docs/team/perception-group-plan.md` | 感知组计划 | 1.1.0 |
 | `docs/team/governance-group-plan.md` | 治理组计划 | 1.1.0 |
-| `docs/team/personal-development-plan.md` | 岗位与个人发展计划：双线模型、五阶段框架、成长卡与命题卡模板、软硬交接表（填写件不入仓） | 1.1.0 |
+| `docs/team/personal-development-plan.md` | 岗位与个人发展计划：双线模型、四阶段框架、成长卡与命题卡模板、软硬交接表（填写件不入仓） | 1.1.0 |
 | `docs/team/algorithm-post-stage-tables.md` | 算法岗四岗阶段全表（附表） | 1.1.0 |
 | `docs/team/software-hardware-post-stage-tables.md` | 软件岗与硬件岗阶段全表（附表） | 1.1.0 |
 | `docs/team/newcomer-onboarding.md` | 新成员上手指南：第一天、第一周、第一月，文档地图、环境与权限、任务流转、完成定义、各组上手任务与第 1 月验收 | 1.1.0 |
@@ -105,7 +105,7 @@
 
 | 文档 | 一句话 | 适用版本 |
 |---|---|---|
-| `docs/ACCEPTANCE-TEST-CATALOG.md` | 阶段 0 验收门与工程测试目录 | 1.1.0 |
+| `docs/ACCEPTANCE-TEST-CATALOG.md` | STG-0 验收门与工程测试目录 | 1.1.0 |
 | `docs/acceptance/STG-0/` | 验收门 G0-01 至 G0-08 定义、状态与清单 | STG-0 |
 | `docs/release/v1.0.3-release-notes.md` | v1.0.3 总发布说明 | v1.0.3 |
 | `docs/release/v1.0.3-tag-checklist.md` | v1.0.3 打标签清单与读数 | v1.0.3 |
