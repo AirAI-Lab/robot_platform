@@ -1,6 +1,6 @@
 # 三端契约 Codegen 接线规范
 
-**文档编号：CODEGEN-001 | 文档版本：V1.0 | 套件版本：V1.2 | 状态：生效**
+**文档编号：CODEGEN-001 | 适用版本：1.1.1 | 状态：生效**
 
 本文件规定各仓如何从 `robot_platform/contracts` 生成类型与 DTO，并保证生成物与 Schema 不漂移。
 
