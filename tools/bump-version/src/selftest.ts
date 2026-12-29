@@ -1,7 +1,7 @@
 /**
  * 十仓一键升版脚本的自测。
  *
- * 覆盖十一类场景：
+ * 覆盖十二类场景：
  * 1. 正例：多动作升版成功
  * 2. 幂等：写入后重跑无计划变更
  * 3. 禁触命中：报错不写
@@ -13,13 +13,14 @@
  * 9. 锁文件：第三方依赖版本与根包同号时只改根包两处
  * 10. 整行字面量替换：写入后重跑按已到目标版本跳过
  * 11. 陈旧锚点提示：正例、text_literal 已覆盖不提示、第三方仓锚点与历史节不扫、禁触路径注记、旧版本取 --from、围栏代码块内注释行不当作标题
+ * 12. 残留旧版本守卫：登记版本宏被改写且无命中、登记文件内未登记的旧号守卫失败、未登记文件不误报、行级与整文件豁免、缺理由报错、开关
  */
 
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { runBump } from './runner.js';
-import type { BumpAction, BumpManifest } from './types.js';
+import type { BumpAction, BumpManifest, ResidualGuardConfig } from './types.js';
 
 /** 创建临时目录 */
 function makeTmpDir(): string {
@@ -419,7 +420,20 @@ function main(): void {
       defaultTo: '1.1.1',
       date: '2026-12-29',
       forbiddenPaths,
-      repos: { 'carrier-core': { repoId: 'carrier-core', description: '载体内核库', actions } },
+      repos: {
+        'carrier-core': {
+          repoId: 'carrier-core',
+          description: '载体内核库',
+          actions,
+          // 登记了 text_literal 的自述文件同时进入残留守卫范围：版本历史节与第三方仓锚点按行豁免，活文档部分的残留仍由守卫报出
+          residualGuard: {
+            exempt: [
+              { file: 'README.md', pattern: '^- v1\\.1\\.0：依赖地址', reason: '版本历史节保留旧版本读数' },
+              { file: 'docs/README.md', pattern: 'other-lib', reason: '第三方仓的依赖锚点不属本仓版本' },
+            ],
+          },
+        },
+      },
     });
     const packageAction: BumpAction = { kind: 'package_version', file: 'package.json' };
     const literal = (file: string, oldText: string, newText: string): BumpAction => ({ kind: 'text_literal', file, oldText, newText });
@@ -544,6 +558,166 @@ function main(): void {
     }
   }
 
+  // 12. 残留旧版本守卫：升版后按登记的版本字面量来源文件复查，旧版本字面量仍有命中即报错；豁免只认显式登记；未登记文件不扫不误报
+  {
+    const buildFixture = (dir: string, withLegacyMacro: boolean): void => {
+      writeFile(dir, 'CMakeLists.txt', 'cmake_minimum_required(VERSION 3.20)\nproject(edge_infer VERSION 1.1.0 LANGUAGES CXX)\n');
+      writeFile(
+        dir,
+        'include/common.h',
+        [
+          '// 产品版本：对外经设备注册与推理事件呈现，须与发布标签一致',
+          '#define FRAMEWORK_VERSION "1.1.0"',
+          ...(withLegacyMacro ? ['#define FRAMEWORK_VERSION_LEGACY "1.1.0"'] : []),
+          '',
+        ].join('\n'),
+      );
+      writeFile(
+        dir,
+        'src/legacy.cpp',
+        ['// 历史对照：旧版本 v1.1.0 的行为', '// 依赖 11.1.0 与 1.1.0-rc1 不算旧版本字面量', ''].join('\n'),
+      );
+    };
+    const cmakeOld = 'project(edge_infer VERSION 1.1.0 LANGUAGES CXX)';
+    const cmakeNew = cmakeOld.replace('1.1.0', '1.1.1');
+    const macroOld = '#define FRAMEWORK_VERSION "1.1.0"';
+    const macroNew = macroOld.replace('1.1.0', '1.1.1');
+    const legacyMacro = '#define FRAMEWORK_VERSION_LEGACY "1.1.0"';
+    const guardManifest = (residualGuard: ResidualGuardConfig | undefined, globalGuard?: ResidualGuardConfig): BumpManifest => ({
+      schemaVersion: 1,
+      defaultFrom: '1.1.0',
+      defaultTo: '1.1.1',
+      date: '2026-12-29',
+      residualGuard: globalGuard,
+      repos: {
+        edge_infer: {
+          repoId: 'edge_infer',
+          description: '边缘推理框架',
+          actions: [
+            { kind: 'text_literal', file: 'CMakeLists.txt', oldText: cmakeOld, newText: cmakeNew },
+            { kind: 'text_literal', file: 'include/common.h', oldText: macroOld, newText: macroNew },
+          ],
+          residualGuard,
+        },
+      },
+    });
+    const run = (mode: 'dry-run' | 'write', dir: string, manifest: BumpManifest) =>
+      runBump({ mode, repoRoot: dir, repoIds: ['edge_infer'], manifest });
+    const guardOf = (result: ReturnType<typeof runBump>) => result.residualGuard[0];
+    const hitList = (result: ReturnType<typeof runBump>): string =>
+      guardOf(result).hits.map((h) => `${h.file}:${h.line} ${h.text}`).join('；');
+
+    // 12a. 正例：登记的版本宏被改写；干跑按内存里的升版结果复查，守卫无命中、不写文件；写入后无命中，重跑幂等
+    {
+      const dir = makeTmpDir();
+      buildFixture(dir, false);
+      const manifest = guardManifest(undefined);
+      const dry = run('dry-run', dir, manifest);
+      assert(
+        dry.planned.length === 2 && dry.issues.length === 0,
+        `残留守卫：干跑 2 条计划、无问题（实际 ${dry.planned.length} 计划 / ${dry.issues.length} 问题）`,
+      );
+      assert(!readFile(dir, 'include/common.h').includes('1.1.1'), '残留守卫：干跑不改文件');
+      const guard = guardOf(dry);
+      assert(
+        guard.enabled && guard.scanned.join(',') === 'CMakeLists.txt,include/common.h' && guard.hits.length === 0,
+        `残留守卫：干跑按升版后内容扫描两份登记文件、无命中（实际 ${guard.scanned.join(',')} / ${guard.hits.length} 命中）`,
+      );
+      const written = run('write', dir, manifest);
+      assert(
+        readFile(dir, 'include/common.h').includes(macroNew) && written.issues.length === 0 && guardOf(written).hits.length === 0,
+        '残留守卫：写入后宏已是新版本、无命中',
+      );
+      const again = run('write', dir, manifest);
+      assert(
+        again.planned.length === 0 && again.skipped.length === 2 && again.issues.length === 0,
+        `残留守卫：重跑按已到目标版本跳过（实际 ${again.planned.length} 计划 / ${again.skipped.length} 跳过 / ${again.issues.length} 问题）`,
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 12b. 反例：登记文件内另有未登记的旧号时守卫失败，给出文件、行号与行文本；干跑与写入两种模式一致
+    {
+      const dir = makeTmpDir();
+      buildFixture(dir, true);
+      const dry = run('dry-run', dir, guardManifest(undefined));
+      assert(dry.planned.length === 2, `残留守卫：宏与工程版本仍照常计划改写（实际 ${dry.planned.length} 计划）`);
+      const guard = guardOf(dry);
+      assert(
+        guard.hits.length === 1 && guard.hits[0].file === 'include/common.h' && guard.hits[0].line === 3 && guard.hits[0].text === legacyMacro,
+        `残留守卫：命中 1 处，行号与行文本正确（实际 ${hitList(dry) || '无'}）`,
+      );
+      const issue = dry.issues.find((i) => i.message.includes('残留旧版本字面量'));
+      assert(
+        !!issue && issue.severity === 'error' && issue.file === 'include/common.h' && issue.message.includes('第 3 行'),
+        `残留守卫：命中计入错误并写明第几行（实际 ${dry.issues.map((i) => `${i.severity}:${i.message}`).join('；')}）`,
+      );
+      const written = run('write', dir, guardManifest(undefined));
+      assert(
+        readFile(dir, 'include/common.h').includes(macroNew) && readFile(dir, 'include/common.h').includes(legacyMacro),
+        '残留守卫：写入模式下宏已改、未登记的旧号仍在文件里',
+      );
+      assert(guardOf(written).hits.length === 1 && guardOf(written).hits[0].line === 3, `残留守卫：写入模式按写盘后的内容复查，命中一致（实际 ${hitList(written) || '无'}）`);
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 12c. 豁免与开关：行级豁免只放行命中的行；整文件豁免不扫描并登记理由；缺理由报错；仓级与清单级开关
+    {
+      const dir = makeTmpDir();
+      buildFixture(dir, true);
+      const lineExempt = run(
+        'dry-run',
+        dir,
+        guardManifest({ exempt: [{ file: 'include/*.h', pattern: 'FRAMEWORK_VERSION_LEGACY', reason: '历史兼容宏保留旧号供回滚对照' }] }),
+      );
+      const g1 = guardOf(lineExempt);
+      assert(
+        lineExempt.issues.length === 0 && g1.hits.length === 0 && g1.exempted.length === 1 && g1.exempted[0].line === 3 && g1.scanned.includes('include/common.h'),
+        `残留守卫：行级豁免只放行命中的行（实际 ${g1.hits.length} 命中 / ${g1.exempted.length} 豁免 / 扫描 ${g1.scanned.join(',')}）`,
+      );
+      const fileExempt = run('dry-run', dir, guardManifest({ exempt: [{ file: 'include/common.h', reason: '整文件豁免示例' }] }));
+      const g2 = guardOf(fileExempt);
+      assert(
+        fileExempt.issues.length === 0 && g2.hits.length === 0 && !g2.scanned.includes('include/common.h') && g2.skipped.some((s) => s.file === 'include/common.h' && s.reason === '清单豁免——整文件豁免示例'),
+        `残留守卫：整文件豁免不扫描并登记理由（实际 扫描 ${g2.scanned.join(',')} / 跳过 ${g2.skipped.map((s) => `${s.file}:${s.reason}`).join('；')}）`,
+      );
+      const noReason = run('dry-run', dir, guardManifest({ exempt: [{ file: 'include/common.h', reason: '' }] }));
+      assert(
+        noReason.issues.some((i) => i.file === 'include/common.h' && i.message.includes('缺少理由')),
+        '残留守卫：豁免缺理由报错',
+      );
+      const off = run('dry-run', dir, guardManifest({ enabled: false }));
+      const g4 = guardOf(off);
+      assert(
+        !g4.enabled && g4.scanned.length === 0 && off.issues.length === 0 && off.planned.length === 2,
+        `残留守卫：仓级关闭后不扫描也不计问题，动作照常计划（实际 启用 ${g4.enabled} / 扫描 ${g4.scanned.length} / ${off.issues.length} 问题）`,
+      );
+      const globalOff = run('dry-run', dir, guardManifest(undefined, { enabled: false }));
+      assert(!guardOf(globalOff).enabled && globalOff.issues.length === 0, '残留守卫：清单级关闭同样生效');
+      const repoOverride = run('dry-run', dir, guardManifest({ enabled: true }, { enabled: false }));
+      assert(guardOf(repoOverride).enabled && repoOverride.issues.length === 1, '残留守卫：仓级开启覆盖清单级关闭');
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 12d. 范围：未登记文件含旧号不扫描、不误报、不改写；补充登记后扫描，带 v 前缀的旧号命中，相邻数字与预发布后缀不算
+    {
+      const dir = makeTmpDir();
+      buildFixture(dir, false);
+      const base = run('dry-run', dir, guardManifest(undefined));
+      assert(
+        !guardOf(base).scanned.includes('src/legacy.cpp') && base.issues.length === 0,
+        `残留守卫：未登记文件不扫描、不误报（实际 扫描 ${guardOf(base).scanned.join(',')} / ${base.issues.length} 问题）`,
+      );
+      assert(!readFile(dir, 'src/legacy.cpp').includes('1.1.1'), '残留守卫：未登记文件不改写');
+      const extended = run('dry-run', dir, guardManifest({ files: ['src/legacy.cpp'] }));
+      const ge = guardOf(extended);
+      assert(
+        ge.scanned.includes('src/legacy.cpp') && ge.hits.length === 1 && ge.hits[0].file === 'src/legacy.cpp' && ge.hits[0].line === 1,
+        `残留守卫：补充登记后扫描该文件，只有第 1 行的旧号命中（实际 ${hitList(extended) || '无'}）`,
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
   if (failures > 0) {
     process.stderr.write(`\n自测失败：${failures} 项\n`);
     process.exit(1);

@@ -9,6 +9,9 @@
     "docs/release/github-release/**",
     "docs/RELEASE-MANIFEST-*"
   ],
+  "residualGuard": {
+    "enabled": true
+  },
   "repos": {
     "robot_platform": {
       "repoId": "robot_platform",
@@ -61,6 +64,7 @@
       ],
       "actions": [
         { "kind": "text_literal", "file": "CMakeLists.txt", "oldText": "VERSION 1.1.0", "newText": "VERSION 1.1.1" },
+        { "kind": "text_literal", "file": "include/common.h", "oldText": "#define FRAMEWORK_VERSION \"1.1.0\"", "newText": "#define FRAMEWORK_VERSION \"1.1.1\"" },
         { "kind": "text_literal", "file": "README.md", "oldText": "> 当前版本：v1.1.0，以 Git 标签 v1.1.0 为准；变更与验证结论以 CHANGELOG v1.1.0 节为准。", "newText": "> 当前版本：v1.1.1，以 Git 标签 v1.1.1 为准；变更与验证结论以 CHANGELOG v1.1.1 节为准。" },
         { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true },
         { "kind": "doc_header_scan" }

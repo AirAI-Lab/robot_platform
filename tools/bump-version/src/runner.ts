@@ -6,12 +6,15 @@
  * - 禁触路径命中直接拒绝，不写入。
  * - 旧值不匹配只报问题，不写入。
  * - 已到目标版本视为跳过（幂等）。
+ * - 残留旧版本守卫：动作执行后按登记的版本字面量来源文件复查，旧版本字面量仍有命中即报问题。
  */
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { scanStaleAnchors } from './anchorScan.js';
 import { scanDocHeaders } from './docHeaderScan.js';
+import { escapeRegExp, isForbiddenPath } from './glob.js';
+import { mergeResidualGuard, scanResidualVersions, validateResidualExemptions } from './residualScan.js';
 import type {
   ActionKind,
   BumpAction,
@@ -19,44 +22,6 @@ import type {
   BumpOptions,
   BumpResult,
 } from './types.js';
-
-/** 转义正则特殊字符 */
-function escapeRegExp(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-/** 将 glob 模式转换为正则表达式 */
-function globToRegExp(pattern: string): RegExp {
-  let re = '';
-  let i = 0;
-  while (i < pattern.length) {
-    const ch = pattern[i];
-    if (ch === '*') {
-      if (pattern[i + 1] === '*') {
-        re += '.*';
-        i += 2;
-      } else {
-        re += '[^/]*';
-        i += 1;
-      }
-    } else if (ch === '?') {
-      re += '[^/]';
-      i += 1;
-    } else {
-      re += ch.replace(/[.+^${}()|[\]\\]/g, '\\$&');
-      i += 1;
-    }
-  }
-  return new RegExp(`^${re}$`);
-}
-
-/** 判断相对路径是否命中禁触列表 */
-function isForbiddenPath(relPath: string, forbidden: string[]): boolean {
-  for (const pattern of forbidden) {
-    if (globToRegExp(pattern).test(relPath)) return true;
-  }
-  return false;
-}
 
 /** 安全读取文件；不存在返回 null */
 function readFileSafe(absPath: string): string | null {
@@ -370,6 +335,7 @@ export function runBump(options: BumpOptions): BumpResult {
     issues: [],
     skipped: [],
     hints: [],
+    residualGuard: [],
   };
 
   const globalFrom = options.from || options.manifest.defaultFrom || '1.1.0';
@@ -385,6 +351,7 @@ export function runBump(options: BumpOptions): BumpResult {
     }
 
     const repoForbidden = [...globalForbidden, ...(repoConfig.forbiddenPaths ?? [])];
+    const isForbidden = (rel: string): boolean => isForbiddenPath(rel, repoForbidden);
 
     // 陈旧锚点提示：自述文件里仍指向旧版本、且没有 text_literal 动作覆盖的自引用依赖示例；只提示，不阻断
     result.hints.push(
@@ -394,9 +361,12 @@ export function runBump(options: BumpOptions): BumpResult {
         from: globalFrom,
         to: globalTo,
         actions: repoConfig.actions,
-        isForbidden: (rel) => isForbiddenPath(rel, repoForbidden),
+        isForbidden,
       }),
     );
+
+    // 本仓动作得到的升版后内容（干跑为内存结果）；残留旧版本守卫按它复查，写入模式下磁盘已同步更新
+    const pending = new Map<string, string>();
 
     for (const action of repoConfig.actions) {
       const from = action.from || globalFrom;
@@ -406,7 +376,7 @@ export function runBump(options: BumpOptions): BumpResult {
       if (action.kind === 'doc_header_scan') {
         const scan = scanDocHeaders({
           repoRoot: options.repoRoot,
-          isForbidden: (rel) => isForbiddenPath(rel, repoForbidden),
+          isForbidden,
           from,
           to,
           write: options.mode === 'write',
@@ -457,10 +427,37 @@ export function runBump(options: BumpOptions): BumpResult {
       }
 
       result.planned.push({ repoId, file: relPath, kind: action.kind, summary });
+      pending.set(relPath, updated);
 
       if (options.mode === 'write') {
         fs.writeFileSync(absPath, updated, 'utf-8');
       }
+    }
+
+    // 残留旧版本守卫：按登记的版本字面量来源文件复查；命中计入问题，写入模式下在写入后报出（与旧值不匹配一致，不阻断其它动作）
+    const guardConfig = mergeResidualGuard(options.manifest.residualGuard, repoConfig.residualGuard);
+    if (!guardConfig.enabled) {
+      result.residualGuard.push({ repoId, enabled: false, scanned: [], skipped: [], exempted: [], hits: [] });
+      continue;
+    }
+    result.issues.push(...validateResidualExemptions(repoId, guardConfig.exempt));
+    const guard = scanResidualVersions({
+      repoRoot: options.repoRoot,
+      repoId,
+      from: globalFrom,
+      actions: repoConfig.actions,
+      config: guardConfig,
+      pending,
+      isForbidden,
+    });
+    result.residualGuard.push(guard);
+    for (const hit of guard.hits) {
+      result.issues.push({
+        repoId,
+        file: hit.file,
+        severity: 'error',
+        message: `残留旧版本字面量 ${globalFrom}（第 ${hit.line} 行）：${hit.text}`,
+      });
     }
   }
 
