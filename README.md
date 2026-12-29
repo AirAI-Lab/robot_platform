@@ -67,9 +67,9 @@ python tools/state_simulator.py --kind vehicle | python tools/dev.py validate-st
 
 ## 5. 版本与计划
 
-当前发布 v1.1.0（十仓同批，2026-12-28；发布页 https://github.com/AirAI-Lab/robot_platform/releases/tag/v1.1.0 ，发布记录见 `docs/release/v1.1.0-release-notes.md`）。本仓 v1.0.0 至 v1.0.3 的发布记录、标签与完整历史保存在档案仓 `AirAI-Lab/robot_platform_archive`（私有）；本仓以无历史的单次提交建立，变更日志从 v1.0.3 起记（`CHANGELOG.md`）。
+当前发布 v1.1.1（十仓同批，2026-12-29；发布页 https://github.com/AirAI-Lab/robot_platform/releases/tag/v1.1.1 ，发布记录见 `docs/release/v1.1.1-release-notes.md`；上一版 v1.1.0 于 2026-12-28 发布，范围见 `docs/release/v1.1.0-scope.md`，发布记录见 `docs/release/v1.1.0-release-notes.md`）。本仓 v1.0.0 至 v1.0.3 的发布记录、标签与完整历史保存在档案仓 `AirAI-Lab/robot_platform_archive`（私有）；本仓以无历史的单次提交建立，变更日志从 v1.0.3 起记（`CHANGELOG.md`）。
 
-下一版：规划中。v1.1.0「商用规范化」的范围见 `docs/release/v1.1.0-scope.md`，分工见 `docs/team/`，发布记录见 `docs/release/v1.1.0-tag-checklist.md` 第十节。门禁工具标签 repo-gate/v2.2.3（各仓持续集成检出该标签；发布页 https://github.com/AirAI-Lab/robot_platform/releases/tag/repo-gate/v2.2.3 ，登记见 `docs/manuals/16-仓库门禁.md` 第 8.2 节）。
+下一版：规划中。当前版 v1.1.1「热修与文档收口」的范围见 `docs/release/v1.1.1-release-notes.md`，团队分工与岗位方法见 `docs/team/`。门禁工具标签 repo-gate/v2.3.0（各仓持续集成检出该标签；登记见 `docs/ci-action-versions.md` 与 `docs/manuals/16-仓库门禁.md`）。
 
 ## 6. 许可
 
