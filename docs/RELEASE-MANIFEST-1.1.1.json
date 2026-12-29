@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-29",
-  "source_commit": "1900e8e69d0092a8f5ec82b4f9faec32b69c19c9",
+  "source_commit": "a80cff66a1f571e0c4b1c09449603665112ba4b9",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 60482,
-      "sha256": "cd2da0aed76d3236fe6e3cb935b6d9fdefe8186a36a2aa5265dc4d553670f59c"
+      "size": 61023,
+      "sha256": "681b26f0dc946dd89116013569f64a58638d81c4d78855233c6cc58ae14a621b"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -153,12 +153,12 @@
       "sha256": "78ccadd69d59aebbcd642d021502bca5532bc6707cc9f8ec772a29bc1b6d92f6"
     },
     "docs/adr/ADR-014-degradation-recovery-principle.md": {
-      "size": 13430,
-      "sha256": "dc29be7dd965c6fec532a4f731ee063fa40a4e985ec9c1090cc3f136010700f0"
+      "size": 13433,
+      "sha256": "ca487672e01d63da14a4b8616e2325875f377d1a3492c259ac9fe05cdeb4f706"
     },
     "docs/agents/ai-agent-organization-design.md": {
       "size": 42027,
-      "sha256": "60661780ade2c2c9e978fa663bbb3d0173c05ea98069e8b483c3f3bfaf6608e9"
+      "sha256": "3fea0f0024485dabdbc7e74340711c13e6c727bdd1c3a5985920f282d9f1dd0e"
     },
     "docs/agents/role-document-agent-usage-guide.md": {
       "size": 10464,
