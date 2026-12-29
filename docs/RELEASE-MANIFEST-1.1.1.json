@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "d53fb1c3cb0c75daa09d1823027fc833b642a3f1",
+  "source_commit": "a7d7fa6e6bb5ae805c20ca513b4859109752dde4",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 64777,
-      "sha256": "5ae118f928bb7d8028a3df93dc2b4da26f08e58350d5872cc9fde50a2a873589"
+      "size": 67531,
+      "sha256": "d3872853ac9aecfa15b0bc59a97ac8ae04b4527156c13381f78dfd3bc0632879"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -213,8 +213,8 @@
       "sha256": "b055c160fc039af18c63a0820c04fea2f9c82e760c944c431629ea98dde7ab58"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 21856,
-      "sha256": "59ff44f1b4d5f27ba29b3fa673452762c39fa45aafd27f6370282414f047f631"
+      "size": 27960,
+      "sha256": "d988ff9e369ea1e445eaffedcf39b70ad7fdb474fd480ba1ad74e13a3e07317a"
     },
     "docs/design/task-command-payload-tightening-design.md": {
       "size": 7489,
