@@ -75,6 +75,16 @@ export interface Issue {
   message: string;
 }
 
+/** 陈旧锚点提示项：自述文件里仍指向旧版本的自引用依赖示例，且无 text_literal 动作覆盖；只提示，不阻断 */
+export interface AnchorHint {
+  repoId: string;
+  /** 仓库根下的相对路径 */
+  file: string;
+  /** 行号（从 1 起） */
+  line: number;
+  summary: string;
+}
+
 /** 跳过项（幂等：已到目标版本；或文首扫描判定保持不动并写明理由） */
 export interface SkippedChange {
   repoId: string;
@@ -91,6 +101,8 @@ export interface BumpResult {
   planned: PlannedChange[];
   issues: Issue[];
   skipped: SkippedChange[];
+  /** 陈旧锚点提示（不阻断、不改写） */
+  hints: AnchorHint[];
 }
 
 /** 运行参数 */

@@ -10,6 +10,7 @@
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { scanStaleAnchors } from './anchorScan.js';
 import { scanDocHeaders } from './docHeaderScan.js';
 import type {
   ActionKind,
@@ -368,6 +369,7 @@ export function runBump(options: BumpOptions): BumpResult {
     planned: [],
     issues: [],
     skipped: [],
+    hints: [],
   };
 
   const globalFrom = options.from || options.manifest.defaultFrom || '1.1.0';
@@ -383,6 +385,18 @@ export function runBump(options: BumpOptions): BumpResult {
     }
 
     const repoForbidden = [...globalForbidden, ...(repoConfig.forbiddenPaths ?? [])];
+
+    // 陈旧锚点提示：自述文件里仍指向旧版本、且没有 text_literal 动作覆盖的自引用依赖示例；只提示，不阻断
+    result.hints.push(
+      ...scanStaleAnchors({
+        repoRoot: options.repoRoot,
+        repoId,
+        from: globalFrom,
+        to: globalTo,
+        actions: repoConfig.actions,
+        isForbidden: (rel) => isForbiddenPath(rel, repoForbidden),
+      }),
+    );
 
     for (const action of repoConfig.actions) {
       const from = action.from || globalFrom;
