@@ -104,6 +104,7 @@
 | `npm run test:repo-gate` | 门禁工具自测 | 全部组通过 |
 | `npm run check:contracts` | 契约漂移检查 | 通过，生成类型无差异 |
 | `npm run index:check` | 文档索引可达性 | 全部可达 |
+| `npm run manifest:check` | 版本清单核对 | 清单内全部文件的字节数与摘要一致；首次运行时若提示 HEAD 不等于来源提交属正常，核对当前提交用 `npm run manifest:check -- --at HEAD` |
 
 门禁失败的处置：先看输出里的类别、文件位置与修法，按手册 16 处置；属于豁免情形的，登记到 `repo-gate.config.json` 并写中文理由与到期版本。
 
