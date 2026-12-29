@@ -17,6 +17,8 @@
 5. `docs/team/repo-position-mapping.md`：哪个仓归谁、找谁。
 6. `docs/manuals/02-快速开始.md`：从哪开始用。
 
+读完十分钟路径后：打开 `docs/team/newcomer-onboarding.md` 进入第一日上手路径（含分组任务、完成定义与求助入口）。
+
 读完应能回答：有哪些仓库、各自做什么、当前版本与下一版范围、谁负责什么、从哪开始。
 
 ## 2. 契约

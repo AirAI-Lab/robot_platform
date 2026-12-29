@@ -52,18 +52,22 @@
 ## 4. 快速开始
 
 ```bash
-git clone <本仓地址> && cd robot_platform
+git clone https://github.com/AirAI-Lab/robot_platform.git && cd robot_platform
 npm ci --ignore-scripts        # 门禁与契约检查工具链
 npm run check:contracts        # 契约漂移检查
 npm run gate                   # 仓库门禁十一项
-python -m pip install -r requirements-dev.txt
-python tools/dev.py doctor                 # 本机环境自检
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1               # Windows PowerShell（Linux/Mac 用 source .venv/bin/activate）
+pip install -r requirements-dev.txt
+python tools/dev.py doctor                 # 本机环境自检（未配置站点服务器地址时 FAIL 属预期，接入真实节点后应全部 PASS）
 python tools/dev.py new plugin my-detector   # 生成算法插件模板
 python tools/dev.py new adapter my-vehicle   # 生成新载体接入模板
 python tools/state_simulator.py --kind vehicle | python tools/dev.py validate-state -
 ```
 
 现场网络：`config/network.config` 只含文档保留地址（占位），真实地址写在本机未跟踪的文件里，由 `python scripts/sync_network_config.py --config <本机文件>` 渲染到各配置；桥接进程采用 fail-closed 策略，缺少地址或设备标识时直接失败，不回退到任何内置地址。步骤见 `docs/manuals/02-快速开始.md`。
+
+已跑通以上步骤？→ 打开 `docs/team/newcomer-onboarding.md` 进入第一日上手路径。
 
 ## 5. 版本与计划
 
