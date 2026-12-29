@@ -18,7 +18,7 @@
 | L0 | `DOCUMENT-CONTROL.md` | 版本、权限、变更流程 | 不替代业务或技术决策 |
 | L1 | `plan-facts.yaml` | 指标数值、时间、ID、硬件事实、岗位编号 | 不在其他文档私自改写数值 |
 | L1 | `PLAN.md` | 战略、客户、产品边界、总体架构、路线、组织和风险决策 | 不被团队计划自行推翻 |
-| L2 | 团队总体计划、分组计划、仓库与岗位匹配表、能力矩阵、岗位与个人发展计划及其附表（`docs/team/`） | 岗位任务、接口、排期、技术交付和工程验收分解；岗位清单与需求当量区间（事实表登记岗位数与当量区间，逐岗明细以能力矩阵为准） | 不新增与事实源冲突的正式指标 |
+| L2 | 团队总体计划、分组计划、仓库与岗位匹配表、能力矩阵、岗位与个人发展计划及其附表、岗位详细方法（`docs/team/`、`docs/team/role-methods/`） | 岗位任务、接口、排期、技术交付和工程验收分解；岗位清单与需求当量区间（事实表登记岗位数与当量区间，逐岗明细以能力矩阵为准） | 不新增与事实源冲突的正式指标 |
 | L2 | `ai-agent-organization-design.md` | 智能体职责、权限和协作方式 | 不授予人类审批或生产权限 |
 | L2 | `ACCEPTANCE-TEST-CATALOG.md` | 测试方法、证据要求和验收程序 | 不擅自降低正式验收门 |
 | L3 | 岗位指南、外部评估指南 | 任务执行和沟通模板 | 不成为战略或指标的权威来源 |
@@ -70,6 +70,7 @@ robot_platform/
     RELEASE-MANIFEST-<版本>.json  repository-guide.md  compatibility-matrix.md  ci-action-versions.md
     team/        团队总体计划、分组计划、仓库与岗位匹配表、能力矩阵
                  岗位与个人发展计划（personal-development-plan.md）及两份阶段全表（algorithm-post-stage-tables.md、software-hardware-post-stage-tables.md）
+                 岗位详细方法五份（role-methods/：感知、载体、硬件、平台、治理），逐岗八节
     agents/      智能体组织设计与岗位指南
     adr/         架构决策记录（自 002 起）与模板
     architecture/  design/  evaluation/  security/  acceptance/  release/  manuals/

@@ -404,6 +404,7 @@
 | 团队能力矩阵（需求驱动岗位清单：34 岗、需求当量 26.6–31.5（毛口径），以能力矩阵为准；另含单点风险表与缺口表；**岗位编号/岗位名称为唯一标识，不填姓名**） | `docs/team/team-capability-matrix.md` |
 | 团队总体计划 | `docs/team/team-plan.md` |
 | 岗位与个人发展计划 | `docs/team/personal-development-plan.md` |
+| 岗位详细方法（逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补） | `docs/team/role-methods/`（感知、载体、硬件、平台、治理五份；覆盖 28 岗，产品与测试、机动六岗待稿） |
 | 研究线与课题 | 团队总体计划 `docs/team/team-plan.md`「研究线与课题」一节 |
 | 文档治理 | `docs/DOCUMENT-CONTROL.md` |
 | 旧版完整计划 | 档案仓 `AirAI-Lab/robot_platform_archive` |

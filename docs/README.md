@@ -82,6 +82,11 @@
 | `docs/team/algorithm-post-stage-tables.md` | 算法岗四岗阶段全表（附表） | 1.1.0 |
 | `docs/team/software-hardware-post-stage-tables.md` | 软件岗与硬件岗阶段全表（附表） | 1.1.0 |
 | `docs/team/newcomer-onboarding.md` | 新成员上手指南：第一天、第一周、第一月，文档地图、环境与权限、任务流转、完成定义、各组上手任务与第 1 月验收 | 1.1.0 |
+| `docs/team/role-methods/perception-role-methods.md` | 感知组岗位详细方法（感知-01～04），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
+| `docs/team/role-methods/carrier-role-methods.md` | 载体组岗位详细方法（载体-01～05），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
+| `docs/team/role-methods/hardware-role-methods.md` | 硬件岗位族详细方法（硬件-01～07），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
+| `docs/team/role-methods/platform-role-methods.md` | 平台组岗位详细方法（平台-01～07），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.0 |
+| `docs/team/role-methods/governance-role-methods.md` | 治理组岗位详细方法（治理-01～05），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补；算法方向岗（感知-02、载体-02、平台-07）的方法见各组文件。五份合计覆盖 34 岗中的 28 岗，产品-01～03、测试两岗与机动-01 六岗的详细方法未出稿（逐月任务见阶段全表第 2.5、2.6 节），列入下一批 | 1.1.0 |
 | `docs/hardware/edge-box-design.md` | 边缘智能盒子（边缘计算单元）设计：地载盒与机载盒产品线、芯片平台对比、可选模组与接口约定、机载盒方案、共性设计、阶段计划、验收读数 | 1.1.0 |
 | `docs/agents/ai-agent-organization-design.md` | 研发协作智能体的职责、权限与治理 | 1.1.0 |
 | `docs/agents/role-document-agent-usage-guide.md` | 各岗位必读文件与智能体使用指南 | 1.1.0 |
