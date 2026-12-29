@@ -14,27 +14,23 @@
       "repoId": "robot_platform",
       "description": "无人系统契约中枢",
       "forbiddenPaths": [
-        "docs/adr/**",
+        "docs/adr/ADR-000-template.md",
         "docs/RELEASE-MANIFEST-1.1.0.json"
       ],
       "actions": [
         { "kind": "package_version", "file": "package.json" },
         { "kind": "package_lock_root", "file": "package-lock.json" },
-        { "kind": "doc_header", "file": "docs/README.md" },
-        { "kind": "doc_header", "file": "docs/plan-facts.yaml" },
         { "kind": "metadata_line", "file": "docs/plan-facts.yaml", "anchor": "document_version" },
         { "kind": "doc_header", "file": "contracts/CODEGEN.md" },
         { "kind": "doc_header", "file": "docs/PLAN.md" },
-        { "kind": "doc_header", "file": "docs/team/carrier-group-plan.md" },
-        { "kind": "doc_header", "file": "docs/team/governance-group-plan.md" },
-        { "kind": "doc_header", "file": "docs/team/perception-group-plan.md" },
-        { "kind": "doc_header", "file": "docs/team/platform-group-plan.md" },
-        { "kind": "doc_header", "file": "docs/team/repo-position-mapping.md" },
         { "kind": "doc_header", "file": "docs/team/team-plan.md" },
-        { "kind": "doc_header", "file": "README.md" },
-        { "kind": "doc_header", "file": "CONTRIBUTING.md" },
-        { "kind": "doc_header", "file": "SECURITY.md" },
-        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+        { "kind": "doc_header", "file": "docs/team/repo-position-mapping.md" },
+        { "kind": "doc_header", "file": "docs/team/perception-group-plan.md" },
+        { "kind": "doc_header", "file": "docs/team/carrier-group-plan.md" },
+        { "kind": "doc_header", "file": "docs/team/platform-group-plan.md" },
+        { "kind": "doc_header", "file": "docs/team/governance-group-plan.md" },
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true },
+        { "kind": "doc_header_scan" }
       ]
     },
     "spatial_platform": {
@@ -48,8 +44,11 @@
         { "kind": "maven_project_version", "file": "backend/pom.xml" },
         { "kind": "package_version", "file": "frontend/package.json" },
         { "kind": "package_lock_root", "file": "frontend/package-lock.json" },
-        { "kind": "doc_header", "file": "README.md" },
-        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+        { "kind": "text_literal", "file": "backend/src/main/resources/application.yml", "oldText": "version: v1.1.0", "newText": "version: v1.1.1" },
+        { "kind": "text_literal", "file": "deployment/docker/.env.example", "oldText": "VERSION=1.1.0", "newText": "VERSION=1.1.1" },
+        { "kind": "text_literal", "file": "deployment/docker/.env.intranet-demo.example", "oldText": "VERSION=1.1.0", "newText": "VERSION=1.1.1" },
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true },
+        { "kind": "doc_header_scan" }
       ]
     },
     "edge_infer": {
@@ -61,8 +60,9 @@
       ],
       "actions": [
         { "kind": "text_literal", "file": "CMakeLists.txt", "oldText": "VERSION 1.1.0", "newText": "VERSION 1.1.1" },
-        { "kind": "text_literal", "file": "README.md", "oldText": "当前版本 v1.1.0", "newText": "当前版本 v1.1.1" },
-        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+        { "kind": "text_literal", "file": "README.md", "oldText": "> 当前版本：v1.1.0，以 Git 标签 v1.1.0 为准；变更与验证结论以 CHANGELOG v1.1.0 节为准。", "newText": "> 当前版本：v1.1.1，以 Git 标签 v1.1.1 为准；变更与验证结论以 CHANGELOG v1.1.1 节为准。" },
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true },
+        { "kind": "doc_header_scan" }
       ]
     },
     "robotdog_runtime": {
@@ -74,7 +74,8 @@
         { "kind": "package_version", "file": "frontend/package.json" },
         { "kind": "package_lock_root", "file": "frontend/package-lock.json" },
         { "kind": "metadata_line", "file": "backend/src/version.ts", "anchor": "RUNTIME_VERSION" },
-        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true },
+        { "kind": "doc_header_scan" }
       ]
     },
     "robotdog-inspection": {
@@ -87,7 +88,8 @@
         { "kind": "package_lock_root", "file": "frontend/package-lock.json" },
         { "kind": "text_literal", "file": "backend/src/core/app.ts", "oldText": "'1.1.0'", "newText": "'1.1.1'" },
         { "kind": "text_literal", "file": "backend/src/openapi.ts", "oldText": "'1.1.0'", "newText": "'1.1.1'" },
-        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true },
+        { "kind": "doc_header_scan" }
       ]
     },
     "carrier-core": {
@@ -97,7 +99,8 @@
         { "kind": "package_version", "file": "package.json" },
         { "kind": "package_version", "file": "backend/package.json" },
         { "kind": "package_lock_root", "file": "backend/package-lock.json" },
-        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true },
+        { "kind": "doc_header_scan" }
       ]
     },
     "uav_runtime": {
@@ -108,7 +111,8 @@
         { "kind": "package_lock_root", "file": "package-lock.json" },
         { "kind": "text_literal", "file": "src/providers/dji_cloud_provider.ts", "oldText": "uav_runtime@1.1.0", "newText": "uav_runtime@1.1.1" },
         { "kind": "text_literal", "file": "src/providers/sim_pose_provider.ts", "oldText": "uav_runtime@1.1.0", "newText": "uav_runtime@1.1.1" },
-        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true },
+        { "kind": "doc_header_scan" }
       ]
     },
     "edge_hw": {
@@ -116,7 +120,8 @@
       "description": "硬件资料库",
       "actions": [
         { "kind": "version_file", "file": "VERSION" },
-        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true }
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true },
+        { "kind": "doc_header_scan" }
       ]
     },
     "edge_agent": {
@@ -128,7 +133,8 @@
       "actions": [
         { "kind": "version_file", "file": "VERSION" },
         { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true },
-        { "kind": "changelog_add_version", "file": "RELEASE-NOTES.md", "migrateUnreleased": false }
+        { "kind": "changelog_add_version", "file": "RELEASE-NOTES.md", "migrateUnreleased": false },
+        { "kind": "doc_header_scan" }
       ]
     },
     "ZLMediaKit": {
@@ -151,7 +157,8 @@
       ],
       "actions": [
         { "kind": "text_literal", "file": "README.md", "oldText": "软件版本 1.1.0", "newText": "软件版本 1.1.1" },
-        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": false }
+        { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": false, "heading": "## v{version} - {date}" },
+        { "kind": "doc_header_scan" }
       ]
     }
   }

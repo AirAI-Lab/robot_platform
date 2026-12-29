@@ -121,6 +121,15 @@ function main(): void {
   process.stdout.write(`跳过（幂等）：${result.skipped.length} 条\n`);
   process.stdout.write(`问题：${result.issues.length} 条\n`);
 
+  // 文首扫描的全部落点：改写与保持不动（附理由）逐文件列出，供核对
+  const scanPlanned = result.planned.filter((p) => p.kind === 'doc_header_scan');
+  const scanKept = result.skipped.filter((s) => s.kind === 'doc_header_scan');
+  if (scanPlanned.length > 0 || scanKept.length > 0) {
+    process.stdout.write(`文首扫描：改写 ${scanPlanned.length} 份，保持不动 ${scanKept.length} 份\n`);
+    for (const p of scanPlanned) process.stdout.write(`  [文首·改] ${p.repoId} ${p.file}：${p.summary}\n`);
+    for (const s of scanKept) process.stdout.write(`  [文首·留] ${s.repoId} ${s.file}：${s.summary}\n`);
+  }
+
   if (result.issues.length > 0) {
     for (const issue of result.issues) {
       const tag = issue.severity === 'error' ? '错误' : '警告';

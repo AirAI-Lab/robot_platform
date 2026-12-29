@@ -8,6 +8,7 @@ export type ActionKind =
   | 'package_version'
   | 'package_lock_root'
   | 'doc_header'
+  | 'doc_header_scan'
   | 'metadata_line'
   | 'text_literal'
   | 'maven_project_version'
@@ -16,8 +17,8 @@ export type ActionKind =
 /** 单条升版动作 */
 export interface BumpAction {
   kind: ActionKind;
-  /** 仓库根下的相对路径 */
-  file: string;
+  /** 仓库根下的相对路径；文首扫描动作不填（按门禁口径自动识别文件） */
+  file?: string;
   /** 旧版本；缺省时取清单 defaultFrom */
   from?: string;
   /** 新版本；缺省时取清单 defaultTo */
@@ -30,6 +31,8 @@ export interface BumpAction {
   newText?: string;
   /** 变更日志：是否迁移未发布正文到新版本节 */
   migrateUnreleased?: boolean;
+  /** 变更日志：新节标题模板，可用 {version} 与 {date}；缺省「## v{version}（{date}）」 */
+  heading?: string;
 }
 
 /** 单仓配置 */
@@ -72,7 +75,7 @@ export interface Issue {
   message: string;
 }
 
-/** 跳过项（幂等：已到目标版本） */
+/** 跳过项（幂等：已到目标版本；或文首扫描判定保持不动并写明理由） */
 export interface SkippedChange {
   repoId: string;
   file: string;
