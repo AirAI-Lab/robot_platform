@@ -1,6 +1,6 @@
 # robot-dog profile
 
-该 profile 将 `robot_dog v4.0.0` 本地平台作为无人系统载体接入 robot_platform。当前版本只读，不代理运动控制。
+该 profile 将机器狗载体平台（`robotdog_runtime`）作为无人系统载体接入无人系统契约中枢（`robot_platform`）。当前版本只读，不代理运动控制。
 
 ## 运行配置
 
