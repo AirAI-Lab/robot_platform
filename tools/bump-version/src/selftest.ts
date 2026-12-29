@@ -1,7 +1,7 @@
 /**
  * 十仓一键升版脚本的自测。
  *
- * 覆盖十三类场景：
+ * 覆盖十四类场景：
  * 1. 正例：多动作升版成功
  * 2. 幂等：写入后重跑无计划变更
  * 3. 禁触命中：报错不写
@@ -15,6 +15,8 @@
  * 11. 陈旧锚点提示：正例、text_literal 已覆盖不提示、第三方仓锚点与历史节不扫、禁触路径注记、旧版本取 --from、围栏代码块内注释行不当作标题
  * 12. 残留旧版本守卫：登记版本宏被改写且无命中、登记文件内未登记的旧号守卫失败、未登记文件不误报、行级与整文件豁免、缺理由报错、开关
  * 13. 残留守卫补契约中枢条目：事实源当前统一版本由动作改写、同文件历史行按行内容字面豁免、去掉豁免即报、未登记文件不误报
+ * 14. 行级豁免不放行同一行的活口径：动作落实不报、动作缺失或旧值不匹配时报出带行号、下一节点动作未随节点更新时报出、
+ *     纯历史整行豁免与关键字模式不受影响、关闭开关与原规则一致、干跑与写入判定一致
  */
 
 import * as fs from 'node:fs';
@@ -846,6 +848,182 @@ function main(): void {
           guardOf(written).hits.length === 0 &&
           readFile(dir, 'docs/other.md').includes(currentOld),
         '中枢条目：未登记文件不扫描、不误报、不改写',
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  // 14. 行级豁免不放行同一行的活口径：字面前缀豁免只放行匹配片段，文本字面量动作所辖片段内的命中不豁免
+  {
+    const literal = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const releasePrefix = '    release_state: "十仓均已随 v1.0.3 发布，并已统一打 v1.1.0 附注标签（2026-12-28 至 2026-12-29）';
+    const currentOld = '当前统一版本为 v1.1.0';
+    const currentNew = '当前统一版本为 v1.1.1';
+    const factsLines = (current: string): string[] => [
+      '# 修订三（2026-12-29）：登记岗位口径；v1.1.0 之后新设治理岗；指标未改动。',
+      'reality:',
+      '  repo_topology:',
+      `${releasePrefix}；当前统一版本为 ${current}：十仓同号附注标签已打出"`,
+      '    # 标签对象与打标签时间见各仓发布页；v1.1.0 标签读数见上一版打标签清单第十节。',
+      '',
+    ];
+    type ExemptList = NonNullable<ResidualGuardConfig['exempt']>;
+    const historyLine: ResidualGuardConfig['exempt'] extends Array<infer E> ? E : never = {
+      file: 'docs/plan-facts.yaml',
+      reason: '修订记录的历史叙述，保留原版本号',
+      pattern: literal(factsLines('x')[0]),
+    };
+    const prefixExempt = { ...historyLine, reason: '发布状态叙述里的历史标签读数；同一行的当前统一版本由动作改写', pattern: literal(releasePrefix) };
+    const commentExempt = { ...historyLine, reason: '注释指向上一版打标签清单，属历史读数', pattern: literal(factsLines('x')[4]) };
+    const exemptAll: ExemptList = [historyLine, prefixExempt, commentExempt];
+    const manifest = (
+      exempt: ExemptList,
+      oldText: string | null,
+      enabled = true,
+    ): BumpManifest => {
+      const action: BumpAction | null =
+        oldText === null ? null : { kind: 'text_literal', file: 'docs/plan-facts.yaml', oldText, newText: currentNew };
+      return {
+        schemaVersion: 1,
+        defaultFrom: '1.1.0',
+        defaultTo: '1.1.1',
+        date: '2026-12-29',
+        repos: {
+          robot_platform: {
+            repoId: 'robot_platform',
+            description: '无人系统契约中枢',
+            actions: action ? [action] : [],
+            // 动作缺失时该文件仍由补充登记纳入扫描，模拟「清单里删掉了动作、守卫仍须报出」
+            residualGuard: { enabled, files: ['docs/plan-facts.yaml'], exempt },
+          },
+        },
+      };
+    };
+    const run = (
+      mode: 'dry-run' | 'write',
+      dir: string,
+      bumpManifest: BumpManifest,
+      from = '1.1.0',
+      to = '1.1.1',
+    ) => runBump({ mode, repoRoot: dir, repoIds: ['robot_platform'], manifest: bumpManifest, from, to });
+    const guardOf = (result: ReturnType<typeof runBump>) => result.residualGuard[0];
+    const hitList = (result: ReturnType<typeof runBump>): string =>
+      guardOf(result).hits.map((h) => `${h.line}:${h.detail ?? '无说明'}`).join('；');
+    const exemptLines = (result: ReturnType<typeof runBump>): string =>
+      guardOf(result).exempted.map((e) => `${e.line}`).join(',');
+    const guardIssues = (result: ReturnType<typeof runBump>): string =>
+      result.issues.filter((issue) => issue.message.startsWith('残留旧版本字面量')).map((issue) => `${issue.file}｜${issue.message}`).join('；');
+
+    // 14a. 动作已落实：同一行既有字面前缀豁免又有活口径，干跑计划 1 条、守卫无命中；写入后 0 命中
+    {
+      const dir = makeTmpDir();
+      writeFile(dir, 'docs/plan-facts.yaml', factsLines('v1.1.0').join('\n'));
+      const dry = run('dry-run', dir, manifest(exemptAll, currentOld));
+      assert(
+        dry.planned.length === 1 && dry.issues.length === 0 && guardOf(dry).hits.length === 0 && exemptLines(dry) === '1,4,5',
+        `同行活口径：动作已落实时干跑计划 1 条、无问题、无命中，三处历史行按行豁免（实际 ${dry.planned.length} 计划 / ${dry.issues.length} 问题 / ${hitList(dry) || '无命中'} / 豁免行 ${exemptLines(dry) || '无'}）`,
+      );
+      const written = run('write', dir, manifest(exemptAll, currentOld));
+      assert(
+        readFile(dir, 'docs/plan-facts.yaml').includes(currentNew) && guardOf(written).hits.length === 0 && written.issues.length === 0,
+        `同行活口径：写入后当前统一版本为新版本号、无命中（实际 ${hitList(written) || '无命中'} / ${written.issues.length} 问题）`,
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 14b. 动作被删掉：前缀豁免不得放行同一行后面的活口径，报出第 4 行并给改法；干跑与写入判定一致
+    {
+      const dir = makeTmpDir();
+      writeFile(dir, 'docs/plan-facts.yaml', factsLines('v1.1.0').join('\n'));
+      const noAction = manifest(exemptAll, null);
+      const dry = run('dry-run', dir, noAction);
+      assert(
+        guardOf(dry).hits.length === 1 &&
+          guardOf(dry).hits[0].line === 4 &&
+          (guardOf(dry).hits[0].detail ?? '').includes('字面前缀豁免片段之外') &&
+          exemptLines(dry) === '1,4,5',
+        `同行活口径：动作缺失时报出第 4 行的活口径、说明落在豁免片段之外，同行的历史读数与纯历史行仍豁免（实际 ${hitList(dry) || '无命中'} / 豁免行 ${exemptLines(dry) || '无'}）`,
+      );
+      assert(
+        dry.issues.length === 1 && guardIssues(dry).includes('docs/plan-facts.yaml') && guardIssues(dry).includes('第 4 行'),
+        `同行活口径：问题给出文件与行号（实际 ${guardIssues(dry) || '无'}）`,
+      );
+      const written = run('write', dir, noAction);
+      assert(
+        hitList(written) === hitList(dry) && written.issues.length === dry.issues.length && readFile(dir, 'docs/plan-facts.yaml').includes(currentOld),
+        '同行活口径：写入模式与干跑判定一致，文件不改写',
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 14c. 动作在、旧值与该行文字不一致：动作因旧值不匹配报错，守卫同时报出第 4 行活口径
+    {
+      const dir = makeTmpDir();
+      const lines = factsLines('v1.1.0');
+      lines[3] = lines[3].replace(currentOld, '当前统一版本是 v1.1.0');
+      writeFile(dir, 'docs/plan-facts.yaml', lines.join('\n'));
+      const dry = run('dry-run', dir, manifest(exemptAll, currentOld));
+      assert(
+        guardOf(dry).hits.length === 1 &&
+          guardOf(dry).hits[0].line === 4 &&
+          dry.issues.some((issue) => issue.message.startsWith('旧值不匹配')) &&
+          dry.issues.some((issue) => issue.message.startsWith('残留旧版本字面量') && issue.message.includes('第 4 行')),
+        `同行活口径：旧值不匹配时动作与守卫各报一处（实际 ${dry.issues.map((issue) => issue.message).join('；') || '无'}）`,
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 14d. 下一节点动作未随节点更新：内容已是上一节点新值，新值仍含本节点旧号，守卫报出并指出改写动作取值
+    {
+      const dir = makeTmpDir();
+      writeFile(dir, 'docs/plan-facts.yaml', factsLines('v1.1.1').join('\n'));
+      const stale = manifest(exemptAll, currentOld);
+      const dry = run('dry-run', dir, stale, '1.1.1', '1.1.2');
+      assert(
+        dry.planned.length === 0 &&
+          guardOf(dry).hits.length === 1 &&
+          guardOf(dry).hits[0].line === 4 &&
+          (guardOf(dry).hits[0].detail ?? '').includes('新值仍含旧版本号') &&
+          (guardOf(dry).hits[0].detail ?? '').includes('改写 oldText／newText') &&
+          exemptLines(dry) === '',
+        `同行活口径：下一节点动作未更新时按已到目标跳过计划，守卫报出第 4 行并要求改写动作取值（实际 ${dry.planned.length} 计划 / ${hitList(dry) || '无命中'} / 豁免行 ${exemptLines(dry) || '无'}）`,
+      );
+      assert(dry.issues.length === 1 && dry.issues[0].message.includes('第 4 行'), `同行活口径：该命中计入问题（实际 ${dry.issues.length} 问题）`);
+      const written = run('write', dir, stale, '1.1.1', '1.1.2');
+      assert(hitList(written) === hitList(dry) && written.issues.length === 1, '同行活口径：写入模式与干跑判定一致');
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 14e. 不受影响的情形：整行字面豁免的纯历史行照旧放行；非字面前缀（关键字）模式仍按整行放行；整行字面豁免不改写历史行
+    {
+      const dir = makeTmpDir();
+      writeFile(dir, 'docs/plan-facts.yaml', factsLines('v1.1.0').join('\n'));
+      const keywordFirst: ExemptList = [{ file: 'docs/plan-facts.yaml', reason: '修订记录的历史叙述', pattern: '修订三' }, ...exemptAll.slice(1)];
+      const written = run('write', dir, manifest(keywordFirst, currentOld));
+      assert(
+        guardOf(written).hits.length === 0 && exemptLines(written) === '1,4,5',
+        `同行活口径：关键字模式仍按整行放行，历史行豁免行为不变（实际 ${hitList(written) || '无命中'} / 豁免行 ${exemptLines(written) || '无'}）`,
+      );
+      const content = readFile(dir, 'docs/plan-facts.yaml');
+      assert(
+        content.includes(factsLines('x')[0]) && content.includes(factsLines('x')[4]) && content.includes(releasePrefix),
+        '同行活口径：豁免只放行不改写，三处历史叙述原样保留',
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 14f. 开关与豁免：关闭守卫时无命中与原规则一致；去掉豁免时报出全部三处（含第 4 行），数量与原规则相同
+    {
+      const dir = makeTmpDir();
+      writeFile(dir, 'docs/plan-facts.yaml', factsLines('v1.1.0').join('\n'));
+      const off = run('dry-run', dir, manifest(exemptAll, currentOld, false));
+      assert(
+        guardOf(off).enabled === false && guardOf(off).hits.length === 0 && guardOf(off).scanned.length === 0 && off.issues.length === 0,
+        `同行活口径：关闭开关后不扫描、无命中（实际 启用 ${guardOf(off).enabled} / 扫描 ${guardOf(off).scanned.length} 份 / ${off.issues.length} 问题）`,
+      );
+      const noExempt = run('dry-run', dir, manifest([], currentOld));
+      assert(
+        guardOf(noExempt).hits.length === 3 && guardOf(noExempt).hits.map((h) => h.line).join(',') === '1,4,5' && exemptLines(noExempt) === '',
+        `同行活口径：去掉豁免后三行全部报出（实际 ${hitList(noExempt) || '无命中'}）`,
       );
       fs.rmSync(dir, { recursive: true, force: true });
     }

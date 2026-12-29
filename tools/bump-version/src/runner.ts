@@ -456,7 +456,7 @@ export function runBump(options: BumpOptions): BumpResult {
         repoId,
         file: hit.file,
         severity: 'error',
-        message: `残留旧版本字面量 ${globalFrom}（第 ${hit.line} 行）：${hit.text}`,
+        message: `残留旧版本字面量 ${globalFrom}（第 ${hit.line} 行）：${hit.text}${hit.detail ? `——${hit.detail}` : ''}`,
       });
     }
   }

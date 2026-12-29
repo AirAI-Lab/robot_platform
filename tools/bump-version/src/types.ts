@@ -125,6 +125,8 @@ export interface ResidualHit {
   line: number;
   /** 命中行去除首尾空白后的文本（过长时截断） */
   text: string;
+  /** 补充说明：命中在行级豁免片段之外，或同行动作的新值仍含旧版本号 */
+  detail?: string;
 }
 
 /** 残留旧版本守卫的单仓报告 */
