@@ -1,6 +1,10 @@
 # ZLM 回调转发架构口径（指挥闭环配套·流媒体多消费方共存）
 
-> 2026-12-22 ｜ 治理组 ｜ 状态：**架构口径定稿**（平台组开发依据+后续审计基线）
+> 适用版本：1.1.0
+> 更新日期：2026-12-29
+> 状态：架构口径定稿（2026-12-22 定稿，平台组开发依据与后续审计基线）
+> 维护：治理组
+>
 > 事实核证：合作方平台 compose `<合作方平台安装包目录>/app/docker-compose.yml:312-343`（`uav-media-config` 启动带 `--zlmediakit.api.secret=${ZL_API_SECRET}` 向同一 ZLM 实例写 hook：on_publish/on_play → `http://<ip>:7222/security/ZLMediaKit/callBack` 与 `/security/callBack`，on_stream_changed → `/security/ZLMediaKit/streamChanged`——`7222`=`uav-gateway` 端口）；我方 ZLM 当前 hook 全部指向 `http://backend:8080/api/v1/zlm/hooks/*`（平台后端）；pjk 容器已于 11:24 停止（restart=no），密钥对齐与启动等转发上线后在部署窗口执行。
 
 ## 一、目标架构（单一事实流）

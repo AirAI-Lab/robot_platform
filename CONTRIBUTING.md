@@ -1,5 +1,11 @@
 # 贡献指南
 
+> 适用版本：1.1.0
+> 更新日期：2026-12-29
+> 状态：正式
+>
+> 维护：契约维护方
+
 本仓库是无人系统契约中枢（`robot_platform`）。开发流程、分支与合并门禁以[工程规范](docs/STANDARDS.md)第 4 章为准，本页只列本仓的常用入口。
 
 ## 开发环境
@@ -31,7 +37,7 @@ python -m unittest discover -s tests -p "test_*.py" -v
 1. 新分支写 `<类型>/<主题>`，类型取 `feat`、`fix`、`docs`、`refactor`、`test`、`chore`、`release` 之一，主题用小写英文短横线词，不带任务号、批次号与日期；工作树名为 `robot_platform-wt-<用途>`（《术语与命名规范》第 3.2、3.3 节）。
 2. 提交说明写 `type(scope): 中文描述`，一次提交只做一个主题，不加工具或模型的共同作者尾注（工程规范第 4.1 节、《文档规范》第 5 节）。
 3. 每个合入主干的变更在 `CHANGELOG.md`「未发布」节写一条：做了什么、为什么、怎么验证（《文档规范》第 3 节）。
-4. 文首元数据、署名、中文表述与跨仓引用的写法见[文档规范](docs/DOCUMENTATION-STANDARDS.md)；名称以[术语与命名规范](docs/TERMINOLOGY-AND-NAMING.md)为准。
+4. 文首元数据写在一级标题之后的引用块，「适用版本」写仓库版本串（《文档规范》第 2.3 节）；署名、中文表述与跨仓引用的写法见[文档规范](docs/DOCUMENTATION-STANDARDS.md)；名称以[术语与命名规范](docs/TERMINOLOGY-AND-NAMING.md)为准。
 
 ## 契约变更
 
