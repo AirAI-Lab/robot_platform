@@ -113,8 +113,8 @@
 
 | 文档 | 一句话 | 适用版本 |
 |---|---|---|
-| `docs/ACCEPTANCE-TEST-CATALOG.md` | STG-0 验收门与工程测试目录 | 1.1.1 |
-| `docs/acceptance/STG-0/` | 验收门 G0-01 至 G0-08 定义、状态与清单 | STG-0 |
+| `docs/ACCEPTANCE-TEST-CATALOG.md` | 校园技术验证阶段（STG-0）验收门与工程测试目录 | 1.1.1 |
+| `docs/acceptance/STG-0/` | 校园技术验证阶段（STG-0）验收门 G0-01 至 G0-08 定义、状态与清单 | 校园技术验证阶段（STG-0） |
 | `docs/release/v1.0.3-release-notes.md` | v1.0.3 总发布说明 | v1.0.3 |
 | `docs/release/v1.0.3-tag-checklist.md` | v1.0.3 打标签清单与读数 | v1.0.3 |
 | `docs/release/v1.0.3-compatibility-matrix.md`、`docs/release/v1.0.3-ops-faq.md` | v1.0.3 兼容矩阵与运维问答 | v1.0.3 |

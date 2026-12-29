@@ -13,8 +13,8 @@
 生产形态以**载体盒为唯一运行位置**：
 
 ```text
-robot_dog 载体盒
-├── robot_dog 本地平台（安全、遥测、SLAM）
+机器狗载体平台（`robotdog_runtime`）
+├── 本体接入与现场执行（安全、遥测、SLAM）
 ├── edge_infer（如果该载体需要边缘推理）
 └── robot_platform bridge（状态心跳 / 视频转发）
 ```

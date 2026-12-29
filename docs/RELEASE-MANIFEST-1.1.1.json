@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "a9e3346969c4d98466e94425234134989216480a",
+  "source_commit": "d623d0a4841cb01cffacd228ac3e2f3cd145d6ef",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 68831,
-      "sha256": "4486b30a4d599c0ab332232a46a0e366b4ff7da6d796a44c417097167969042d"
+      "size": 68264,
+      "sha256": "dd19d4715decd1f8b34e739e0053c06ddd5488eb8fdb77b85631d9d8b3a9eb19"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,12 +33,12 @@
       "sha256": "67fd012410f65c1d9d09fbe783ad7485ac5b8ffe0068c906dcd605ecf29bffd6"
     },
     "docs/PLAN.md": {
-      "size": 37657,
-      "sha256": "e0ced1483b74bf1a0cf144c1207bbe9403c0965685e1e3c7e60dd6e0906190d9"
+      "size": 37742,
+      "sha256": "4b06d0c9b1844ee7c2c9673cebf63a1db40f2205e56870d0b2d0c6d605631129"
     },
     "docs/README.md": {
-      "size": 12753,
-      "sha256": "6ec4971c4df850e87dba3f4bbee03dbed6af3c0e25d56d6d1883af436642aa9c"
+      "size": 12887,
+      "sha256": "4604eb0c1b2a95acc79ec973337a957ed20063d9ea2a3e32d1b29fd4d224de98"
     },
     "docs/STANDARDS.md": {
       "size": 90976,
@@ -93,12 +93,12 @@
       "sha256": "ba85e5708e4edcf893b5fc9304447cab18192165058a27f13446ae913b6f1357"
     },
     "docs/acceptance/STG-0/README.md": {
-      "size": 2703,
-      "sha256": "91f1ab614ccfeb836e5eef5625c1f6f2f2b2835ce2fad3807437894672a2cfb1"
+      "size": 2766,
+      "sha256": "a1f28367a29adc40557f25ef6a1f43bcbe7d61a193c89c6ad9934fe5ad103f10"
     },
     "docs/acceptance/STG-0/manifest.md": {
-      "size": 2761,
-      "sha256": "ce586b8f3ed80be9ff6992b7531747136240d0d597abe26e7e4563b205518722"
+      "size": 2790,
+      "sha256": "8830db783261a27c1f4a92eb181c62d17f158ef0807ee4afd2cc919110e0d75c"
     },
     "docs/adr/ADR-000-template.md": {
       "size": 661,
@@ -189,8 +189,8 @@
       "sha256": "fb96193c87479115b6a4e2e2a274cb02dbfe523a36f20dd97a28f152b283b1cc"
     },
     "docs/compatibility-matrix.md": {
-      "size": 8829,
-      "sha256": "4c34b8e3660938c4b3ef89a5386c20442ebe9d7669f4e94c868274e6996d118d"
+      "size": 5429,
+      "sha256": "d6abc9608538817e642ed8f906fc5ffebd03c4d18a9126a074a17fea4fa955eb"
     },
     "docs/design/command-loop-contract-gap.md": {
       "size": 340,
@@ -213,8 +213,8 @@
       "sha256": "b055c160fc039af18c63a0820c04fea2f9c82e760c944c431629ea98dde7ab58"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 28293,
-      "sha256": "a3f7edd8d53e5fbeca8e96e3ee72858d2948331199008434b7ec7b0fcdcf84e1"
+      "size": 27960,
+      "sha256": "d988ff9e369ea1e445eaffedcf39b70ad7fdb474fd480ba1ad74e13a3e07317a"
     },
     "docs/design/task-command-payload-tightening-design.md": {
       "size": 7489,
@@ -341,8 +341,8 @@
       "sha256": "50079ac86f0f6a6aa776829b8799447586c95d67ae5e57edc6b3fcda944afd02"
     },
     "docs/repository-guide.md": {
-      "size": 13024,
-      "sha256": "d74f55c89cfdc92cd332e0f7f8227614b7edc80de26bba2d2e4c393a17a73e00"
+      "size": 12983,
+      "sha256": "97927a3a2a2c9527c65e5db637ceb4ec9181cb5a0ee2b9eb478e63a0b2af157f"
     },
     "docs/security/credential-baseline.md": {
       "size": 6329,
@@ -421,8 +421,8 @@
       "sha256": "b6bc9a85e8c746376f15d26208aa3652b247543aeac5e33fad497b5f2430e62b"
     },
     "docs/team/team-capability-matrix.md": {
-      "size": 18214,
-      "sha256": "eade2908280b26e904722daaf10634ace5147f70e6b79991e774f3662f3c0122"
+      "size": 18360,
+      "sha256": "af10ed384e94a175c867561486f2062c8add1b4b73a21c27843c6686279fabd5"
     },
     "docs/team/team-plan.md": {
       "size": 29445,
