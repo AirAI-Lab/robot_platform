@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "e4de79d31f467154539a642ab02fdaa97aa7ef3a",
+  "source_commit": "503e88e60e5a876e81fc5047aaac7aff40c0172b",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 68831,
-      "sha256": "4486b30a4d599c0ab332232a46a0e366b4ff7da6d796a44c417097167969042d"
+      "size": 70305,
+      "sha256": "e9cabde6158a028a9b93b3f5e504bf70f2ae893846d1f606ea10de15aeed0123"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -101,60 +101,60 @@
       "sha256": "ce586b8f3ed80be9ff6992b7531747136240d0d597abe26e7e4563b205518722"
     },
     "docs/adr/ADR-000-template.md": {
-      "size": 661,
-      "sha256": "83c6da538f32ce38dedc9e59347479298a9ea2f9967049ea72cc6a462133ffe0"
+      "size": 774,
+      "sha256": "97f5957fdb66d7f144ccfb609456218b9c06dc400514990e29a09169234e1437"
     },
     "docs/adr/ADR-002-safety-boundary.md": {
-      "size": 1851,
-      "sha256": "05b83aef73377f1062c996a4ea50cd092aede8ade64628aee943080169c5c2c5"
+      "size": 1962,
+      "sha256": "9d1979e0164066f54660bdca453f999cde5fc9df1ad1b0c923e7713c25140ce4"
     },
     "docs/adr/ADR-003-hardware-platform.md": {
-      "size": 1967,
-      "sha256": "d2f1afedc3574c9b3f47b91022eaa0438f2a39267a0dcda8a276ff0df175e365"
+      "size": 2078,
+      "sha256": "bf4954acf938a618736be132666e7f99717239ba9ab3a6eb0dd9d90a89a9a283"
     },
     "docs/adr/ADR-004-inspection-gateway-boundary.md": {
-      "size": 6885,
-      "sha256": "7dcd1c176476607ecdc2f1c97b39d8f8c9a16a85bfc64adc30c7eb94e40cc4a4"
+      "size": 6996,
+      "sha256": "9b806d226281cd9de578f8b9661bd46ab32f098c86dfaf9b292c351cfac3a43e"
     },
     "docs/adr/ADR-005-carrier-core-repository.md": {
-      "size": 7585,
-      "sha256": "4b029503b533c4ebaf74efe6bf27c3a3955185ca88d3b59a16586d29acc79793"
+      "size": 7696,
+      "sha256": "404e77283f8782343690c99dd04f1e491787c90034c14a3201e8acfb2a1be941"
     },
     "docs/adr/ADR-006-udp-envelope-to-state-v1-migration.md": {
-      "size": 3257,
-      "sha256": "7cb3546e32d7beaf1de4a933236acda803b2058234b6751e8684b6894efd5746"
+      "size": 3368,
+      "sha256": "7113020e7fbc023ad3400086914c419d4256c0cd3e8306f4f2a54a6959371e16"
     },
     "docs/adr/ADR-007-inspection-center-cloud-and-inspection-repo-end.md": {
-      "size": 5323,
-      "sha256": "f906598026af22196f6c5e0d4e6670ee125239c618b1d799aa0d22552bef3235"
+      "size": 5434,
+      "sha256": "b2288cd69fad27f35daae799ed2c2acd37b17c24d89c54d0cded705073423712"
     },
     "docs/adr/ADR-008-carrier-core-real-consumption.md": {
-      "size": 3296,
-      "sha256": "bcee0201f087ed3256f9f857b3cdac46aa4d3fddd2d7720099e3ba4fece310b1"
+      "size": 3407,
+      "sha256": "ed7f5abfee301d8d9678a049179c6f3e01cf7f5af8b27d90bc9240ea7224e365"
     },
     "docs/adr/ADR-009-uav-carrier-selection.md": {
-      "size": 3894,
-      "sha256": "ab6e4698a2ad6c2bbce4b23175eca75744d9bca5a7607be64fb31df95afda3ec"
+      "size": 4005,
+      "sha256": "736af1e7993ed8271e71dff73148d1c99ba9b7d1a3bc4bae5e117bdfbcd011d0"
     },
     "docs/adr/ADR-010-cloud-carrier-inspection-contract.md": {
-      "size": 3688,
-      "sha256": "e908e3fceacabf548f4fdec88ee094f5b1a5026c56b8a45c3770d33542f96b7a"
+      "size": 3799,
+      "sha256": "c834ac9cec88734ed7487830588e98ae81ea164d292ed82d00184ee866107b32"
     },
     "docs/adr/ADR-011-edge-agent-bootstrap.md": {
-      "size": 5362,
-      "sha256": "38065a64fdeef1c65795cc3322d3524f1b6bbc226bdf01817ca670f3ec8a84ae"
+      "size": 5473,
+      "sha256": "9801d6a49f167bf11046f42d46ad7c1dbc121b3f189540141a0d3252a97221fb"
     },
     "docs/adr/ADR-012-carrier-backend-boundary-refactor.md": {
-      "size": 6895,
-      "sha256": "81a47f6034cdb4ae3f2b2b8c02da5cf993e10f749957ee6f303e3b82cbfbbccd"
+      "size": 7006,
+      "sha256": "fbabb83a07c4629848aa4b11897c4a3979f618a745871ad0f3600fe77d6190c9"
     },
     "docs/adr/ADR-013-alert-image-pipeline-reliability.md": {
-      "size": 3105,
-      "sha256": "78ccadd69d59aebbcd642d021502bca5532bc6707cc9f8ec772a29bc1b6d92f6"
+      "size": 3216,
+      "sha256": "a279f43a19b289f9d461d076e0131fd4a71d593f834ab551d7f34e1cde48ed6c"
     },
     "docs/adr/ADR-014-degradation-recovery-principle.md": {
-      "size": 13433,
-      "sha256": "ca487672e01d63da14a4b8616e2325875f377d1a3492c259ac9fe05cdeb4f706"
+      "size": 13544,
+      "sha256": "4e9bca9513009fc3104429c5004449207c2c82b279ac0a9351bc882220a04926"
     },
     "docs/agents/ai-agent-organization-design.md": {
       "size": 42027,
@@ -213,8 +213,8 @@
       "sha256": "b055c160fc039af18c63a0820c04fea2f9c82e760c944c431629ea98dde7ab58"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 28293,
-      "sha256": "a3f7edd8d53e5fbeca8e96e3ee72858d2948331199008434b7ec7b0fcdcf84e1"
+      "size": 29700,
+      "sha256": "7f56ca42e7a820462ba7f867c7976e17dac30d89f0626fa2f76730336641b5e0"
     },
     "docs/design/task-command-payload-tightening-design.md": {
       "size": 7489,
@@ -309,8 +309,8 @@
       "sha256": "252cde4d12a3a78d19e4c207ea6c5ac8adb04d3b1a39a368ad2fb2598bac31a5"
     },
     "docs/manuals/建图操作手册.md": {
-      "size": 7353,
-      "sha256": "c02b0dec63625432fe9805a32c5bcacb19369a8b1be55c44afc74e81a4fe5c50"
+      "size": 7364,
+      "sha256": "c0ca2c6e6b5b0aa08aa78b4046e52afc932c3ba8afece0591693a763a14c38e2"
     },
     "docs/manuals/版本基线-统一口径.md": {
       "size": 9755,
