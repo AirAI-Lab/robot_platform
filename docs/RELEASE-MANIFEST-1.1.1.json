@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "39eb7042a4ce417d22b8de15f6b4e4002e1959e9",
+  "source_commit": "66441949c3708ece2b3586d68b201b44c692e5ab",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 75631,
-      "sha256": "c0ed8544a4d1bf77b88f5d9e5cda5c1c5419920bd81f9b2b465378d3b5177774"
+      "size": 76693,
+      "sha256": "7d08078a2cb1a413476cff432f2ede8882ef73c94c7bb3489b8497a58de61762"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -365,20 +365,20 @@
       "sha256": "cd96f0c71c4b07c113ff8c3cc3dcf6e662f8c2a8fbae6d59e735a00f500baf06"
     },
     "docs/team/newcomer-onboarding.md": {
-      "size": 15919,
-      "sha256": "1d82b43a93fbd01c5eb92550753d840912d86d969c40d24aa6d67734b9c7c81f"
+      "size": 16145,
+      "sha256": "557e29700b8625fa17938a2109d3f0d7142cf9c779984d0a3a1f8d396041ea50"
     },
     "docs/team/perception-group-plan.md": {
-      "size": 13170,
-      "sha256": "b431ff8c9e79b54c4052b15e79b8b0da12b9dc248289edb7daf477f275d96890"
+      "size": 13180,
+      "sha256": "7cfbcfcd246f10071f8c1895f4ad78deb16ee50f98e595c6de2094dd504be308"
     },
     "docs/team/personal-development-plan.md": {
       "size": 59169,
       "sha256": "4fddd7e892aeae6c5d456379df7f182ef33bbb9b8dcd1d3e6d051a17e09b3fc4"
     },
     "docs/team/platform-group-plan.md": {
-      "size": 18724,
-      "sha256": "1c193eb3055d3a6cb37f0997499510df28fa9d968768877d82fce3cb264cab11"
+      "size": 18983,
+      "sha256": "cbceac1b6e595fdbde201ebcd3ce1ce5c52da59857bf9165b117bad2ba7c55b1"
     },
     "docs/team/repo-position-mapping.md": {
       "size": 16921,
