@@ -7,7 +7,7 @@
 > 维护：治理组
 > 曾用名：`digital-twin-3d-landing-plan-v2.4.md`（文件名去版本号，标题同批更正，内容不变）
 
-> **统一入口说明**：组织配置终版（PLAN V2.3）落于 `docs/agents/ai-agent-organization-design.md` 第 2.6 节；本文件为数字孪生 3D 落地计划。商业层摘要入口仍为 `docs/PLAN.md`（其关联文档表已登记两份文档的索引）。
+> **统一入口说明**：组织配置终版落于 `docs/agents/ai-agent-organization-design.md` 第 2.6 节；本文件为数字孪生 3D 落地计划。商业层摘要入口仍为 `docs/PLAN.md`（其关联文档表已登记两份文档的索引）。
 
 ## 1. 阶段 1—3（每阶段独立可交付、可停）
 

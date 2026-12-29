@@ -9,7 +9,7 @@ contracts/
 ├── mqtt-topics.yaml        # 统一 MQTT 主题表（11 类业务主题 + 迁移期存量清单；无 Schema 的条目带 status）
 ├── rest-resources.md       # 接口资源名词表（现役资源名词、单复数、归属仓与判定）
 ├── SYNC-STATUS.md          # 契约同步清单（修订摘要、消费仓落点与哈希守卫、同步状态）
-├── task-progress-phase-vocabulary.md # v1.1 任务进度阶段词汇表（mapping 语义分离）
+├── task-progress-phase-vocabulary.md # task-progress-phase-vocabulary v1.1：任务进度阶段词汇表（mapping 语义分离）
 ├── waypoint-action-vocabulary.md     # v1 到点动作词表（巡检任务 dogParams.waypoints[].actions）
 ├── obstacle-tier-mapping.md  # 避障等级对照表（档位、动作、任务策略、巡检网关接口键与执行主体；机器可解析矩阵）
 ├── schemas/
@@ -41,13 +41,13 @@ contracts/
 
 > **契约类型扩展（2026-12-20）**：`od-asset.v1.json` 是首个**持久层实体契约**（spatial_objects.metadata JSON 结构，非 MQTT 消息）——spatial 后端写入、前端/API 消费，跨仓结构仍以本目录为唯一真相源；MQTT 消息契约与本类实体契约共用同一 codegen/门禁流程。
 
-例外：`protocol/schemas/config_ack_v1.json` 因 edge config 历史归属暂留在 `protocol/`，但同样由 `contracts/gen/check.ts` 纳入 codegen，生成 `contracts/gen/types/config_ack_v1.ts`。v1.0.3 加性修订：`status` 枚举登记边缘推理框架既有的九个取值、幂等语义按设备运行模式区分（云端模式同版本重发回 `APPLIED`，本地模式回 `IGNORED_LOCAL_MODE`），生成类型已同步；字段名与线上载荷的已知差异对照见 `docs/manuals/05-接入协议.md` 第 6.4 节，本次不改字段名，统一另立待办（待办台账 128）。
+例外：`protocol/schemas/config_ack_v1.json` 因 edge config 历史归属暂留在 `protocol/`，但同样由 `contracts/gen/check.ts` 纳入 codegen，生成 `contracts/gen/types/config_ack_v1.ts`。`config_ack_v1` 的 v1.0.3 加性修订：`status` 枚举登记边缘推理框架既有的九个取值、幂等语义按设备运行模式区分（云端模式同版本重发回 `APPLIED`，本地模式回 `IGNORED_LOCAL_MODE`），生成类型已同步；字段名与线上载荷的已知差异对照见 `docs/manuals/05-接入协议.md` 第 6.4 节，本次不改字段名，统一另立待办（待办台账 128）。
 
 > `drafts/` 下的契约草案不参与 codegen，冻结后必须迁入 `schemas/`（MQTT 消息）或 `rest/`（REST 接口，文档级）才成为正式契约。
 
 > **契约草案（2026-12-23，v1.0.1 发布前终审）**：`drafts/rest/video-viewer-lease.v1.yaml`（云端观看租约接口，拟新增「REST 接口契约」类别）与 `drafts/heartbeat-ack-local-fallback.v1.json`（心跳回执可选对象 `localFallback`，不新增主题）——均为草案，不参与 codegen；冻结前置、主题登记片段与版本动作见 `drafts/README.md`。
 
-> **同批登记（2026-12-22）**：① slam-map.v1 完整性字段 v1.0.0 不新增（引用型元数据，完整性归所引用对象存储/URL 层；v1.1.0 评估位）；② deploy-edge 默认值（边缘节点地址默认 192.0.2.20、载体单元地址强制显式防误投）；③ video-frame-pose.v1 与 inference-event.v1 v1.2 加性 frame_ts_ms 同批冻结（配对链双件套）。
+> **同批登记（2026-12-22）**：① slam-map.v1 的 v1.0.0 完整性字段评估位不新增（引用型元数据，完整性归所引用对象存储/URL 层；v1.1.0 评估位）；② deploy-edge 默认值（边缘节点地址默认 192.0.2.20、载体单元地址强制显式防误投）；③ video-frame-pose.v1 与 inference-event.v1 v1.2 加性 frame_ts_ms 同批冻结（配对链双件套）。
 
 ## 2. 版本策略
 
@@ -62,18 +62,18 @@ contracts/
 **枚举门禁特例**：`od-asset.v1` 的 `od_type` 枚举（OD_ORIGIN/OD_DEST/WAYPOINT/CAMERA/DOCK/GEO_FENCE）即 spatial_objects OD 子类型的唯一注册处——平台侧不得在 layer_code/metadata 中引入本契约外的子类型词表（护栏 ②）。
 
 **冻结纪律**：v1 冻结后不回改语义；每次变更必须走 robot_platform PR（见 §5）并同步更新 CHANGELOG。
-**过渡键登记（登记于 2026-12-22；2026-12-27 随 v1.2 与 v1.3 修订分项收编）**：指挥闭环联调期间以下过渡键经评审确认（口径=`docs/design/command-loop-integration-alignment.md`）。v1.2 加性修订已为前三项与确认块副本给出正式位置（`inspection-task.v1.json`、`task-command.v1.json`；裁决落点见 `docs/design/inspection-task-contract-gaps.md` 第三节 G-01 至 G-04）；v1.3 为 `payload.mission_type` 给出正式位置（任务顶层 `mission_type`），并把 `source_event_id`、`source_hints` 的过渡期口径写入下表（G-06，方向 A；收紧方向的设计稿见 `docs/design/task-command-payload-tightening-design.md`）：生产方改写到正式字段、消费方兼容读取保留一个版本后按下表退役；三端同步顺序为无人机载体平台 → 机器狗载体平台 → 空间智能平台（新字段均为可选，旧读取不受影响）。
+**过渡键登记（登记于 2026-12-22；2026-12-27 随 `inspection-task.v1` 与 `task-command.v1` 的 v1.2 与 v1.3 修订分项收编）**：指挥闭环联调期间以下过渡键经评审确认（口径=`docs/design/command-loop-integration-alignment.md`）。`inspection-task.v1` 与 `task-command.v1` 的 v1.2 加性修订已为前三项与确认块副本给出正式位置（`inspection-task.v1.json`、`task-command.v1.json`；裁决落点见 `docs/design/inspection-task-contract-gaps.md` 第三节 G-01 至 G-04）；`inspection-task.v1` 的 v1.3 为 `payload.mission_type` 给出正式位置（任务顶层 `mission_type`），并把 `source_event_id`、`source_hints` 的过渡期口径写入下表（G-06，方向 A；收紧方向的设计稿见 `docs/design/task-command-payload-tightening-design.md`）：生产方改写到正式字段、消费方兼容读取保留一个版本后按下表退役；三端同步顺序为无人机载体平台 → 机器狗载体平台 → 空间智能平台（新字段均为可选，旧读取不受影响）。
 
-| 过渡键 | 出现位置 | 语义 | 正式位置（v1.2 起） | 退役时点 |
+| 过渡键 | 出现位置 | 语义 | 正式位置（`inspection-task.v1` / `task-command.v1` 的 v1.2 起） | 退役时点 |
 |---|---|---|---|---|
 | `payload.extras.target` | 任务载荷与 `issue` 命令载荷顶层（无人机侧另有旧键 `payload.target_position`） | 无人机单点巡检目标点 `{crs, lat, lon, z}`（z=相对地面高度，与契约位姿同口径） | 任务与命令顶层 `target_position`（G-01） | 生产方改写后删除过渡键；消费方兼容读取（含无人机侧旧键）保留一个版本后删除 |
 | `payload.extras.hover_seconds` | `issue` 命令载荷顶层 | 悬停拍摄时长，缺省=载体默认 | 命令顶层 `hover_seconds`，由平台在下发时写入（G-02）；跨载体确认块内同名字段保留，两处并存时块内优先 | 同上 |
 | `carrier_params.od_target_lat` / `od_target_lon` | 机器狗跨载体复核任务（`mission_type=cross_carrier_confirmation`）的 `carrier_params` | 复核目标的展示参考——**非权威**：权威来源为命令顶层 `cross_carrier_confirmation.target_position`，载体实现不得依赖 | `$defs/crossCarrierParams`（G-03）；同形态任务携带完整 `dogParams` 仍合法 | 不退役（已是正式字段，保持非权威） |
 | 任务载荷顶层 `payload` 对象内的 `cross_carrier_confirmation` | 任务载荷（空间智能平台创建与下发接口按登记放行） | 命令顶层同名块的副本（平台后端提升到命令顶层后回写） | 命令顶层 `cross_carrier_confirmation`（G-04）；不一致以顶层为准 | 随空间智能平台载荷收紧移除（该仓一版本内） |
-| 任务载荷顶层 `payload` 对象内的 `mission_type`、`source_event_id`、`source_hints` | 任务载荷（同上） | `mission_type`=任务归属（任务顶层已有同名字段，v1.1 起）；`source_event_id`=溯源事件编号（为空时平台后端按设备、通道与时间窗回查）；`source_hints`=回查提示（设备与通道，平台内部使用，非契约字段） | `mission_type` 的正式位置为任务顶层 `mission_type`（v1.1），载荷内副本为冗余，消费方以顶层为准；`source_event_id` 与 `source_hints` 没有正式位置，过渡期按本表登记放行（v1.3 登记，方向 A）。收紧方向（按命令类型分支的键清单）见 `docs/design/task-command-payload-tightening-design.md` | `mission_type` 副本随载荷收紧移除；`source_event_id`、`source_hints` 的去向随收紧设计实施时裁定（排 v1.3 之后，不阻塞 v1.1.0）；裁定前继续按登记放行 |
-| 任务载荷顶层 `payload` 对象与顶层 `cross_carrier_confirmation` | 任务载荷（同上） | 承载上述载荷内字段；顶层块由平台内部在创建事务内写入 | 顶层块与命令顶层同名同义；`payload` 对象随载荷收紧设计实施时裁定（v1.3 登记） | 同上 |
+| 任务载荷顶层 `payload` 对象内的 `mission_type`、`source_event_id`、`source_hints` | 任务载荷（同上） | `mission_type`=任务归属（任务顶层已有同名字段，`inspection-task.v1` 的 v1.1 起）；`source_event_id`=溯源事件编号（为空时平台后端按设备、通道与时间窗回查）；`source_hints`=回查提示（设备与通道，平台内部使用，非契约字段） | `mission_type` 的正式位置为任务顶层 `mission_type`（`inspection-task.v1` 的 v1.1），载荷内副本为冗余，消费方以顶层为准；`source_event_id` 与 `source_hints` 没有正式位置，过渡期按本表登记放行（`inspection-task.v1` 的 v1.3 登记，方向 A）。收紧方向（按命令类型分支的键清单）见 `docs/design/task-command-payload-tightening-design.md` | `mission_type` 副本随载荷收紧移除；`source_event_id`、`source_hints` 的去向随收紧设计实施时裁定（排 `inspection-task.v1` 的 v1.3 之后，不阻塞 v1.1.0）；裁定前继续按登记放行 |
+| 任务载荷顶层 `payload` 对象与顶层 `cross_carrier_confirmation` | 任务载荷（同上） | 承载上述载荷内字段；顶层块由平台内部在创建事务内写入 | 顶层块与命令顶层同名同义；`payload` 对象随载荷收紧设计实施时裁定（`task-command.v1` 的 v1.3 登记） | 同上 |
 
-> **已确认（2026-12-22）**：v1.x 正式字段 `cross_carrier_confirmation.inspect_height_m`/`hover_seconds` 已随 task-command.v1 落地；telemetry.v1 词表口径已补（sim 前缀+容忍）；mission_type 维持 `inspection`（不新增单点枚举）。v1.2 为加性修订：结构只增不改不删，导出类型名不变；`video-frame-pose.v1.json` 本批未动，两仓夹具哈希守卫不变（该文件变更时的同步办法见差距登记第五节第 4 条）。v1.3（2026-12-27）：`inspection-task.v1.json` 登记 `$defs/eventTriggerCategory` 并把调度的条件必填与互斥写成结构约束（修订前只读核对现网任务表无定时与事件触发任务，收紧零影响），过渡键 `payload.mission_type`、`source_event_id`、`source_hints` 的正式位置与退役时点见上表；`video-frame-pose.v1.json` 与 `telemetry.v1.json` 完成描述修订（结构不变，两仓夹具按 `docs/design/frame-pose-contract-gaps.md` 的修订记录替换副本并更新守卫）；新增 `cloud-frame.v1.json` 收编关键帧转发主题。
+> **已确认（2026-12-22）**：v1.x 正式字段 `cross_carrier_confirmation.inspect_height_m`/`hover_seconds` 已随 task-command.v1 落地；telemetry.v1 词表口径已补（sim 前缀+容忍）；mission_type 维持 `inspection`（不新增单点枚举）。`task-command.v1` 的 v1.2 为加性修订：结构只增不改不删，导出类型名不变；`video-frame-pose.v1.json` 本批未动，两仓夹具哈希守卫不变（该文件变更时的同步办法见差距登记第五节第 4 条）。`inspection-task.v1` 的 v1.3（2026-12-27）：`inspection-task.v1.json` 登记 `$defs/eventTriggerCategory` 并把调度的条件必填与互斥写成结构约束（修订前只读核对现网任务表无定时与事件触发任务，收紧零影响），过渡键 `payload.mission_type`、`source_event_id`、`source_hints` 的正式位置与退役时点见上表；`video-frame-pose.v1.json` 与 `telemetry.v1.json` 完成描述修订（结构不变，两仓夹具按 `docs/design/frame-pose-contract-gaps.md` 的修订记录替换副本并更新守卫）；新增 `cloud-frame.v1.json` 收编关键帧转发主题。
 
 ## 3. Codegen 命令（三端引用）
 
@@ -119,9 +119,9 @@ npx json-schema-to-typescript contracts/schemas/workorder.v1.json \
 
 | 端 | 引用契约 | 消费方式 |
 |---|---|---|
-| **spatial_platform**（云） | 全部 11 类主题（媒体事件为规划中、未实装）+ workorder/inspection-task/task-command | MQTT 发布订阅 + jsonschema2pojo 生成 DTO；EdgeEventListener 消费 inference-event（v1.2 帧锚点）；数字孪生 3D 消费 video-frame-pose（配对+插值+置信圈渲染）；cloud-frame 只作人工查看 |
+| **spatial_platform**（云） | 全部 11 类主题（媒体事件为规划中、未实装）+ workorder/inspection-task/task-command | MQTT 发布订阅 + jsonschema2pojo 生成 DTO；EdgeEventListener 消费 inference-event.v1（v1.2 帧锚点）；数字孪生 3D 消费 video-frame-pose.v1（配对+插值+置信圈渲染）；cloud-frame 只作人工查看 |
 | **robotdog_runtime / uav_runtime**（载体） | task-command / task-progress / telemetry / carrier-status / **video-frame-pose（生产方）** | json-schema-to-typescript 生成类型；3581 安全网关执行命令前置检查；帧位姿生产者（模拟已备/真机后续） |
-| **edge_infer**（边缘感知） | inference-event（现网已实现；v1.2 帧锚点已并入推理框架主干）/ ota / cloud-frame（现网已发布，按 v1.0 登记）；media-event 为规划中主题，现网未实装 | 线格式以 inference-event.v1.json 为验收基准（本 Schema 即从 framework.cpp 实测回写）；事件侧 frame_ts_ms 锚点已并入推理框架主干 |
+| **edge_infer**（边缘感知） | inference-event.v1（现网已实现；v1.2 帧锚点已并入推理框架主干）/ ota / cloud-frame.v1（现网已发布，按 v1.0 登记）；media-event 为规划中主题，现网未实装 | 线格式以 inference-event.v1.json 为验收基准（本 Schema 即从 framework.cpp 实测回写）；事件侧 frame_ts_ms 锚点已并入推理框架主干 |
 | **edge_agent**（站点大脑） | workorder / inference-event（本地分级）/ task-command（L2 白名单） | 自本版起以 workorder.v1 为数据库模型基线 |
 
 ### SLAM 地图契约（B 方案）
