@@ -1,0 +1,432 @@
+{
+  "version": "1.1.1",
+  "generated_at": "2026-12-29",
+  "source_commit": "ce441f686e26a81ee7e20855545c8b52d9d070b0",
+  "description": "",
+  "files": {
+    "CHANGELOG.md": {
+      "size": 59262,
+      "sha256": "79cb47ee4378f9453a3cdc9f85b555a5f844e332b56745e48d4e7e56a9cd4c06"
+    },
+    "CONTRIBUTING.md": {
+      "size": 3578,
+      "sha256": "224a2f1fee4b5c3498fd0923037b8d4874d3241208ccbe63eb04d1665eac6168"
+    },
+    "README.md": {
+      "size": 5847,
+      "sha256": "445bc9cbd14847dce0282f994344d5cb0009eb2d2bf2cc0eea26b215eb727990"
+    },
+    "SECURITY.md": {
+      "size": 1128,
+      "sha256": "b0d04dfe4682e8f8d4a83cd523fec1e9d683ead29ae4f107c87abdff03a7d9e4"
+    },
+    "docs/ACCEPTANCE-TEST-CATALOG.md": {
+      "size": 7880,
+      "sha256": "01a7a9d7ab9fa37421b0f8bfeb98354d0a57b838adb3b97c4ee93cba2f677e44"
+    },
+    "docs/DOCUMENT-CONTROL.md": {
+      "size": 8784,
+      "sha256": "36015e63a17cfeb4f79cd851ee334c08caca431f02ee329a3a0ed36f5d4eaa01"
+    },
+    "docs/DOCUMENTATION-STANDARDS.md": {
+      "size": 86051,
+      "sha256": "67fd012410f65c1d9d09fbe783ad7485ac5b8ffe0068c906dcd605ecf29bffd6"
+    },
+    "docs/PLAN.md": {
+      "size": 36872,
+      "sha256": "b8af92baafdddd8c680faa7d685adec2071a06c520ab10a365ac580183e978e7"
+    },
+    "docs/README.md": {
+      "size": 12357,
+      "sha256": "6d9b865550cb4492f8f0bc72500fa3239adee6b6e6cd865a482b8c51598a683b"
+    },
+    "docs/STANDARDS.md": {
+      "size": 90997,
+      "sha256": "36ef6881a2a0d222667c6e22b79d0dcbb08c9808757b1a045b44e3142ff43619"
+    },
+    "docs/TERMINOLOGY-AND-NAMING.md": {
+      "size": 61141,
+      "sha256": "6b6529e1b6fe3e5dd0ca996089ff1c5b181dd520397e69232f24b37c3767145e"
+    },
+    "docs/acceptance/STG-0/G0-01-object-registry-plan.md": {
+      "size": 4235,
+      "sha256": "dd549078c5053e527fce22b21d191f9b094e2b2d9171dcf836ed5e4b6778bf6d"
+    },
+    "docs/acceptance/STG-0/G0-01-object-registry.md": {
+      "size": 2492,
+      "sha256": "3f45b155f38f581ae6bc70c56dcf7088972fa0574218b160c1fe00de24db4b05"
+    },
+    "docs/acceptance/STG-0/G0-02-two-period-data-plan.md": {
+      "size": 3118,
+      "sha256": "bf5e72b36bc4fb616c018131a30fa696d4dbc755f3c9d64adfef3a7db5b7019a"
+    },
+    "docs/acceptance/STG-0/G0-02-two-period-data.md": {
+      "size": 1047,
+      "sha256": "2fac211308952d5bfdbfbb78635618ccf43764030b6ac091464293c34926d443"
+    },
+    "docs/acceptance/STG-0/G0-03-detection-accuracy.md": {
+      "size": 1616,
+      "sha256": "12d766e8a64a2406c2190e2d3484f44c1d7ebe4072060c948ac97cdbcb3f182f"
+    },
+    "docs/acceptance/STG-0/G0-04-fixed-camera-projection.md": {
+      "size": 1165,
+      "sha256": "b6d12db60a3f2197da1912ea0aa4efb8818fe79cc8b45df71ac47bfe385e7f8d"
+    },
+    "docs/acceptance/STG-0/G0-05-event-latency.md": {
+      "size": 2318,
+      "sha256": "d9e3b03099c58b244958863c81155cf55db4f46a88ecbffb01976fe7a52c3aaf"
+    },
+    "docs/acceptance/STG-0/G0-06-offline-autonomy.md": {
+      "size": 1936,
+      "sha256": "040262acf720a3f3f4d2f600296bd071fc644044b91e97020f0ff85e08ec2607"
+    },
+    "docs/acceptance/STG-0/G0-07-cross-carrier-review-plan.md": {
+      "size": 3245,
+      "sha256": "71b8bafc660a890247363358735bc7a24972fabc1e10b940b8b62ce7ff260d6c"
+    },
+    "docs/acceptance/STG-0/G0-07-cross-carrier-review.md": {
+      "size": 1855,
+      "sha256": "230ce5044ad3375f9c7bb5f2ea73838e7dee4882580083663531126d1111c086"
+    },
+    "docs/acceptance/STG-0/G0-08-standard-report.md": {
+      "size": 1271,
+      "sha256": "ba85e5708e4edcf893b5fc9304447cab18192165058a27f13446ae913b6f1357"
+    },
+    "docs/acceptance/STG-0/README.md": {
+      "size": 2703,
+      "sha256": "91f1ab614ccfeb836e5eef5625c1f6f2f2b2835ce2fad3807437894672a2cfb1"
+    },
+    "docs/acceptance/STG-0/manifest.md": {
+      "size": 2761,
+      "sha256": "ce586b8f3ed80be9ff6992b7531747136240d0d597abe26e7e4563b205518722"
+    },
+    "docs/adr/ADR-000-template.md": {
+      "size": 661,
+      "sha256": "83c6da538f32ce38dedc9e59347479298a9ea2f9967049ea72cc6a462133ffe0"
+    },
+    "docs/adr/ADR-002-safety-boundary.md": {
+      "size": 1851,
+      "sha256": "05b83aef73377f1062c996a4ea50cd092aede8ade64628aee943080169c5c2c5"
+    },
+    "docs/adr/ADR-003-hardware-platform.md": {
+      "size": 1967,
+      "sha256": "d2f1afedc3574c9b3f47b91022eaa0438f2a39267a0dcda8a276ff0df175e365"
+    },
+    "docs/adr/ADR-004-inspection-gateway-boundary.md": {
+      "size": 6885,
+      "sha256": "7dcd1c176476607ecdc2f1c97b39d8f8c9a16a85bfc64adc30c7eb94e40cc4a4"
+    },
+    "docs/adr/ADR-005-carrier-core-repository.md": {
+      "size": 7585,
+      "sha256": "4b029503b533c4ebaf74efe6bf27c3a3955185ca88d3b59a16586d29acc79793"
+    },
+    "docs/adr/ADR-006-udp-envelope-to-state-v1-migration.md": {
+      "size": 3257,
+      "sha256": "7cb3546e32d7beaf1de4a933236acda803b2058234b6751e8684b6894efd5746"
+    },
+    "docs/adr/ADR-007-inspection-center-cloud-and-inspection-repo-end.md": {
+      "size": 5323,
+      "sha256": "f906598026af22196f6c5e0d4e6670ee125239c618b1d799aa0d22552bef3235"
+    },
+    "docs/adr/ADR-008-carrier-core-real-consumption.md": {
+      "size": 3296,
+      "sha256": "bcee0201f087ed3256f9f857b3cdac46aa4d3fddd2d7720099e3ba4fece310b1"
+    },
+    "docs/adr/ADR-009-uav-carrier-selection.md": {
+      "size": 3894,
+      "sha256": "ab6e4698a2ad6c2bbce4b23175eca75744d9bca5a7607be64fb31df95afda3ec"
+    },
+    "docs/adr/ADR-010-cloud-carrier-inspection-contract.md": {
+      "size": 3688,
+      "sha256": "e908e3fceacabf548f4fdec88ee094f5b1a5026c56b8a45c3770d33542f96b7a"
+    },
+    "docs/adr/ADR-011-edge-agent-bootstrap.md": {
+      "size": 5362,
+      "sha256": "38065a64fdeef1c65795cc3322d3524f1b6bbc226bdf01817ca670f3ec8a84ae"
+    },
+    "docs/adr/ADR-012-carrier-backend-boundary-refactor.md": {
+      "size": 6895,
+      "sha256": "81a47f6034cdb4ae3f2b2b8c02da5cf993e10f749957ee6f303e3b82cbfbbccd"
+    },
+    "docs/adr/ADR-013-alert-image-pipeline-reliability.md": {
+      "size": 3105,
+      "sha256": "78ccadd69d59aebbcd642d021502bca5532bc6707cc9f8ec772a29bc1b6d92f6"
+    },
+    "docs/adr/ADR-014-degradation-recovery-principle.md": {
+      "size": 13430,
+      "sha256": "dc29be7dd965c6fec532a4f731ee063fa40a4e985ec9c1090cc3f136010700f0"
+    },
+    "docs/agents/ai-agent-organization-design.md": {
+      "size": 42027,
+      "sha256": "60661780ade2c2c9e978fa663bbb3d0173c05ea98069e8b483c3f3bfaf6608e9"
+    },
+    "docs/agents/role-document-agent-usage-guide.md": {
+      "size": 10464,
+      "sha256": "d7a39cba8d3b020f5e7afaa13edad857f21d78ed1e87912a1fe916f921916a77"
+    },
+    "docs/architecture/digital-twin-3d-landing-plan.md": {
+      "size": 3072,
+      "sha256": "f65cafb4ba0d4118b00f232befd0c0210e373bc302a52b79006cd5d83fb8cb20"
+    },
+    "docs/architecture/navigation-framework-evaluation-20261220.md": {
+      "size": 3690,
+      "sha256": "5a05dfd76aa3bfef081a063d46e72cd39bc13313f237d91ca2e28e9139164a04"
+    },
+    "docs/architecture/ros2-zero-copy-evaluation-20261220.md": {
+      "size": 2554,
+      "sha256": "7e2d837c5157fae166ecef51c52436eee3e1113cd858a8071f8b1adf25a89d5b"
+    },
+    "docs/architecture/产品理解与资产基线.md": {
+      "size": 11919,
+      "sha256": "c5c2d8819568d995a7f13bc2562353d2a6af318d3fa155f4297436f2c0833021"
+    },
+    "docs/architecture/空地协同系统总体架构设计.md": {
+      "size": 23437,
+      "sha256": "b535614938c968c2ca105ea6773ea24e9be1b9b126abfe8010d0c3cc31cbf8f2"
+    },
+    "docs/ci-action-versions.md": {
+      "size": 31117,
+      "sha256": "fb96193c87479115b6a4e2e2a274cb02dbfe523a36f20dd97a28f152b283b1cc"
+    },
+    "docs/compatibility-matrix.md": {
+      "size": 3986,
+      "sha256": "17cbec796f1d178f370b42676b4e454d151055b2459d7cdfbad1d3a72880d284"
+    },
+    "docs/design/command-loop-contract-gap.md": {
+      "size": 340,
+      "sha256": "99006b3e75e1a762016c68cb93e86a4091b8448105051a567ab84ce876a36372"
+    },
+    "docs/design/command-loop-integration-alignment.md": {
+      "size": 476,
+      "sha256": "ba6ed7cf5a140e86bfcd4e1eb8473d36ebef28f9970ec151ffcb506960fadd27"
+    },
+    "docs/design/doc-skeleton-migration-plan.md": {
+      "size": 7715,
+      "sha256": "6ac25ae21f37e19acff9da7eab227713b489ad20c15d32f6d238fda006276d83"
+    },
+    "docs/design/frame-pose-contract-gaps.md": {
+      "size": 12283,
+      "sha256": "e0400f682d4337edec738520f0a39a41a5da2bbdb49d2f43c326ac17cd120433"
+    },
+    "docs/design/inspection-task-contract-gaps.md": {
+      "size": 61679,
+      "sha256": "b055c160fc039af18c63a0820c04fea2f9c82e760c944c431629ea98dde7ab58"
+    },
+    "docs/design/legacy-technical-issues-review.md": {
+      "size": 18941,
+      "sha256": "67ca9b482449134e47ff03951032641ff4b898abf18dc4764bbb0bb0ef797e4b"
+    },
+    "docs/design/task-command-payload-tightening-design.md": {
+      "size": 7489,
+      "sha256": "177a1eebfd6b2c25806a91d650a25051442000571cce47ac4abc9e07008116c1"
+    },
+    "docs/design/video-projection-contract-check.md": {
+      "size": 7665,
+      "sha256": "711e7c936b719a83a485ddcd0d2cf5b107f85daf9cd1c735b6b110a34e798485"
+    },
+    "docs/design/zlm-callback-forwarding-architecture.md": {
+      "size": 4381,
+      "sha256": "47d4bc28ec39a32032f9cfcb6d548712f6d5187bb888fc79aabe642391feb610"
+    },
+    "docs/evaluation/external-evaluation-guide.md": {
+      "size": 5055,
+      "sha256": "33d2fbd6fb5bd6bb446612aa9b443e2ebd77b80c483dfa0af243cb2b894c5fd0"
+    },
+    "docs/hardware/edge-box-design.md": {
+      "size": 17043,
+      "sha256": "ebd86149ff00d4dfc556098b751d6279dbe5bc07395c741353fe37dd438e455e"
+    },
+    "docs/manuals/01-产品概述.md": {
+      "size": 5534,
+      "sha256": "e5465999a567445b2bf66e75ccf9d85933da2accdcd483bb5235368cfce930ff"
+    },
+    "docs/manuals/02-快速开始.md": {
+      "size": 3639,
+      "sha256": "9e8b297be48074c769ab462071b9cb372e428fbb8f880c171c66f07617ece9ec"
+    },
+    "docs/manuals/03-部署指南.md": {
+      "size": 2811,
+      "sha256": "1aaeb1bcf8b5104ac11e94f99783d3b8909c9fde9cb84e9abeb022812f8952ff"
+    },
+    "docs/manuals/04-开发指南.md": {
+      "size": 4402,
+      "sha256": "350922a012d589772c52c02cd89d97defce3da4480b3aeb782113accc52265bd"
+    },
+    "docs/manuals/05-接入协议.md": {
+      "size": 7131,
+      "sha256": "b8b7ae8bf71d0de0738bb97d10ea289070b4815532cd845f062fd48103aaa998"
+    },
+    "docs/manuals/06-验收与安全.md": {
+      "size": 2312,
+      "sha256": "43b9ca808327e61c58114d77b5b9bb15d3f9cb27f54d753ab1d58672b1217f70"
+    },
+    "docs/manuals/07-授权说明.md": {
+      "size": 2864,
+      "sha256": "56cdaedddce1cc0b2674b2d37bfb038eb4ffa994544283b5aa9318019d5eefb0"
+    },
+    "docs/manuals/08-兼容性矩阵.md": {
+      "size": 9947,
+      "sha256": "d00223e86725602a49bd2bd507ddd170d66e35b1122a54acfc639e146f925946"
+    },
+    "docs/manuals/09-版本发布流程.md": {
+      "size": 19911,
+      "sha256": "7ade5572550b61d0e795e5b2c434f11895e6b28a3de9d6e62d993bb9915cebaf"
+    },
+    "docs/manuals/10-密钥轮换.md": {
+      "size": 1593,
+      "sha256": "fff36e898da09b05a43bc31305ed76293574b565645440d117e08bcae93688ad"
+    },
+    "docs/manuals/12-演示与验收手册.md": {
+      "size": 8024,
+      "sha256": "4078b5ca52317acf4560141b57bdab7698387ece09a8705035f95042cbed8f5f"
+    },
+    "docs/manuals/13-运维FAQ与现场排障.md": {
+      "size": 14365,
+      "sha256": "2e0d11c716eee5169f989f86c5bc143a0a2a966427901bc666259af227382116"
+    },
+    "docs/manuals/14-商业GA稳定性测试基线.md": {
+      "size": 15224,
+      "sha256": "4533cf11bceca7d952ae4a14927da1350a7ead23e8f09bc68d6fb02292cb446e"
+    },
+    "docs/manuals/15-能力状态与发布口径.md": {
+      "size": 3524,
+      "sha256": "079a9ac4c652a4ec3a8e2c6a7157d4f603932bdae8314545435ab7b98550d254"
+    },
+    "docs/manuals/16-仓库门禁.md": {
+      "size": 59076,
+      "sha256": "9bfb85401ef9f892a47447291ef6d03666304ee2bf367902adb5416c9adfece0"
+    },
+    "docs/manuals/18-文档骨架与发布清单.md": {
+      "size": 11871,
+      "sha256": "4961606d6ddda0e59d1c8adad63517e44fb73077695854938b79041470750816"
+    },
+    "docs/manuals/19-商用合规口径.md": {
+      "size": 5134,
+      "sha256": "6e3bb658b329f5a42fd2052657295c87e850a2aad08ee7ef6774780770e9e548"
+    },
+    "docs/manuals/README.md": {
+      "size": 3051,
+      "sha256": "252cde4d12a3a78d19e4c207ea6c5ac8adb04d3b1a39a368ad2fb2598bac31a5"
+    },
+    "docs/manuals/建图操作手册.md": {
+      "size": 7353,
+      "sha256": "c02b0dec63625432fe9805a32c5bcacb19369a8b1be55c44afc74e81a4fe5c50"
+    },
+    "docs/manuals/版本基线-统一口径.md": {
+      "size": 9755,
+      "sha256": "58789f07000dc81aa0e6d205fc38834187a0484df89b066527627d6bdbf36f03"
+    },
+    "docs/plan-facts.yaml": {
+      "size": 34799,
+      "sha256": "f7fdbf802ff08f9276b033745ac3ca6322fc298fbf78b3625007b89e7a10378d"
+    },
+    "docs/release/exemption-review.md": {
+      "size": 15972,
+      "sha256": "7f7c60d0f53eecf28b9eec65c3d7b4de3a8fc3ffcd7cab4dcabf90441fd7225b"
+    },
+    "docs/release/naming-final-v1.md": {
+      "size": 1700,
+      "sha256": "909f8d8240f9e1f81089a61e734df5e9e41449c5e0d7b66f99ef06203bc7f66b"
+    },
+    "docs/release/release-acceptance-record-template.md": {
+      "size": 3634,
+      "sha256": "0b09ca3fd86be82ee015db6ea0415d865c9fd84d7bb333f74247edce61e9556e"
+    },
+    "docs/release/release-notes-template.md": {
+      "size": 984,
+      "sha256": "98ad4f3036f8b26dce97e25ba0ff363a65dbb7f90906620b255d758bbe173bd8"
+    },
+    "docs/release/zlm-fork-statement.md": {
+      "size": 1320,
+      "sha256": "50079ac86f0f6a6aa776829b8799447586c95d67ae5e57edc6b3fcda944afd02"
+    },
+    "docs/repository-guide.md": {
+      "size": 13024,
+      "sha256": "d74f55c89cfdc92cd332e0f7f8227614b7edc80de26bba2d2e4c393a17a73e00"
+    },
+    "docs/security/credential-baseline.md": {
+      "size": 6329,
+      "sha256": "16f487bb1a01d28cf31a5638b9c0f300e46eaabde029f008f48111c3b878e43a"
+    },
+    "docs/security/security-response.md": {
+      "size": 4264,
+      "sha256": "7fc686573a05df9f8a76799b886e17f0f943b0ab126dde3617a55aed74a1b6aa"
+    },
+    "docs/team/algorithm-post-stage-tables.md": {
+      "size": 21148,
+      "sha256": "7629531a38df5d0fb3e4284dcb040c2fc175bc0c7f3f878a48f672a63b3a58bc"
+    },
+    "docs/team/carrier-group-plan.md": {
+      "size": 17628,
+      "sha256": "dddc70ce63996cffa3911941e80ac201fdd102e3360e760d9a7e9b1439520920"
+    },
+    "docs/team/governance-group-plan.md": {
+      "size": 18444,
+      "sha256": "5588740bd469b39f64923b0be74a3f4b3bdf0e4a660d335cda0067ec95612c88"
+    },
+    "docs/team/newcomer-onboarding.md": {
+      "size": 13301,
+      "sha256": "3dfa783ab63bd535727fabe4a5c6f10cdc69f140640a7715948afa1d1c77fecf"
+    },
+    "docs/team/perception-group-plan.md": {
+      "size": 12999,
+      "sha256": "225b242e9c602f669587f96217b5a30dd4cfde5a4a3b563b0df94ced37580343"
+    },
+    "docs/team/personal-development-plan.md": {
+      "size": 59053,
+      "sha256": "e27fa7935b19413695ca621b5d1cf910daca68f11753f1754442a8ff4e64865a"
+    },
+    "docs/team/platform-group-plan.md": {
+      "size": 18553,
+      "sha256": "346b496dbda20a3a667df6400bfc085869a2ebd768c0abdd26c13e055a220959"
+    },
+    "docs/team/repo-position-mapping.md": {
+      "size": 16922,
+      "sha256": "11f91e5da979fa5b25398d137afe106a54e84adaa9e6309f03e6fa64f5c697f7"
+    },
+    "docs/team/role-methods/carrier-role-methods.md": {
+      "size": 57912,
+      "sha256": "a5db4913a67e98a57b2b0cb0f805d9d286e2a07d679ceaff0b5a3c676c74e773"
+    },
+    "docs/team/role-methods/flex-role-methods.md": {
+      "size": 8644,
+      "sha256": "a1931e20d9f73ddbd6ae791f2c04ece1063bacd74f40de2c3bf4095845f9942f"
+    },
+    "docs/team/role-methods/governance-role-methods.md": {
+      "size": 48618,
+      "sha256": "1110c49a0d363b059fad22ed6861dda18839526b7bf0d39d9ef42a88dca0d38c"
+    },
+    "docs/team/role-methods/hardware-role-methods.md": {
+      "size": 77585,
+      "sha256": "8704daa67f338e186b0882dfe2917d57f6445d34001ce7853d2ec4facd7bdd23"
+    },
+    "docs/team/role-methods/perception-role-methods.md": {
+      "size": 45224,
+      "sha256": "e935dd77b4b5333e3ca4cb31eea2879874c9ba5b3801a613f0061c7cd5e48c34"
+    },
+    "docs/team/role-methods/platform-role-methods.md": {
+      "size": 82963,
+      "sha256": "8ca1f7b41a56fc9e465d76775ca3c916ac0bf9e49ba3afbef70b68105daddddd"
+    },
+    "docs/team/role-methods/product-role-methods.md": {
+      "size": 24442,
+      "sha256": "1eb48e1e5999be75ee05e7c6c1854a282f9956fe3b1d1fc9674a01df5bb22b4f"
+    },
+    "docs/team/role-methods/qa-role-methods.md": {
+      "size": 16368,
+      "sha256": "814f6a42d76ea5c41ace7fb7c16e73640532cd65aa1b59bf763410708e1303a9"
+    },
+    "docs/team/software-hardware-post-stage-tables.md": {
+      "size": 173727,
+      "sha256": "4b250fed54f31f8d68b93910252c2e4e40e638c393ecc1f21c482d1b5ee7ab41"
+    },
+    "docs/team/team-capability-matrix.md": {
+      "size": 18215,
+      "sha256": "4ab10c1c93b1e055ba08f8d069fe0250cca6754d6640fd07448b347fdd7bf5cb"
+    },
+    "docs/team/team-plan.md": {
+      "size": 28748,
+      "sha256": "ee6bb80a945ed9aed59996c8717eb78a84afcb5975147b49e76c75fc53bab860"
+    }
+  }
+}
