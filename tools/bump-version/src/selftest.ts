@@ -1,7 +1,7 @@
 /**
  * 十仓一键升版脚本的自测。
  *
- * 覆盖十四类场景：
+ * 覆盖十五类场景：
  * 1. 正例：多动作升版成功
  * 2. 幂等：写入后重跑无计划变更
  * 3. 禁触命中：报错不写
@@ -17,6 +17,7 @@
  * 13. 残留守卫补契约中枢条目：事实源当前统一版本由动作改写、同文件历史行按行内容字面豁免、去掉豁免即报、未登记文件不误报
  * 14. 行级豁免不放行同一行的活口径：动作落实不报、动作缺失或旧值不匹配时报出带行号、下一节点动作未随节点更新时报出、
  *     纯历史整行豁免与关键字模式不受影响、关闭开关与原规则一致、干跑与写入判定一致
+ * 15. 文首扫描改写并入守卫：已登记文首扫描的文件文首旧号不报、未登记照报、同文件其它行按原规则、动作先后不影响结果、干跑与写入判定一致
  */
 
 import * as fs from 'node:fs';
@@ -940,8 +941,8 @@ function main(): void {
         guardOf(dry).hits.length === 1 &&
           guardOf(dry).hits[0].line === 4 &&
           (guardOf(dry).hits[0].detail ?? '').includes('字面前缀豁免片段之外') &&
-          exemptLines(dry) === '1,4,5',
-        `同行活口径：动作缺失时报出第 4 行的活口径、说明落在豁免片段之外，同行的历史读数与纯历史行仍豁免（实际 ${hitList(dry) || '无命中'} / 豁免行 ${exemptLines(dry) || '无'}）`,
+          exemptLines(dry) === '1,5',
+        `同行活口径：动作缺失时报出第 4 行的活口径、说明落在豁免片段之外，须报的第 4 行不计入豁免，纯历史行仍豁免（实际 ${hitList(dry) || '无命中'} / 豁免行 ${exemptLines(dry) || '无'}）`,
       );
       assert(
         dry.issues.length === 1 && guardIssues(dry).includes('docs/plan-facts.yaml') && guardIssues(dry).includes('第 4 行'),
@@ -1024,6 +1025,121 @@ function main(): void {
       assert(
         guardOf(noExempt).hits.length === 3 && guardOf(noExempt).hits.map((h) => h.line).join(',') === '1,4,5' && exemptLines(noExempt) === '',
         `同行活口径：去掉豁免后三行全部报出（实际 ${hitList(noExempt) || '无命中'}）`,
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  // 15. 文首扫描改写并入守卫：守卫按文首扫描改写后的内容判定，干跑与写入一致；未登记文首扫描的文件照报
+  {
+    const factsFile = 'docs/facts.yaml';
+    const facts = (header: string, extra: string[] = []): string =>
+      ['# 单一事实源', `# 适用版本：${header} | 更新日期：2026-12-29 | 状态：正式`, '', 'reality:', '  current: v1.1.0', ...extra, ''].join('\n');
+    const legacyLine = '  legacy_note: "上一版读数 v1.1.0"';
+    type ExemptList15 = NonNullable<ResidualGuardConfig['exempt']>;
+    // 事实源由守卫补充登记纳入扫描（与正式清单用文本字面量动作登记的口径相同：登记文件内的旧号由守卫复查）
+    const manifestFor = (actions: BumpAction[], exempt: ExemptList15 = []): BumpManifest => ({
+      schemaVersion: 1,
+      defaultFrom: '1.1.0',
+      defaultTo: '1.1.1',
+      date: '2026-12-29',
+      repos: {
+        test: {
+          repoId: 'test',
+          description: '测试仓',
+          actions,
+          residualGuard: { files: [factsFile], exempt },
+        },
+      },
+    });
+    const currentAction: BumpAction = { kind: 'metadata_line', file: factsFile, anchor: 'current:' };
+    const scanAction: BumpAction = { kind: 'doc_header_scan' };
+    const run = (mode: 'dry-run' | 'write', dir: string, bumpManifest: BumpManifest) =>
+      runBump({ mode, repoRoot: dir, repoIds: ['test'], manifest: bumpManifest });
+    const guardOf15 = (result: ReturnType<typeof runBump>) => result.residualGuard[0];
+    const hitList15 = (result: ReturnType<typeof runBump>): string =>
+      guardOf15(result).hits.map((h) => `${h.line}:${h.detail ?? '无说明'}`).join('；');
+    const exemptLines15 = (result: ReturnType<typeof runBump>): string => guardOf15(result).exempted.map((e) => `${e.line}`).join(',');
+    const build = (dir: string, extra: string[] = []): void => writeFile(dir, factsFile, facts('1.1.0', extra));
+
+    // 15a. 已登记文首扫描：干跑按改写后内容判定，文首行不报、无问题；写入落盘且重跑幂等
+    {
+      const dir = makeTmpDir();
+      build(dir);
+      const bumpManifest = manifestFor([currentAction, scanAction]);
+      const dry = run('dry-run', dir, bumpManifest);
+      assert(
+        dry.planned.length === 2 &&
+          dry.planned.some((p) => p.kind === 'doc_header_scan' && p.file === factsFile) &&
+          dry.issues.length === 0 &&
+          guardOf15(dry).hits.length === 0 &&
+          guardOf15(dry).scanned.includes(factsFile),
+        `文首并入守卫：已登记文首扫描时干跑计划 2 条、守卫无命中（实际 ${dry.planned.length} 计划 / ${dry.issues.length} 问题 / ${hitList15(dry) || '无命中'}）`,
+      );
+      assert(readFile(dir, factsFile).includes('# 适用版本：1.1.0'), '文首并入守卫：干跑不落盘');
+      const written = run('write', dir, bumpManifest);
+      assert(
+        written.issues.length === 0 &&
+          guardOf15(written).hits.length === 0 &&
+          readFile(dir, factsFile).includes('# 适用版本：1.1.1') &&
+          readFile(dir, factsFile).includes('current: v1.1.1'),
+        `文首并入守卫：写入模式落盘且守卫判定与干跑一致（实际 ${hitList15(written) || '无命中'} / ${written.issues.length} 问题）`,
+      );
+      const again = run('write', dir, bumpManifest);
+      assert(again.planned.length === 0 && again.issues.length === 0 && guardOf15(again).hits.length === 0, '文首并入守卫：重跑幂等、无命中');
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 15b. 动作先后不影响结果：文首扫描排在元数据行之前，干跑的改写与守卫结论与排在之后时相同
+    {
+      const dir = makeTmpDir();
+      build(dir);
+      const dry = run('dry-run', dir, manifestFor([scanAction, currentAction]));
+      assert(
+        dry.planned.length === 2 && dry.issues.length === 0 && guardOf15(dry).hits.length === 0 && readFile(dir, factsFile).includes('# 适用版本：1.1.0'),
+        `文首并入守卫：文首扫描在前时干跑同样 2 条计划、无命中、不落盘（实际 ${dry.planned.length} 计划 / ${hitList15(dry) || '无命中'}）`,
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 15c. 未登记文首扫描：文首行含旧号照报并计入问题，写入模式也不改写该行
+    {
+      const dir = makeTmpDir();
+      build(dir);
+      const unregistered = manifestFor([currentAction]);
+      const dry = run('dry-run', dir, unregistered);
+      assert(
+        guardOf15(dry).hits.length === 1 &&
+          guardOf15(dry).hits[0].line === 2 &&
+          (guardOf15(dry).hits[0].detail ?? '') === '' &&
+          dry.issues.some((issue) => issue.message.startsWith('残留旧版本字面量') && issue.message.includes('第 2 行')),
+        `文首并入守卫：未登记文首扫描时文首第 2 行照报（实际 ${hitList15(dry) || '无命中'}）`,
+      );
+      const written = run('write', dir, unregistered);
+      assert(
+        hitList15(written) === hitList15(dry) &&
+          written.issues.length === 1 &&
+          readFile(dir, factsFile).includes('# 适用版本：1.1.0') &&
+          readFile(dir, factsFile).includes('current: v1.1.1'),
+        '文首并入守卫：未登记时写入模式判定一致，文首行不改写、其它动作照常',
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 15d. 同文件其它行按原规则：正文里的旧号照报，登记行级豁免后放行且豁免只记该行
+    {
+      const dir = makeTmpDir();
+      build(dir, [legacyLine]);
+      const dry = run('dry-run', dir, manifestFor([currentAction, scanAction]));
+      assert(
+        guardOf15(dry).hits.length === 1 && guardOf15(dry).hits[0].line === 6 && exemptLines15(dry) === '',
+        `文首并入守卫：正文第 6 行旧号照报、文首行不报（实际 ${hitList15(dry) || '无命中'} / 豁免行 ${exemptLines15(dry) || '无'}）`,
+      );
+      const literal = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const withExempt = manifestFor([currentAction, scanAction], [{ file: factsFile, pattern: literal(legacyLine), reason: '正文保留上一版读数' }]);
+      const exempted = run('dry-run', dir, withExempt);
+      assert(
+        guardOf15(exempted).hits.length === 0 && exemptLines15(exempted) === '6' && exempted.issues.length === 0,
+        `文首并入守卫：正文行登记行级豁免后放行，豁免只记第 6 行（实际 ${hitList15(exempted) || '无命中'} / 豁免行 ${exemptLines15(exempted) || '无'}）`,
       );
       fs.rmSync(dir, { recursive: true, force: true });
     }

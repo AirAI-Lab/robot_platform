@@ -365,7 +365,8 @@ export function runBump(options: BumpOptions): BumpResult {
       }),
     );
 
-    // 本仓动作得到的升版后内容（干跑为内存结果）；残留旧版本守卫按它复查，写入模式下磁盘已同步更新
+    // 本仓动作（含文首扫描）得到的升版后内容（干跑为内存结果）：同一文件的后续动作与残留旧版本守卫都按它判定，
+    // 写入模式下磁盘已同步更新
     const pending = new Map<string, string>();
 
     for (const action of repoConfig.actions) {
@@ -380,9 +381,11 @@ export function runBump(options: BumpOptions): BumpResult {
           from,
           to,
           write: options.mode === 'write',
+          pending,
         });
         for (const p of scan.planned) {
           result.planned.push({ repoId, file: p.file, kind: action.kind, summary: p.summary });
+          pending.set(p.file, p.content);
         }
         for (const k of scan.kept) {
           result.skipped.push({ repoId, file: k.file, kind: action.kind, summary: k.summary });
@@ -403,7 +406,8 @@ export function runBump(options: BumpOptions): BumpResult {
       }
 
       const absPath = path.join(options.repoRoot, relPath);
-      const content = readFileSafe(absPath);
+      // 同一文件先前的动作（含文首扫描）已改写时以内存结果为准，干跑与写入两条路径的后续动作取到同一内容
+      const content = pending.get(relPath) ?? readFileSafe(absPath);
       if (content === null) {
         result.issues.push({ repoId, file: relPath, severity: 'warn', message: `文件不存在：${relPath}` });
         continue;
@@ -434,7 +438,8 @@ export function runBump(options: BumpOptions): BumpResult {
       }
     }
 
-    // 残留旧版本守卫：按登记的版本字面量来源文件复查；命中计入问题，写入模式下在写入后报出（与旧值不匹配一致，不阻断其它动作）
+    // 残留旧版本守卫：按登记的版本字面量来源文件复查，文首扫描已改写的行按改写后内容判定；
+    // 命中计入问题，写入模式下在写入后报出（与旧值不匹配一致，不阻断其它动作）
     const guardConfig = mergeResidualGuard(options.manifest.residualGuard, repoConfig.residualGuard);
     if (!guardConfig.enabled) {
       result.residualGuard.push({ repoId, enabled: false, scanned: [], skipped: [], exempted: [], hits: [] });
