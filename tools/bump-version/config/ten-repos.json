@@ -33,9 +33,20 @@
         { "kind": "doc_header", "file": "docs/team/platform-group-plan.md" },
         { "kind": "doc_header", "file": "docs/team/governance-group-plan.md" },
         { "kind": "text_literal", "file": "release/manifest.json", "oldText": "\"v1.1.0\"", "newText": "\"v1.1.1\"" },
+        { "kind": "text_literal", "file": "docs/plan-facts.yaml", "oldText": "当前统一版本为 v1.1.0", "newText": "当前统一版本为 v1.1.1" },
         { "kind": "changelog_add_version", "file": "CHANGELOG.md", "migrateUnreleased": true },
         { "kind": "doc_header_scan" }
-      ]
+      ],
+      "residualGuard": {
+        "exempt": [
+          { "file": "docs/plan-facts.yaml", "reason": "修订记录（修订二）的历史叙述，保留原版本号", "pattern": "# 修订二（2026-12-26）：按 v1\\.1\\.0 已确认范围复核——开发机口径更正为「开发与演示一体机（与站点服务器同机）」（原表述为站点服务器本机）；指标、预算、时间、岗位与硬件数值未改动。" },
+          { "file": "docs/plan-facts.yaml", "reason": "修订记录（修订三）的历史叙述，保留原版本号", "pattern": "# 修订三（2026-12-29）：登记二十八岗与需求当量口径（最小 23\\.6、最大 26\\.5，毛口径）；v1\\.1\\.0 之后新设治理-05；旧学科岗位代号自本日起停用；发布状态与标签读数刷新为 v1\\.1\\.0；指标、时间与硬件数值未改动。" },
+          { "file": "docs/plan-facts.yaml", "reason": "发布状态叙述里的历史标签读数，保留原版本号；同一行的「当前统一版本」由 text_literal 动作改写", "pattern": "    release_state: \"十仓均已随 v1\\.0\\.3 发布（附注标签 2026-12-25 至 2026-12-26），并已统一打 v1\\.1\\.0 附注标签（2026-12-28 至 2026-12-29）" },
+          { "file": "docs/plan-facts.yaml", "reason": "注释指向上一版打标签清单与文首修订一，属历史读数，保留原版本号", "pattern": "    # 标签对象与打标签时间见各仓发布页；v1\\.1\\.0 标签读数见 docs/release/v1\\.1\\.0-tag-checklist\\.md 第十节，v1\\.0\\.3 见文首修订一。" },
+          { "file": "docs/plan-facts.yaml", "reason": "行尾注释记录按上一版已确认范围更正的出处，属历史叙述，保留原版本号", "pattern": "    dev_machine: \"开发与演示一体机（与站点服务器同机；Windows \\+ WSL \\+ Docker，带独立显卡）\"  # 2026-12-26 按 v1\\.1\\.0 已确认范围更正（原表述为站点服务器本机）" },
+          { "file": "docs/plan-facts.yaml", "reason": "注释记录上一版标签读数的刷新位置与日期，属历史叙述，保留原版本号", "pattern": "  # v1\\.1\\.0 标签读数见 reality\\.repo_topology\\.release_state 与 tag_commits（2026-12-29 刷新）。" }
+        ]
+      }
     },
     "spatial_platform": {
       "repoId": "spatial_platform",

@@ -1,7 +1,7 @@
 /**
  * 十仓一键升版脚本的自测。
  *
- * 覆盖十二类场景：
+ * 覆盖十三类场景：
  * 1. 正例：多动作升版成功
  * 2. 幂等：写入后重跑无计划变更
  * 3. 禁触命中：报错不写
@@ -14,6 +14,7 @@
  * 10. 整行字面量替换：写入后重跑按已到目标版本跳过
  * 11. 陈旧锚点提示：正例、text_literal 已覆盖不提示、第三方仓锚点与历史节不扫、禁触路径注记、旧版本取 --from、围栏代码块内注释行不当作标题
  * 12. 残留旧版本守卫：登记版本宏被改写且无命中、登记文件内未登记的旧号守卫失败、未登记文件不误报、行级与整文件豁免、缺理由报错、开关
+ * 13. 残留守卫补契约中枢条目：事实源当前统一版本由动作改写、同文件历史行按行内容字面豁免、去掉豁免即报、未登记文件不误报
  */
 
 import * as fs from 'node:fs';
@@ -714,6 +715,137 @@ function main(): void {
       assert(
         ge.scanned.includes('src/legacy.cpp') && ge.hits.length === 1 && ge.hits[0].file === 'src/legacy.cpp' && ge.hits[0].line === 1,
         `残留守卫：补充登记后扫描该文件，只有第 1 行的旧号命中（实际 ${hitList(extended) || '无'}）`,
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  // 13. 残留守卫补契约中枢条目：事实源的「当前统一版本」由动作改写；同文件的历史叙述按行内容字面豁免；未登记文件不误报
+  {
+    const literal = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const factsLines = (current: string): string[] => [
+      '# 修订三（2026-12-29）：登记岗位口径；v1.1.0 之后新设治理岗；指标未改动。',
+      'reality:',
+      '  repo_topology:',
+      `    release_state: "十仓均已随 v1.0.3 发布，并已统一打 v1.1.0 附注标签（2026-12-28 至 2026-12-29）；当前统一版本为 ${current}：十仓同号附注标签已打出；读数以各仓发布页为准"`,
+      '    # 标签对象与打标签时间见各仓发布页；v1.1.0 标签读数见上一版打标签清单第十节。',
+      '',
+    ];
+    const releasePrefix = '    release_state: "十仓均已随 v1.0.3 发布，并已统一打 v1.1.0 附注标签（2026-12-28 至 2026-12-29）';
+    const currentOld = '当前统一版本为 v1.1.0';
+    const currentNew = '当前统一版本为 v1.1.1';
+    type ExemptList = NonNullable<ResidualGuardConfig['exempt']>;
+    const exemptAll: ExemptList = [
+      { file: 'docs/plan-facts.yaml', reason: '修订记录的历史叙述，保留原版本号', pattern: literal(factsLines('x')[0]) },
+      { file: 'docs/plan-facts.yaml', reason: '发布状态叙述里的历史标签读数；同一行的当前统一版本由动作改写', pattern: literal(releasePrefix) },
+      { file: 'docs/plan-facts.yaml', reason: '注释指向上一版打标签清单，属历史读数', pattern: literal(factsLines('x')[4]) },
+    ];
+    const hubManifest = (
+      exempt: ExemptList,
+      oldText = currentOld,
+      newText = currentNew,
+    ): BumpManifest => ({
+      schemaVersion: 1,
+      defaultFrom: '1.1.0',
+      defaultTo: '1.1.1',
+      date: '2026-12-29',
+      repos: {
+        robot_platform: {
+          repoId: 'robot_platform',
+          description: '无人系统契约中枢',
+          actions: [{ kind: 'text_literal', file: 'docs/plan-facts.yaml', oldText, newText }],
+          residualGuard: { exempt },
+        },
+      },
+    });
+    const run = (
+      mode: 'dry-run' | 'write',
+      dir: string,
+      manifest: BumpManifest,
+      from = '1.1.0',
+      to = '1.1.1',
+    ) => runBump({ mode, repoRoot: dir, repoIds: ['robot_platform'], manifest, from, to });
+    const guardOf = (result: ReturnType<typeof runBump>) => result.residualGuard[0];
+    const hitList = (result: ReturnType<typeof runBump>): string =>
+      guardOf(result).hits.map((h) => `${h.file}:${h.line}`).join('；');
+    const exemptLines = (result: ReturnType<typeof runBump>): string =>
+      guardOf(result).exempted.map((e) => `${e.line}`).join(',');
+
+    // 13a. 正例：当前统一版本被改写为新版本号，三处历史行在豁免下不报；干跑不写文件，写入后无命中
+    {
+      const dir = makeTmpDir();
+      writeFile(dir, 'docs/plan-facts.yaml', factsLines('v1.1.0').join('\n'));
+      const manifest = hubManifest(exemptAll);
+      const dry = run('dry-run', dir, manifest);
+      assert(
+        dry.planned.length === 1 && dry.issues.length === 0 && guardOf(dry).hits.length === 0 && exemptLines(dry) === '1,4,5',
+        `中枢条目：干跑计划 1 条、无问题，守卫无命中，三处历史行按行豁免（实际 ${dry.planned.length} 计划 / ${dry.issues.length} 问题 / ${hitList(dry) || '无命中'} / 豁免行 ${exemptLines(dry) || '无'}）`,
+      );
+      assert(!readFile(dir, 'docs/plan-facts.yaml').includes(currentNew), '中枢条目：干跑不改文件');
+      const written = run('write', dir, manifest);
+      assert(
+        readFile(dir, 'docs/plan-facts.yaml').includes(currentNew) &&
+          !readFile(dir, 'docs/plan-facts.yaml').includes(currentOld) &&
+          written.issues.length === 0 &&
+          guardOf(written).hits.length === 0,
+        '中枢条目：写入后当前统一版本为新版本号，历史叙述原样保留，无命中',
+      );
+      const again = run('write', dir, manifest);
+      assert(
+        again.planned.length === 0 && again.skipped.length === 1 && guardOf(again).hits.length === 0,
+        `中枢条目：重跑按已到目标版本跳过、无命中（实际 ${again.planned.length} 计划 / ${again.skipped.length} 跳过 / ${hitList(again) || '无命中'}）`,
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 13b. 下一节点：动作取值随清单改为新旧行程后，已到本版的文件再升一号；历史行不含本版旧号，无需豁免
+    {
+      const dir = makeTmpDir();
+      writeFile(dir, 'docs/plan-facts.yaml', factsLines('v1.1.1').join('\n'));
+      const manifest = hubManifest(exemptAll, currentNew, '当前统一版本为 v1.1.2');
+      const dry = run('dry-run', dir, manifest, '1.1.1', '1.1.2');
+      assert(
+        dry.planned.length === 1 && dry.issues.length === 0 && guardOf(dry).hits.length === 0 && exemptLines(dry) === '',
+        `中枢条目：下一节点干跑再升一号、守卫以新旧行程复查无命中，历史行不含本版旧号故无需豁免（实际 ${dry.planned.length} 计划 / ${hitList(dry) || '无命中'} / 豁免行 ${exemptLines(dry) || '无'}）`,
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 13c. 反例：去掉豁免后三处历史行全部报命中并给出行号；干跑与写入一致、退出码非零
+    {
+      const dir = makeTmpDir();
+      writeFile(dir, 'docs/plan-facts.yaml', factsLines('v1.1.0').join('\n'));
+      const manifest = hubManifest([]);
+      const dry = run('dry-run', dir, manifest);
+      assert(
+        guardOf(dry).hits.length === 3 && hitList(dry) === 'docs/plan-facts.yaml:1；docs/plan-facts.yaml:4；docs/plan-facts.yaml:5' && dry.issues.length === 3,
+        `中枢条目：去掉豁免后三处历史行报命中（实际 ${hitList(dry) || '无'} / ${dry.issues.length} 问题）`,
+      );
+      const written = run('write', dir, manifest);
+      assert(
+        written.issues.length === 3 && hitList(written) === hitList(dry),
+        '中枢条目：写入模式与干跑结论一致，守卫命中计入错误',
+      );
+      const narrow: ExemptList = [exemptAll[0]];
+      const partial = run('dry-run', dir, hubManifest(narrow));
+      assert(
+        hitList(partial) === 'docs/plan-facts.yaml:4；docs/plan-facts.yaml:5',
+        `中枢条目：豁免只放行登记的那一行，其余历史行照报（实际 ${hitList(partial) || '无'}）`,
+      );
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 13d. 未登记文件含旧号：不扫、不报、不改写
+    {
+      const dir = makeTmpDir();
+      writeFile(dir, 'docs/plan-facts.yaml', factsLines('v1.1.0').join('\n'));
+      writeFile(dir, 'docs/other.md', `# 其它文档\n\n${currentOld}。\n`);
+      const written = run('write', dir, hubManifest(exemptAll));
+      assert(
+        !guardOf(written).scanned.includes('docs/other.md') &&
+          guardOf(written).hits.length === 0 &&
+          readFile(dir, 'docs/other.md').includes(currentOld),
+        '中枢条目：未登记文件不扫描、不误报、不改写',
       );
       fs.rmSync(dir, { recursive: true, force: true });
     }
