@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "b9cb3b17e6f883493862c6d601ee01e8d2f60bff",
+  "source_commit": "fc10189b2865861d60bf4375ebee41418b589035",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 73302,
-      "sha256": "79809fa0c32e63c8297f2ef0fb889179227d1bd62e2d12a0d3fdb2c9fdf66ebf"
+      "size": 74885,
+      "sha256": "a9221cf541e905cbf01df97188da196503727bbc00071bafe7b70cfd3d7e5a0d"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
