@@ -9,6 +9,8 @@
  * - 取值：文首前若干行内首个「适用版本：」行（引用块、标题或 YAML `document_version`）；
  *   门面自述文件登记为例外的 HTML 注释隐藏元数据形态，门禁取值口径不识别，这里按同一语义补识别。
  * - 保持不动并写明理由：禁触路径、门禁登记豁免（带理由）、已到目标版本、取值不是旧版本（如「随仓库演进」）。
+ * - 内容：同一文件已由其它动作改写时（干跑只改内存）以改写后内容为准；改写结果回到动作循环的内存记录，
+ *   残留旧版本守卫在干跑与写入两种模式下都按文首扫描改写后的内容判定。
  * - 幂等：写入后重跑不再产生计划变更。
  */
 
@@ -24,6 +26,8 @@ export interface ScanPlanned {
   /** 文首取值所在行（从 1 起） */
   line: number;
   summary: string;
+  /** 改写后的整份文件内容：回到动作循环的内存改写记录，供残留旧版本守卫按改写后内容复查 */
+  content: string;
 }
 
 /** 文首扫描的保持不动项（附理由） */
@@ -50,6 +54,8 @@ export interface ScanOptions {
   to: string;
   /** 是否写入；false 只报告 */
   write: boolean;
+  /** 动作循环已记录的内存改写结果（仓库根下相对路径 → 内容）；同一文件先前的动作在干跑下只改内存，扫描以它为准 */
+  pending?: ReadonlyMap<string, string>;
 }
 
 /** 门禁配置 `docVersions` 节里与本扫描相关的两项 */
@@ -133,7 +139,7 @@ function rewriteHeaderLine(content: string, lineNo: number, value: string, from:
 
 /** 扫描并（可选）改写活文档文首的「适用版本」取值 */
 export function scanDocHeaders(options: ScanOptions): ScanResult {
-  const { repoRoot, isForbidden, from, to, write } = options;
+  const { repoRoot, isForbidden, from, to, write, pending } = options;
   const gate = readGateDocVersions(repoRoot);
   const allow = new RuleSet();
   allow.addExemptions(gate.allow);
@@ -147,7 +153,7 @@ export function scanDocHeaders(options: ScanOptions): ScanResult {
     const abs = path.join(repoRoot, ...rel.split('/'));
     let text: string;
     try {
-      text = fs.readFileSync(abs, 'utf-8');
+      text = pending?.get(rel) ?? fs.readFileSync(abs, 'utf-8');
     } catch {
       continue;
     }
@@ -185,6 +191,7 @@ export function scanDocHeaders(options: ScanOptions): ScanResult {
       file: rel,
       line: found.line,
       summary: `文首适用版本：${found.value} → ${found.value.replace(from, to)}（第 ${found.line} 行）`,
+      content: updated,
     });
   }
   return result;

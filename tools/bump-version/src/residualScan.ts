@@ -17,7 +17,8 @@
  *      报出并指出该行动作（新值仍含旧版本号说明动作没有随本节点更新）。
  *   2. `pattern` 是字面文本且从行首（不计缩进）匹配，即登记的是整行字面或字面前缀：只放行匹配片段内的命中，片段之外照报。
  *      不是字面前缀的模式（关键字、行中片段）仍按整行放行，由第 1 条兜底同一行的活口径。
- * - 内容取升版后的结果：动作循环记录的内存改写结果优先（干跑同样准确），没有记录的读磁盘。
+ * - 内容取升版后的结果：动作循环记录的内存改写结果优先（干跑同样准确；文首扫描的改写同样记入），没有记录的读磁盘。
+ * - 报告按行汇总判定：一行内任一处须报出即报该行（说明取第一处须报出的命中），该行不计入豁免；整行全部放行才记一次豁免。
  */
 
 import * as fs from 'node:fs';
@@ -255,19 +256,19 @@ export function scanResidualVersions(options: ResidualScanOptions): ResidualGuar
       }
       return null;
     };
-    // 报告按行计（与既有口径一致）：一行内任一处须报出即报该行，说明取第一处须报出的命中；全部豁免才记一次豁免
-    for (const hit of findResidualLines(content, pattern)) {
-      const verdict = judge(hit);
-      if (verdict === null) {
-        if (!report.exempted.some((entry) => entry.file === file && entry.line === hit.line)) {
-          const matched = lineExempts.find((entry) => new RegExp(entry.pattern ?? '').test(hit.raw));
-          report.exempted.push({ file, line: hit.line, reason: matched?.reason ?? '' });
-        }
+    // 报告按行汇总判定：先对该行的全部命中逐处判定，任一处须报出即报该行（说明取第一处须报出的命中），该行不计入豁免；
+    // 整行全部放行才记一次豁免（理由取该行首个命中的豁免登记）
+    const occurrences = findResidualLines(content, pattern);
+    const linesInOrder = [...new Set(occurrences.map((hit) => hit.line))];
+    for (const line of linesInOrder) {
+      const hitsOnLine = occurrences.filter((hit) => hit.line === line);
+      const reported = hitsOnLine.map((hit) => judge(hit)).find((verdict) => verdict !== null);
+      if (reported) {
+        report.hits.push({ file, line, text: hitsOnLine[0].text, ...(reported.detail ? { detail: reported.detail } : {}) });
         continue;
       }
-      if (!report.hits.some((entry) => entry.file === file && entry.line === hit.line)) {
-        report.hits.push({ file, line: hit.line, text: hit.text, ...(verdict.detail ? { detail: verdict.detail } : {}) });
-      }
+      const matched = lineExempts.find((entry) => new RegExp(entry.pattern ?? '').test(hitsOnLine[0].raw));
+      report.exempted.push({ file, line, reason: matched?.reason ?? '' });
     }
   }
   return report;
