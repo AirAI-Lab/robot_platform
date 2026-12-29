@@ -210,6 +210,13 @@ function cmdCheck(args) {
   }
   const at = runGit(root, ["rev-parse", "--verify", `${args.at || manifest.source_commit || "HEAD"}^{commit}`]).toString("utf8").trim();
   const strict = args.strict === true;
+  // 缺省核对只对来源提交有效；当前头不等于来源提交且未指明 --at、未用 --strict 时提示核对口径，不改退出码
+  if (!args.at && !legacy && !strict) {
+    const head = runGit(root, ["rev-parse", "HEAD"]).toString("utf8").trim();
+    if (head && head !== manifest.source_commit) {
+      console.log(`提示：当前 HEAD ${head.slice(0, 7)} 不等于清单来源提交 ${manifest.source_commit.slice(0, 7)}，本结论只对来源提交有效；核对当前头请加 --at HEAD，需要把差异判为不符再加 --strict`);
+    }
+  }
   const problems = [];
   const notes = [];
   let matched = 0;
