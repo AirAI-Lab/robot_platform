@@ -7,6 +7,7 @@
 # 修订三（2026-12-29）：登记二十八岗与需求当量口径（最小 23.6、最大 26.5，毛口径）；v1.1.0 之后新设治理-05；旧学科岗位代号自本日起停用；发布状态与标签读数刷新为 v1.1.0；指标、时间与硬件数值未改动。
 # 修订四（2026-12-29）：按 18 个月压缩版同步阶段日期（STG-1 至 STG-4 重排，STG-5 归入展望、不作承诺）；登记硬件岗位族七岗（硬件-01 至硬件-07，原载体-06 并入硬件-06），岗位数 34、需求当量 26.6–31.5（毛口径）；指标、预算与硬件数值未改动。
 # 修订五（2026-12-29）：按团队计划收口裁决登记——硬件岗位族指挥线挂载体组、岗位线由硬件席牵头；载体指挥线叠加当量 9.0–11.0（第 6 月前硬件-02、硬件-05 不到专职）；新增当量分阶段到位；阶段门与移出项按 18 个月四阶段表；机载边缘智能盒按 AX650N 设计；指标、预算与硬件数值未改动。
+# 修订六（2026-12-29）：发布后复核——发布状态与标签读数刷新为 v1.1.1（十仓同号、三端已部署），登记持续集成暂停与分支保护口径；指标、预算、时间、岗位与硬件数值未改动。
 # 升版脚本禁触范围：归档目录、变更日志历史节、已发布版本的发布说明与验收存证、本文件的修订记录行保留原版本号不升号；只有活文档的「适用版本」与产品版本字段随版本节点统一改号。
 
 meta:
@@ -25,20 +26,20 @@ reality:
     terminating: []
     planning: []
     external_transition: [合作方平台]
-    release_state: "十仓均已随 v1.0.3 发布（附注标签 2026-12-25 至 2026-12-26），并已统一打 v1.1.0 附注标签（2026-12-28 至 2026-12-29）且各建发布页（2026-12-29）；十个仓库统一版本 v1.1.0、各仓独立标签，仅版本对齐仓为 edge_hw 与 ZLMediaKit；无终止中或规划中的仓库。读数以 docs/release/v1.1.0-tag-checklist.md 第十节为准"
-    # v1.1.0 读数（2026-12-29 读回，以 docs/release/v1.1.0-tag-checklist.md 第十节为准）：值为附注标签剥壳后指向的提交；
-    # 标签对象、打标签时间与发布页读回见该清单；v1.0.3 标签读数见文首修订一。
+    release_state: "十仓均已随 v1.0.3 发布（附注标签 2026-12-25 至 2026-12-26），并已统一打 v1.1.0 附注标签（2026-12-28 至 2026-12-29）；当前统一版本为 v1.1.1：十仓同号附注标签已于 2026-12-29 打出并各建发布页；站点服务器（空间智能平台与站点自治智能体）、机器狗载体平台与边缘推理框架（边缘计算单元）已按该版本部署；持续集成暂停至 2027-01-05、以本地门禁实跑为证据，分支保护在两个公开仓生效、八个私有仓待恢复后设置；无终止中或规划中的仓库。读数以各仓发布页为准，本仓发布说明见 docs/release/v1.1.1-release-notes.md"
+    # v1.1.1 读数（2026-12-29 读回，以各仓发布页为准）：值为附注标签剥壳后指向的提交；
+    # 标签对象与打标签时间见各仓发布页；v1.1.0 标签读数见 docs/release/v1.1.0-tag-checklist.md 第十节，v1.0.3 见文首修订一。
     tag_commits:
-      robot_platform: "308b959"
-      spatial_platform: "5e8f61e"
-      robotdog_runtime: "ae6e8ae"
-      uav_runtime: "8f72238"
-      edge_infer: "3a4cc4d"
-      edge_agent: "da6aa6f"
-      carrier-core: "e2557f1"
-      robotdog-inspection: "e48bf01"
-      edge_hw: "adc84bc"
-      ZLMediaKit: "a6f6cc4（发布分支 release/2026.06.14-5f11d3b 的头，与 main 同头）"
+      robot_platform: "f0a4fb8"
+      spatial_platform: "bb0f31b"
+      robotdog_runtime: "399a05b"
+      uav_runtime: "57d8718"
+      edge_infer: "17aae90"
+      edge_agent: "9bb517d"
+      carrier-core: "f8f54bc"
+      robotdog-inspection: "f1aae89"
+      edge_hw: "1a4a224"
+      ZLMediaKit: "bfb38cc（统一版本标签打在主干，与 main 同头）"
     authority_docs:
       - "docs/architecture/空地协同系统总体架构设计.md"
       - "docs/repository-guide.md"
@@ -443,6 +444,7 @@ identifiers:
 code_assets:
   # 状态口径（2026-12-26 修订）：十个正式仓库均已随 v1.0.3 发布，下列 status 保留 v1.0.3 的发布与部署口径；
   # v1.1.0 标签读数见 reality.repo_topology.release_state 与 tag_commits（2026-12-29 刷新）。
+  # v1.1.1（2026-12-29）十仓同号发布、三端已部署；下列 status 保留各仓 v1.0.3 的发布与部署口径、不逐条改写，现行发布状态以 reality.repo_topology.release_state 为准。
   - id: CODE-HUB
     repository: "robot_platform"
     product_name: "无人系统契约中枢"

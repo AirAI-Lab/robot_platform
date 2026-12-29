@@ -5,7 +5,7 @@
 > 状态：正式
 
 > 钉住各仓库版本与协议版本的对应关系，防止跨仓漂移。
-> 本页内容截至 v1.0.3；v1.1.0 逐项矩阵见 `docs/release/v1.1.0-compatibility-matrix.md` 与《兼容性矩阵》手册。
+> 协议与版本读数截至 v1.0.3（刷新登记见《遗留技术问题复核表》L-18）；v1.1.0 逐项矩阵见 `docs/release/v1.1.0-compatibility-matrix.md` 与《兼容性矩阵》手册；制品与接口兼容轴为现行登记。
 > 每次协议变更或 carrier-core 发布新版本时更新此文件。
 
 ## state.v1 协议版本
@@ -33,6 +33,16 @@
 | 版本 | 状态 | 受影响实现 | 迁移窗口 | 说明 |
 |---|---|---|---|---|
 | v1（v1.0.3 加性修订） | **当前使用** | 边缘推理框架（出站，既有九个状态取值）；站点平台（消费，须先部署） | 本版同批：站点平台先于边缘推理框架 | `status` 枚举登记 `RECEIVED / VALIDATING / APPLYING / SAVED / APPLIED / PARTIAL / FAILED / IGNORED_LOCAL_MODE / FALLBACK_LOCAL`；幂等语义按运行模式区分（云端模式同版本重发回 `APPLIED`，本地模式回 `IGNORED_LOCAL_MODE`）。字段名与线上载荷的既有差异只登记不改（`docs/manuals/05-接入协议.md` 第 6.4 节），统一须发 v2 |
+
+## 制品与接口兼容轴
+
+产品运行态中与产品版本无关、且被程序、脚本或外部下载读取的标识，按轴登记；不改键、名、值，迁移只走加性变更。
+
+| 轴 | 取值或命名空间 | 状态 | 受影响实现 | 迁移窗口 | 说明 |
+|---|---|---|---|---|---|
+| 资产清单修订 | 命名空间 `model_factory_worker/assets/asset-manifest`（现值 `v2026.09.11`） | **保留现值** | 空间智能平台（`model_factory_worker/assets/asset-manifest.json` 第 2 行 `version` 键） | 改键走兼容迁移：新增 `manifestRevision`，确认无仓外消费者后执行 | 按命名空间文档化，不随产品版本改写；日期值只表示资产修订 |
+| 离线模型资产包名 | `spatial-intelligence-platform-model-assets-v2026.09.10` | **不可变制品名，保留** | 空间智能平台（离线资产包下载与校验） | 不迁移 | 改名会破坏下载链接与校验；不随产品版本重命名 |
+| 备份清单顶层 `version` | 日期值（与产品版本无关） | **兼容迁移前保留** | 空间智能平台（`scripts/backup-current-platform.ps1` 第 87 行备份清单） | 加性字段 `manifestType`、`manifestSchemaVersion`（取值 `backup-current-platform/v1`）延后到确认无仓外消费者后的下一补丁 | 不直接改字段名或取值 |
 
 ## 发布批次对应
 
