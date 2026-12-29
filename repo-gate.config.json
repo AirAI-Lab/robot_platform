@@ -99,10 +99,15 @@
     "allow": []
   },
   "docVersions": {
+    "include": ["contracts/"],
     "allow": [
       {
         "path": "docs/adr/ADR-000-template.md",
         "reason": "架构决策记录模板：文首「适用版本」为占位写法，实例化时按《文档规范》第 2.3 节写仓库版本串"
+      },
+      {
+        "path": "docs/release/exemption-review.md",
+        "reason": "v1.1.0 发布材料的整目录豁免复核清单：随发布冻结不改号，升版脚本同样列为禁触路径"
       }
     ]
   }

@@ -26,7 +26,7 @@ import { parseContextRules, parseRepoNames, parseTerms, type Term } from "./term
 import { CHECK_ORDER, CHECK_TITLES, type CheckId, type CheckResult, type GateReport } from "./types.ts";
 import { checkChangelog } from "./checks/changelog.ts";
 import { checkCredentials } from "./checks/credentials.ts";
-import { checkDocVersions } from "./checks/doc-versions.ts";
+import { checkDocVersions, validateVersionSourcePath } from "./checks/doc-versions.ts";
 import { checkDbExports } from "./checks/db-exports.ts";
 import { checkCommitTitles } from "./checks/commit-titles.ts";
 import { checkFileEndings } from "./checks/file-endings.ts";
@@ -303,6 +303,11 @@ export function run(opts: RunOptions): GateReport {
   const selfCheckTable =
     cfg.repoType === "hub" && cfg.terminology?.enabled !== false && terminologyText !== null &&
     terminologySource === toPosix(resolve(root, "docs/TERMINOLOGY-AND-NAMING.md"));
+
+  // 版本串来源路径在逐项运行前统一校验：越根写法按配置错误拒绝，退出码与配置错误一致。
+  if (cfg.docVersions?.versionSource?.path !== undefined) {
+    validateVersionSourcePath(root, cfg.docVersions.versionSource.path);
+  }
 
   // 4. 逐项运行
   const only = new Set(opts.only ?? CHECK_ORDER);

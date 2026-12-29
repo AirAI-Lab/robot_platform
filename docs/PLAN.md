@@ -5,7 +5,7 @@
 > 更新日期：2026-12-29
 > 状态：生效（摘要；执行细节移交总体架构与专项文档）
 
-> 本文件只保留**总体事实与裁决**。工程执行、批次拆解、接口设计、任务卡和证据口径一律移交：
+> 本文件自 2026-12-26 起只保留**总体事实与裁决**。工程执行、批次拆解、接口设计、任务卡和证据口径一律移交：
 > - `docs/architecture/空地协同系统总体架构设计.md`
 > - `docs/adr/`
 > - `docs/acceptance/STG-0/`
@@ -105,7 +105,7 @@
 | 业务模块 | robotdog-inspection | 按需部署的机器狗巡检业务模块（巡检管理面归空间智能平台） |
 | 支撑版本库 | edge_hw / ZLMediaKit | 硬件资料库；上游流媒体引擎定制分支（仅发布门面，不改源码、不构建） |
 
-详细依赖规则见《空地协同系统总体架构设计》§2.1，算法六层与本五层的逐层对应见该文档第 2.1.1 节。
+详细依赖规则见《空地协同系统总体架构设计》第 2.1 节，算法六层与本五层的逐层对应见该文档第 2.1.1 节。
 
 ### 4.3 安全铁律
 
@@ -153,7 +153,7 @@
 
 **发布判据**（2026-12-28 口径修订，详见范围清单第一节）：十个正式仓库版本串与标签统一为 1.1.0（十仓统一版本对齐，各仓独立标签）；每项任务达到完成定义并通过四步门；夜间回归通过；真机项模拟先行，仿真读数为发版判据，真机复核登记为本体开机后的受监督窗口项，不阻塞发版；载荷标定不在本版发版判据内，带载钳制按声明等级发布；无人机链路以模拟席跑通为判据；商用规范化各仓整改分支合入且仓库门禁通过；发布说明、打标签清单与发布页按《版本发布流程手册》执行并读回一致。
 
-**主线一：数字孪生 3D**（落地计划 `docs/architecture/digital-twin-3d-landing-plan-v2.4.md`；契约 `od-asset.v1` 与 `video-frame-pose.v1` 均已冻结）
+**主线一：数字孪生 3D**（落地计划 `docs/architecture/digital-twin-3d-landing-plan.md`；契约 `od-asset.v1` 与 `video-frame-pose.v1` 均已冻结）
 
 | 阶段 | 内容 | 本版范围 | 任务与岗位 | 完成定义 | 前置 |
 |---|---|---|---|---|---|
@@ -328,7 +328,7 @@
 
 注：2029 至 2031 的人数目标为展望期读数，不属 18 个月承诺（见第 6.1 节）；2027 与 2028 的目标不变。
 
-详细组织见 `docs/agents/ai-agent-organization-design.md`。
+详细组织见 `docs/agents/ai-agent-organization-design.md` 第 2.6 节。
 
 **分组线与岗位线**：分组线是唯一的任务指挥线，按仓库归属分组（分组与指挥链见 `docs/team/team-plan.md` 第 3 节）；岗位线定标准、给时间、做评审，不派任务，岗位清单与当量只在 `docs/team/team-capability-matrix.md` 维护，个人阶段发展、考核口径与研究课题主责见 `docs/team/personal-development-plan.md`；两线在双周技术评审、季度映射表更新、阶段验收门三处交汇。
 
@@ -400,7 +400,7 @@
 | STG-0 验收证据 | `docs/acceptance/STG-0/` |
 | 组织与智能体 | `docs/agents/ai-agent-organization-design.md` |
 | 组织配置终版 | `docs/agents/ai-agent-organization-design.md`（§2.6） |
-| 数字孪生 3D 落地计划 | `docs/architecture/digital-twin-3d-landing-plan-v2.4.md` |
+| 数字孪生 3D 落地计划 | `docs/architecture/digital-twin-3d-landing-plan.md` |
 | 团队能力矩阵（需求驱动岗位清单：34 岗、需求当量 26.6–31.5（毛口径），以能力矩阵为准；另含单点风险表与缺口表；**岗位编号/岗位名称为唯一标识，不填姓名**） | `docs/team/team-capability-matrix.md` |
 | 团队总体计划 | `docs/team/team-plan.md` |
 | 岗位与个人发展计划 | `docs/team/personal-development-plan.md` |

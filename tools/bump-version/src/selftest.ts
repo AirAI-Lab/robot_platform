@@ -1,0 +1,382 @@
+/**
+ * 十仓一键升版脚本的自测。
+ *
+ * 覆盖十类场景：
+ * 1. 正例：多动作升版成功
+ * 2. 幂等：写入后重跑无计划变更
+ * 3. 禁触命中：报错不写
+ * 4. 旧值不匹配：报错不写
+ * 5. 干跑：有计划变更但不写文件
+ * 6. 门面自述文件的注释形态文首
+ * 7. 文首扫描：通配范围、门禁豁免、禁触与纳入目录
+ * 8. 变更日志新节标题模板
+ * 9. 锁文件：第三方依赖版本与根包同号时只改根包两处
+ * 10. 整行字面量替换：写入后重跑按已到目标版本跳过
+ */
+
+import * as fs from 'node:fs';
+import * as os from 'node:os';
+import * as path from 'node:path';
+import { runBump } from './runner.js';
+import type { BumpManifest } from './types.js';
+
+/** 创建临时目录 */
+function makeTmpDir(): string {
+  return fs.mkdtempSync(path.join(os.tmpdir(), 'bump-selftest-'));
+}
+
+/** 写入测试文件 */
+function writeFile(root: string, relPath: string, content: string): void {
+  const abs = path.join(root, relPath);
+  fs.mkdirSync(path.dirname(abs), { recursive: true });
+  fs.writeFileSync(abs, content, 'utf-8');
+}
+
+/** 读取测试文件 */
+function readFile(root: string, relPath: string): string {
+  return fs.readFileSync(path.join(root, relPath), 'utf-8');
+}
+
+/** 构建最小清单 */
+function buildManifest(): BumpManifest {
+  return {
+    schemaVersion: 1,
+    defaultFrom: '1.1.0',
+    defaultTo: '1.1.1',
+    date: '2026-12-29',
+    forbiddenPaths: ['docs/archive/**'],
+    repos: {
+      test: {
+        repoId: 'test',
+        description: '测试仓',
+        actions: [
+          { kind: 'version_file', file: 'VERSION' },
+          { kind: 'package_version', file: 'package.json' },
+          { kind: 'package_lock_root', file: 'package-lock.json' },
+          { kind: 'doc_header', file: 'README.md' },
+          {
+            kind: 'changelog_add_version',
+            file: 'CHANGELOG.md',
+            migrateUnreleased: true,
+          },
+        ],
+      },
+    },
+  };
+}
+
+/** 写入标准测试夹具 */
+function writeFixtures(root: string): void {
+  writeFile(root, 'VERSION', 'v1.1.0\n');
+  writeFile(root, 'package.json', JSON.stringify({ name: 'test-pkg', version: '1.1.0' }, null, 2) + '\n');
+  writeFile(root, 'package-lock.json', JSON.stringify({
+    name: 'test-pkg',
+    version: '1.1.0',
+    lockfileVersion: 3,
+    packages: {
+      '': { name: 'test-pkg', version: '1.1.0' },
+      'node_modules/lodash': { version: '4.17.21' },
+    },
+  }, null, 2) + '\n');
+  writeFile(root, 'README.md', '# 测试仓\n\n> 适用版本：1.1.0\n\n正文。\n');
+  writeFile(root, 'CHANGELOG.md', '# 变更日志\n\n## 未发布\n\n### 文档\n- 测试条目。\n\n## v1.1.0（2026-12-28）\n\n- 初始版本。\n');
+  writeFile(root, 'docs/archive/old.md', '# 归档\n');
+}
+
+/** 断言辅助 */
+let failures = 0;
+
+function assert(condition: boolean, message: string): void {
+  if (condition) {
+    process.stdout.write(`  通过：${message}\n`);
+  } else {
+    process.stderr.write(`  失败：${message}\n`);
+    failures++;
+  }
+}
+
+function main(): void {
+  process.stdout.write('自测开始\n');
+
+  // 1. 正例：多动作升版成功（写入模式）
+  {
+    const dir = makeTmpDir();
+    writeFixtures(dir);
+    const result = runBump({
+      mode: 'write',
+      repoRoot: dir,
+      repoIds: ['test'],
+      manifest: buildManifest(),
+    });
+    assert(result.issues.length === 0, '正例：无问题');
+    assert(result.planned.length === 5, `正例：5 条计划（实际 ${result.planned.length}）`);
+    assert(readFile(dir, 'VERSION').trim() === 'v1.1.1', '正例：VERSION 已改');
+    assert(readFile(dir, 'package.json').includes('"version": "1.1.1"'), '正例：package.json 已改');
+    assert(readFile(dir, 'package-lock.json').includes('"version": "1.1.1"'), '正例：锁文件已改');
+    assert(readFile(dir, 'README.md').includes('适用版本：1.1.1'), '正例：README 文首已改');
+    assert(readFile(dir, 'CHANGELOG.md').includes('## v1.1.1'), '正例：变更日志已有新节');
+    assert(readFile(dir, 'CHANGELOG.md').includes('## 未发布'), '正例：未发布节仍保留');
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  // 2. 幂等：写入后重跑无计划变更
+  {
+    const dir = makeTmpDir();
+    writeFixtures(dir);
+    runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest: buildManifest() });
+    const files = ['VERSION', 'package.json', 'package-lock.json', 'README.md', 'CHANGELOG.md'];
+    const hashBefore = files.map((f) => fs.readFileSync(path.join(dir, f))).join('|');
+    const result2 = runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest: buildManifest() });
+    assert(result2.planned.length === 0, `幂等：重跑无计划（实际 ${result2.planned.length}）`);
+    assert(result2.skipped.length === 5, `幂等：5 条跳过（实际 ${result2.skipped.length}）`);
+    const hashAfter = files.map((f) => fs.readFileSync(path.join(dir, f))).join('|');
+    assert(hashBefore === hashAfter, '幂等：内容哈希不变');
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  // 3. 禁触命中：报错不写
+  {
+    const dir = makeTmpDir();
+    writeFixtures(dir);
+    const manifest = buildManifest();
+    manifest.repos.test.actions.push({ kind: 'text_literal', file: 'docs/archive/old.md', oldText: '归档', newText: '改' });
+    const result = runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest });
+    const hasForbidden = result.issues.some((i) => i.file === 'docs/archive/old.md');
+    assert(hasForbidden, '禁触：命中报错');
+    assert(readFile(dir, 'docs/archive/old.md') === '# 归档\n', '禁触：文件未改');
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  // 4. 旧值不匹配：报错不写
+  {
+    const dir = makeTmpDir();
+    writeFixtures(dir);
+    writeFile(dir, 'VERSION', 'v9.9.9\n');
+    const result = runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest: buildManifest() });
+    const hasMismatch = result.issues.some(
+      (i) => i.file === 'VERSION' && i.message.includes('旧值不匹配'),
+    );
+    assert(hasMismatch, '不匹配：报错');
+    assert(readFile(dir, 'VERSION').trim() === 'v9.9.9', '不匹配：文件未改');
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  // 5. 干跑：有计划变更但不写文件
+  {
+    const dir = makeTmpDir();
+    writeFixtures(dir);
+    const contentBefore = readFile(dir, 'VERSION');
+    const result = runBump({ mode: 'dry-run', repoRoot: dir, repoIds: ['test'], manifest: buildManifest() });
+    assert(result.mode === 'dry-run', '干跑：模式正确');
+    assert(result.planned.length === 5, `干跑：有计划（实际 ${result.planned.length}）`);
+    assert(readFile(dir, 'VERSION') === contentBefore, '干跑：VERSION 未改');
+    assert(readFile(dir, 'package.json').includes('"version": "1.1.0"'), '干跑：package.json 未改');
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  // 6. 门面自述文件的注释形态文首：适用版本行在 HTML 注释内，同样替换并保持注释形态
+  {
+    const dir = makeTmpDir();
+    writeFile(dir, 'README.md', '# 测试仓\n\n<!-- 适用版本：1.1.0；更新日期：2026-12-29；状态：正式；维护：测试侧 -->\n\n正文。\n');
+    const manifest = buildManifest();
+    manifest.repos.test.actions = [{ kind: 'doc_header', file: 'README.md' }];
+    const result = runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest });
+    assert(result.issues.length === 0, '注释文首：无问题');
+    assert(result.planned.length === 1, `注释文首：1 条计划（实际 ${result.planned.length}）`);
+    const headerLine = readFile(dir, 'README.md').split('\n')[2];
+    assert(
+      headerLine === '<!-- 适用版本：1.1.1；更新日期：2026-12-29；状态：正式；维护：测试侧 -->',
+      `注释文首：注释行只改适用版本（实际 ${headerLine}）`,
+    );
+    const result2 = runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest });
+    assert(result2.planned.length === 0 && result2.skipped.length === 1, '注释文首：幂等重跑无计划');
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  // 7. 文首扫描：按门禁「适用版本」检查的同一口径识别活文档；豁免、禁触、已到版本与其它取值保持不动
+  {
+    const buildFixture = (dir: string): void => {
+      writeFile(dir, 'README.md', '# 测试仓\n\n<!-- 适用版本：1.1.0；更新日期：2026-12-29；状态：正式；维护：测试侧 -->\n\n正文。\n');
+      writeFile(dir, 'NOTICE.md', '# 声明\n\n> 适用版本：v1.1.0 | 更新日期：2026-12-29\n');
+      writeFile(dir, 'docs/guide.md', '# 指南\n\n> 适用版本：1.1.0 | 更新日期：2026-12-29\n');
+      writeFile(dir, 'docs/plan.yaml', '# 计划\n\ndocument_version: "1.1.0"\n');
+      writeFile(dir, 'docs/manual.md', '# 手册\n\n> 适用版本：随仓库演进 | 更新日期：2026-12-29\n');
+      writeFile(dir, 'docs/done.md', '# 已改\n\n> 适用版本：1.1.1 | 更新日期：2026-12-29\n');
+      writeFile(dir, 'docs/template.md', '# 模板\n\n> 适用版本：1.1.0 | 更新日期：2026-12-29\n');
+      writeFile(dir, 'docs/forbidden/keep.md', '# 禁触\n\n> 适用版本：1.1.0 | 更新日期：2026-12-29\n');
+      writeFile(dir, 'contracts/x.md', '# 契约说明\n\n> 适用版本：1.1.0\n');
+      writeFile(dir, 'docs/archive/old.md', '# 归档\n\n> 适用版本：1.1.0\n');
+      writeFile(dir, 'docs/release/v1.1.0-notes.md', '# 发布说明\n\n> 适用版本：1.1.0\n');
+      writeFile(dir, 'docs/v1.1.0-release-notes.md', '# 发布说明\n\n> 适用版本：1.1.0\n');
+      writeFile(dir, 'repo-gate.config.json', JSON.stringify({
+        docVersions: {
+          include: ['contracts/'],
+          allow: [{ path: 'docs/template.md', reason: '模板文首为示例写法' }],
+        },
+      }, null, 2) + '\n');
+    };
+    const manifest: BumpManifest = {
+      schemaVersion: 1,
+      defaultFrom: '1.1.0',
+      defaultTo: '1.1.1',
+      date: '2026-12-29',
+      forbiddenPaths: ['docs/forbidden/**'],
+      repos: { test: { repoId: 'test', description: '测试仓', actions: [{ kind: 'doc_header_scan' }] } },
+    };
+    const filesOf = (items: { file: string }[]): string[] => items.map((i) => i.file).sort();
+
+    // 7a. 干跑：列出改写与保持不动，文件不变
+    {
+      const dir = makeTmpDir();
+      buildFixture(dir);
+      const result = runBump({ mode: 'dry-run', repoRoot: dir, repoIds: ['test'], manifest });
+      assert(result.issues.length === 0, '文首扫描：无问题');
+      assert(
+        JSON.stringify(filesOf(result.planned)) === JSON.stringify(['NOTICE.md', 'README.md', 'contracts/x.md', 'docs/guide.md', 'docs/plan.yaml']),
+        `文首扫描：改写 5 份（实际 ${filesOf(result.planned).join('、')}）`,
+      );
+      assert(
+        JSON.stringify(filesOf(result.skipped)) === JSON.stringify(['docs/done.md', 'docs/forbidden/keep.md', 'docs/manual.md', 'docs/template.md']),
+        `文首扫描：保持不动 4 份（实际 ${filesOf(result.skipped).join('、')}）`,
+      );
+      const reasonOf = (file: string): string => result.skipped.find((s) => s.file === file)?.summary ?? '';
+      assert(reasonOf('docs/manual.md').includes('取值不是旧版本'), '文首扫描：「随仓库演进」保持不动');
+      assert(reasonOf('docs/done.md').includes('已到目标版本'), '文首扫描：已到目标版本保持不动');
+      assert(reasonOf('docs/template.md').includes('门禁登记豁免——模板文首为示例写法'), '文首扫描：门禁豁免带理由保持不动');
+      assert(reasonOf('docs/forbidden/keep.md').includes('禁触路径'), '文首扫描：禁触路径保持不动');
+      assert(readFile(dir, 'README.md').includes('适用版本：1.1.0'), '文首扫描：干跑不改文件');
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    // 7b. 写入：改写清单内的文件，保留注释形态与 v 写法；其余不动；重跑幂等
+    {
+      const dir = makeTmpDir();
+      buildFixture(dir);
+      const result = runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest });
+      assert(result.planned.length === 5 && result.issues.length === 0, '文首扫描：写入 5 条计划、无问题');
+      assert(
+        readFile(dir, 'README.md').split('\n')[2] === '<!-- 适用版本：1.1.1；更新日期：2026-12-29；状态：正式；维护：测试侧 -->',
+        '文首扫描：注释形态只改适用版本',
+      );
+      assert(readFile(dir, 'NOTICE.md').includes('适用版本：v1.1.1'), '文首扫描：保留 v 写法');
+      assert(readFile(dir, 'docs/guide.md').includes('适用版本：1.1.1'), '文首扫描：docs 下文档已改');
+      assert(readFile(dir, 'contracts/x.md').includes('适用版本：1.1.1'), '文首扫描：门禁纳入目录的文档已改');
+      assert(readFile(dir, 'docs/plan.yaml').includes('document_version: "1.1.1"'), '文首扫描：YAML 文首字段已改');
+      assert(readFile(dir, 'docs/template.md').includes('适用版本：1.1.0'), '文首扫描：豁免文件未改');
+      assert(readFile(dir, 'docs/forbidden/keep.md').includes('适用版本：1.1.0'), '文首扫描：禁触文件未改');
+      assert(readFile(dir, 'docs/archive/old.md').includes('适用版本：1.1.0'), '文首扫描：归档未改');
+      assert(readFile(dir, 'docs/release/v1.1.0-notes.md').includes('适用版本：1.1.0'), '文首扫描：发布材料未改');
+      assert(readFile(dir, 'docs/v1.1.0-release-notes.md').includes('适用版本：1.1.0'), '文首扫描：文件名带版本号的材料未改');
+      const result2 = runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest });
+      assert(result2.planned.length === 0 && result2.skipped.length === 9, `文首扫描：幂等重跑无计划（实际 ${result2.planned.length} 计划 / ${result2.skipped.length} 跳过）`);
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  // 8. 变更日志新节标题模板：按仓库登记的格式例外生成标题，无未发布节时插在首个版本节之前
+  {
+    const dir = makeTmpDir();
+    writeFile(dir, 'CHANGELOG.md', '# 变更记录\n\n## v1.1.0 - 2026-12-28\n\n- 版本落点。\n');
+    const manifest: BumpManifest = {
+      schemaVersion: 1,
+      defaultFrom: '1.1.0',
+      defaultTo: '1.1.1',
+      date: '2026-12-29',
+      repos: {
+        test: {
+          repoId: 'test',
+          description: '测试仓',
+          actions: [{ kind: 'changelog_add_version', file: 'CHANGELOG.md', heading: '## v{version} - {date}' }],
+        },
+      },
+    };
+    const result = runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest });
+    assert(result.planned.length === 1 && result.issues.length === 0, '标题模板：1 条计划');
+    assert(readFile(dir, 'CHANGELOG.md').includes('## v1.1.1 - 2026-12-29'), '标题模板：标题按模板生成');
+    assert(!readFile(dir, 'CHANGELOG.md').includes('（2026-12-29）'), '标题模板：不用缺省标题格式');
+    const result2 = runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest });
+    assert(result2.planned.length === 0 && result2.skipped.length === 1, '标题模板：幂等重跑无计划');
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  // 9. 锁文件：第三方依赖版本与根包同号时只改根包两处，重跑幂等且依赖版本不动
+  {
+    const dir = makeTmpDir();
+    const lockBefore = {
+      name: 'test-pkg',
+      version: '1.1.0',
+      lockfileVersion: 3,
+      packages: {
+        '': { name: 'test-pkg', version: '1.1.0' },
+        'node_modules/dep-a': { version: '1.1.0' },
+      },
+    };
+    writeFile(dir, 'package-lock.json', JSON.stringify(lockBefore, null, 2) + '\n');
+    const manifest: BumpManifest = {
+      schemaVersion: 1,
+      defaultFrom: '1.1.0',
+      defaultTo: '1.1.1',
+      date: '2026-12-29',
+      repos: {
+        test: {
+          repoId: 'test',
+          description: '测试仓',
+          actions: [{ kind: 'package_lock_root', file: 'package-lock.json' }],
+        },
+      },
+    };
+    const result = runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest });
+    const lock = JSON.parse(readFile(dir, 'package-lock.json')) as typeof lockBefore & {
+      packages: Record<string, { version: string }>;
+    };
+    assert(result.planned.length === 1 && result.issues.length === 0, '锁文件同号依赖：1 条计划');
+    assert(lock.version === '1.1.1' && lock.packages[''].version === '1.1.1', '锁文件同号依赖：根包两处已改');
+    assert(lock.packages['node_modules/dep-a'].version === '1.1.0', '锁文件同号依赖：依赖版本未动');
+    const result2 = runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest });
+    assert(
+      result2.planned.length === 0 && result2.skipped.length === 1 && result2.issues.length === 0,
+      `锁文件同号依赖：重跑按已到目标版本跳过（实际 ${result2.planned.length} 计划 / ${result2.skipped.length} 跳过 / ${result2.issues.length} 问题）`,
+    );
+    const lock2 = JSON.parse(readFile(dir, 'package-lock.json')) as typeof lock;
+    assert(lock2.packages['node_modules/dep-a'].version === '1.1.0', '锁文件同号依赖：重跑后依赖版本仍未动');
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  // 10. 整行字面量替换：写入后重跑按已到目标版本跳过，不报旧值不匹配
+  {
+    const dir = makeTmpDir();
+    const oldText = '> 当前版本：v1.1.0，以 Git 标签 v1.1.0 为准。';
+    const newText = '> 当前版本：v1.1.1，以 Git 标签 v1.1.1 为准。';
+    writeFile(dir, 'README.md', `# 说明\n\n${oldText}\n`);
+    const manifest: BumpManifest = {
+      schemaVersion: 1,
+      defaultFrom: '1.1.0',
+      defaultTo: '1.1.1',
+      date: '2026-12-29',
+      repos: {
+        test: {
+          repoId: 'test',
+          description: '测试仓',
+          actions: [{ kind: 'text_literal', file: 'README.md', oldText, newText }],
+        },
+      },
+    };
+    const result = runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest });
+    assert(result.planned.length === 1 && result.issues.length === 0, '字面量：1 条计划');
+    assert(readFile(dir, 'README.md').includes(newText), '字面量：已改写');
+    const result2 = runBump({ mode: 'write', repoRoot: dir, repoIds: ['test'], manifest });
+    assert(
+      result2.planned.length === 0 && result2.skipped.length === 1 && result2.issues.length === 0,
+      `字面量：重跑按已到目标版本跳过（实际 ${result2.planned.length} 计划 / ${result2.skipped.length} 跳过 / ${result2.issues.length} 问题）`,
+    );
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  if (failures > 0) {
+    process.stderr.write(`\n自测失败：${failures} 项\n`);
+    process.exit(1);
+  }
+  process.stdout.write('\n自测通过\n');
+}
+
+main();

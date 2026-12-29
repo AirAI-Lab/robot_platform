@@ -50,6 +50,20 @@ export interface InlineAllowConfig {
   maxPerFile?: number;
 }
 
+/** 适用版本的版本串来源：缺省读根目录 `package.json` 的 `version`，可配置其他文件。 */
+export interface VersionSourceConfig {
+  /** 来源类型：`json` 读文件内 JSON 字段（缺省）；`text` 与 `regex` 同实现，按正则取值。 */
+  kind?: "json" | "text" | "regex";
+  /** 来源文件路径（仓库根相对）。`json` 缺省 `package.json`；`text` 与 `regex` 必填。 */
+  path?: string;
+  /** `json` 的字段路径（点分，如 `version`）；缺省 `version`。 */
+  field?: string;
+  /** `text` 与 `regex` 的正则：取第一个捕获组，无捕获组时取整段匹配。 */
+  pattern?: string;
+  /** 所选 kind 用不到的配置键：解析时收集，在第十一项结果的说明里提示，不静默忽略。 */
+  unusedKeys?: string[];
+}
+
 export interface RepoGateConfig {
   repoType: RepoType;
   /** 仓库名（目录名或托管仓库名），README 首行核对用；缺省取根目录名。 */
@@ -136,6 +150,10 @@ export interface RepoGateConfig {
   docVersions?: {
     /** 缺省 advise：文首「适用版本」与仓库版本串不一致只列为建议；enforce：不一致即失败。 */
     mode?: "advise" | "enforce";
+    /** 把 `docs/` 外的文档目录纳入适用版本核对：路径前缀数组（目录写法带尾斜杠亦可），如 `["contracts/"]`；缺省不纳入。 */
+    include?: string[];
+    /** 版本串来源：缺省读根目录 `package.json` 的 `version`；配置后按来源读，读不到整项跳过并写明原因。 */
+    versionSource?: VersionSourceConfig;
     /** 模板等确需保留其他写法的文件：逐文件登记豁免并写明理由；临时项写 until。 */
     allow?: Exemption[];
   };
@@ -443,8 +461,55 @@ export function loadConfig(path: string | null, warnings: string[]): RepoGateCon
   const versions = expectSubsection(raw, "docVersions");
   if (versions) {
     const mode = expectEnum(versions, "mode", "docVersions", ["advise", "enforce"] as const);
-    cfg.docVersions = { ...(mode ? { mode } : {}), allow: expectExemptions(versions, "allow", "docVersions") };
-    warnUnknown(versions, ["mode", "allow"], "docVersions", warnings);
+    const include = expectStringArray(versions, "include", "docVersions");
+    let versionSource: VersionSourceConfig | undefined;
+    if (versions.versionSource !== undefined) {
+      const vs = versions.versionSource;
+      if (typeof vs !== "object" || vs === null || Array.isArray(vs)) {
+        throw new ConfigError("docVersions.versionSource 须为对象");
+      }
+      const record = vs as Record<string, unknown>;
+      const kind = expectEnum(record, "kind", "docVersions.versionSource", ["json", "text", "regex"] as const) ?? "json";
+      const rawPath = record.path;
+      if (rawPath !== undefined && (typeof rawPath !== "string" || !rawPath.trim())) {
+        throw new ConfigError("docVersions.versionSource.path 须为非空字符串");
+      }
+      const path = (rawPath as string | undefined)?.trim().replace(/\\/g, "/");
+      if (kind !== "json" && !path) {
+        throw new ConfigError(`docVersions.versionSource.kind 为 ${kind} 时 path 必填（来源文件路径）`);
+      }
+      let field: string | undefined;
+      let pattern: string | undefined;
+      if (kind === "json") {
+        const rawField = record.field;
+        if (rawField !== undefined && (typeof rawField !== "string" || !rawField.trim())) {
+          throw new ConfigError("docVersions.versionSource.field 须为非空字符串");
+        }
+        field = (rawField as string | undefined)?.trim() ?? "version";
+      } else {
+        const rawPattern = record.pattern;
+        if (typeof rawPattern !== "string" || !rawPattern.trim()) {
+          throw new ConfigError(`docVersions.versionSource.kind 为 ${kind} 时 pattern 必填（取版本串的正则）`);
+        }
+        try {
+          new RegExp(rawPattern);
+        } catch (error) {
+          throw new ConfigError(`docVersions.versionSource.pattern 不是合法正则：${(error as Error).message}`);
+        }
+        pattern = rawPattern;
+      }
+      const knownKeys = kind === "json" ? ["kind", "path", "field"] : ["kind", "path", "pattern"];
+      warnUnknown(record, knownKeys, "docVersions.versionSource", warnings);
+      const unusedKeys = Object.keys(record).filter((key) => !knownKeys.includes(key));
+      versionSource = { kind, path, field, pattern, ...(unusedKeys.length > 0 ? { unusedKeys } : {}) };
+    }
+    cfg.docVersions = {
+      ...(mode ? { mode } : {}),
+      ...(include ? { include } : {}),
+      ...(versionSource ? { versionSource } : {}),
+      allow: expectExemptions(versions, "allow", "docVersions"),
+    };
+    warnUnknown(versions, ["mode", "allow", "include", "versionSource"], "docVersions", warnings);
   }
 
   const known = new Set([
