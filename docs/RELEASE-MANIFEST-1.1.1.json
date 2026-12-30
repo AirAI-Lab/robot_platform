@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "34508615f3749e5a449d1d514bac8e0b22394366",
+  "source_commit": "734c21b04fabb1c58c217db6f9681c252a965b33",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 119819,
-      "sha256": "637daf0df166be1eb8a56d8798b2c5dbd78cd8c4c2c59b84520e532a1fa576bc"
+      "size": 122429,
+      "sha256": "a9dc30922d4be38c00c4c6d84a857ba2ce2a380eb907f3b17679ddda7e0109b5"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -209,8 +209,8 @@
       "sha256": "e0400f682d4337edec738520f0a39a41a5da2bbdb49d2f43c326ac17cd120433"
     },
     "docs/design/inference-event-track-fields.md": {
-      "size": 4572,
-      "sha256": "cd7649ff059d67d5fc76ef60582516366f3a36abffb6df375638bdf9a50f07ef"
+      "size": 9234,
+      "sha256": "8bbdbdfa307820788b5d9017e5aa227c69141393fc26eac4721b9dc6af728faf"
     },
     "docs/design/inspection-task-contract-gaps.md": {
       "size": 63821,
