@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "df39fa191b060e7ea9ed34950f36947c2b19e26d",
+  "source_commit": "eca4cdb79b6899774e70567c02229d1d2ab249db",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 150994,
-      "sha256": "c8c76a1a00773657c992f93efc3573b08594057b223317a156861aa8b3cc9257"
+      "size": 151880,
+      "sha256": "1fd6879eb8a7e2657ed93df8dd2d82230b0730af95d0b5bdb2cb27bab09d2fd6"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,8 +33,8 @@
       "sha256": "ae5375d25168c3ceff31e3f7f13196ba9b11063bdab6f419d921ff1927645523"
     },
     "docs/PLAN.md": {
-      "size": 53610,
-      "sha256": "638be3bb66d2b20e2d8285602718152ba4b73d4f57e73c61781ffcf8884c7db9"
+      "size": 54271,
+      "sha256": "a2f3826712870d48dea151b017a337dc037db0c55841c4d8af8335a857d418ed"
     },
     "docs/README.md": {
       "size": 16271,
@@ -233,8 +233,8 @@
       "sha256": "5dec68eae70fdc6310a01073b5897da9026477539fed3f6553d09781e0929ecb"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 58741,
-      "sha256": "93535446fc748abae41cda0227eedca90f327d5935215990f495a715b7499cf8"
+      "size": 60491,
+      "sha256": "552e498737afb6d6cca2b6e76abb5dd51d2c97a4740038d0451696e5f084ab1f"
     },
     "docs/design/protocol-contracts-merge-plan.md": {
       "size": 6580,
@@ -373,12 +373,12 @@
       "sha256": "073e74b363863dcf5c2e6d4b02db424f0ccdd20d03a3da79c36f24a96f091022"
     },
     "docs/release/guard-governance-batch1-cards.md": {
-      "size": 29932,
-      "sha256": "8dbd62656c6a298d482d8ab7193e5ceac9d4ffb7578fef68fc1639ebaf0ab843"
+      "size": 30663,
+      "sha256": "1ffedd3d17f0375920f1f2176427fe959056a572fc8366f83378518ccfc9f6ff"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 29853,
-      "sha256": "990ac24bb05015e10fc6a6b8f36469185d1f157baf01cb77c994751e3bde802c"
+      "size": 30343,
+      "sha256": "bb332625a72e5f4c3a6900ba17193d150e03387f3c5722290bea7b473ee4672d"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
