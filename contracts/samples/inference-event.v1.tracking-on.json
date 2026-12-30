@@ -31,20 +31,6 @@
         "track_age_frames": 4,
         "track_history_len": 3,
         "track_history": [[101, 460.0, 302.0], [102, 459.5, 302.0], [103, 459.0, 301.5]]
-      },
-      {
-        "class_name": "person",
-        "class_id": 0,
-        "confidence": 0.84,
-        "is_alert": false,
-        "plugin_owned": false,
-        "bbox": [530, 176, 101, 250],
-        "track_id": 9,
-        "track_state": "lost",
-        "track_age_frames": 12,
-        "track_history_len": 2,
-        "track_history": [[110, 580.0, 301.0], [111, 583.5, 300.5]],
-        "track_lost_reason": "out_of_frame"
       }
     ]
   }

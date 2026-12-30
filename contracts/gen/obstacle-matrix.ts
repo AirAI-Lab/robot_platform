@@ -264,6 +264,10 @@ const DATE_TIME_RE = /^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\
 /**
  * 最小结构校验：只实现契约用到的关键字（含 anyOf 与数组长度 minItems / maxItems）。返回问题描述（空数组为通过）。
  * 遇到会影响判定而未支持的关键字时报「校验器不支持」，不静默放行。
+ *
+ * 改动性质登记：补入 anyOf 与数组长度（minItems / maxItems）属「单调放宽」——此前带这些节点的实例
+ * 一律因「校验器不支持」被拒，现按约束判定，通过集合只增不减；受影响的既有节点仅任务命令契约的
+ * cross_carrier_confirmation.detection.bbox。
  */
 export function validateSchema(schema: Schema, instance: unknown, root: Schema, path = "$"): string[] {
   const issues: string[] = [];

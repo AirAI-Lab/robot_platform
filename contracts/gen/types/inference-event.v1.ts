@@ -116,11 +116,11 @@ export interface Payload {
     count_as_person?: boolean;
     suggest_threshold_tuning?: boolean;
     /**
-     * v1.3 加性：轨迹编号（通道内统一自增，跨模型不重号；匹配按模型隔离）。断流重连与热重载后从 1 重新编号。仅当轨迹开关开启且该检测项有轨迹视图时写入
+     * v1.3 加性：轨迹编号（通道内从 1 起编号、跨模型不重号；匹配按模型隔离）。源中断（超过停滞阈值）与重置后从 1 重新编号，短于阈值的短暂重连不重置；须与通道标识组合使用，不得单独作为全局标识。仅当轨迹开关开启且该检测项有轨迹视图时写入
      */
     track_id?: number;
     /**
-     * v1.3 加性：轨迹状态。active=在跟踪，lost=已丢失；载荷本版只出现 active，消费方须容忍未知枚举值
+     * v1.3 加性：轨迹状态。active=在跟踪，lost=已丢失；本版事件载荷只出现 active，不发布 lost 条目与 track_lost_reason；消费方须容忍后续新增枚举
      */
     track_state?: "active" | "lost";
     /**
@@ -128,15 +128,17 @@ export interface Payload {
      */
     track_age_frames?: number;
     /**
-     * v1.3 加性：当前保留的轨迹点数；消费方以 track_history 的实际长度为准
+     * v1.3 加性：当前保留的轨迹点数，等于 track_history 数组长度，且不超过 64；运行建议值为 10
      */
     track_history_len?: number;
     /**
-     * v1.3 加性：轨迹点列表，按时间升序，每项为 [frame_idx, x_center, y_center]。frame_idx 为通道内单调递增的帧序号，断流重连后重置；中心点为原图像素坐标（左上原点，x 向右、y 向下），与同一检测项的 bbox 同源同空间，不做边界截断。带计划的任务路径逐推理帧推进；无计划的本地模式按上报事件推进
+     * v1.3 加性：轨迹点列表，按时间升序，每项为 [frame_idx, x_center, y_center]。frame_idx 为通道内单调递增的帧序号；热重载与通道重建后重置，断流恢复后连续；中心点为原图像素坐标（左上原点，x 向右、y 向下），与同一检测项的 bbox 同源同空间，不做边界截断。带计划的任务路径逐推理帧推进；无计划的本地模式按上报事件推进。数组长度上限 64，运行建议值为 10
+     *
+     * @maxItems 64
      */
     track_history?: [number, number, number][];
     /**
-     * v1.3 加性：丢失原因，仅 track_state=lost 的条目携带；载荷本版不发布
+     * v1.3 加性：丢失原因，仅 track_state=lost 的条目携带；作为兼容性扩展保留，本版事件载荷不发布
      */
     track_lost_reason?: "out_of_frame" | "low_confidence" | "source_interrupted";
     [k: string]: unknown;
