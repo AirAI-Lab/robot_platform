@@ -67,4 +67,5 @@
 | 验收测试目录与证据规范 | `docs/ACCEPTANCE-TEST-CATALOG.md` | 正式验收门与工程测试目录 |
 | 工程规范第 4.6 节 | `docs/STANDARDS.md` | 复核报告的证据等级 |
 | 版本号与构建标识口径 | `docs/release/version-and-build-identity.md` | 版本节点与两次节点之间修复的界定 |
+| 持续集成与推送策略 | `docs/acceptance/ci-and-push-policy.md` | 暂停期口径、恢复日全量检查清单；第 4 节第 3 条的三处全量回归在其中两处的执行方式 |
 | 版本发布流程 | `docs/manuals/09-版本发布流程.md` | 发布门禁与发布步骤 |
