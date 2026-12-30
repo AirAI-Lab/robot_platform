@@ -1,7 +1,7 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "6fcabd1f32f98f0351680308301194344cb61b50",
+  "source_commit": "c4b3c2411ddfb5047fbd1fc84daaef616bb8324b",
   "description": "",
   "files": {
     "CHANGELOG.md": {
@@ -121,8 +121,8 @@
       "sha256": "e46ce10907dc73a5c4f9e5694b02714a8aacc29abe2634fcfcdb80f56758437d"
     },
     "docs/acceptance/runtime-guard-governance.md": {
-      "size": 29161,
-      "sha256": "0f7cfa54c388ada6ac522db1cf119d2b63667d974affe644d78acdb73302c84c"
+      "size": 29243,
+      "sha256": "730239fc9e779e32f1cc4921fbe2796000adb23c2417817f5e9699a1b8ff8a53"
     },
     "docs/acceptance/verification-tiers.md": {
       "size": 9367,
