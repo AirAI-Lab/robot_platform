@@ -120,7 +120,7 @@
 | `docs/ACCEPTANCE-TEST-CATALOG.md` | 校园技术验证阶段（STG-0）验收门与工程测试目录 | 1.1.1 |
 | `docs/acceptance/verification-tiers.md` | 分层增量验证策略：按改动影响面分四级选测与复核去重 | 1.1.1 |
 | `docs/acceptance/ci-and-push-policy.md` | 持续集成与推送策略：暂停期口径、恢复日（2027-01-05）十仓全量检查清单、分钟数优化清单 | 1.1.1 |
-| `docs/acceptance/runtime-guard-governance.md` | 运行时守护与看门狗治理规范（评审稿）：四类保留清单与各仓落点、新增守卫责任表、阈值集中、健康状态模型、五类守卫异味、降级清单、存量分批与门禁指标提案 | 1.1.1 |
+| `docs/acceptance/runtime-guard-governance.md` | 运行时守护与看门狗治理规范：四类保留清单与各仓落点、新增守卫责任表、阈值集中、健康状态模型、五类守卫异味、降级清单、存量分批与门禁指标提案 | 1.1.1 |
 | `docs/acceptance/STG-0/` | 校园技术验证阶段（STG-0）验收门 G0-01 至 G0-08 定义、状态与清单 | 校园技术验证阶段（STG-0） |
 | `docs/release/v1.0.3-release-notes.md` | v1.0.3 总发布说明 | v1.0.3 |
 | `docs/release/v1.0.3-tag-checklist.md` | v1.0.3 打标签清单与读数 | v1.0.3 |
