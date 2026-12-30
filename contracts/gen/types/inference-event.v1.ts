@@ -4,9 +4,9 @@
  */
 
 /**
- * edge_infer → 云端唯一推理事件入口（topic: edge/events/{device_id}，QoS 1+EDQ 断网队列）。v1.1 为加性放宽：event_id 第二段由固定 16 hex 放宽为 16—24 hex，对齐 EDQ 生成器 %08llx 的真实语义；已在线上验证兼容。v1.2 为加性事件侧帧锚点：可选 frame_ts_ms（事件帧解码到达墙钟=edge 侧解码点）——与已冻结 video-frame-pose.v1（载体侧 relay 解码点，2026-12-22 定稿）构成视频三维投影配对双件套；旧消费者忽略未知字段零影响。本 Schema 描述现网真实线格式（framework.cpp 事件构造实测）：外层信封 + payload 内层对象。云端消费方：spatial_platform EdgeEventListener（读 event_id/rule_key/ts_ms/idempotency_key/channel_id/payload）；事件消费落库后经 edge/events/{device_id}/ack 回执（详见 mqtt-topics.yaml）。
+ * edge_infer → 云端唯一推理事件入口（topic: edge/events/{device_id}，QoS 1+EDQ 断网队列）。v1.1 为加性放宽：event_id 第二段由固定 16 hex 放宽为 16—24 hex，对齐 EDQ 生成器 %08llx 的真实语义；已在线上验证兼容。v1.2 为加性事件侧帧锚点：可选 frame_ts_ms（事件帧解码到达墙钟=edge 侧解码点）——与已冻结 video-frame-pose.v1（载体侧 relay 解码点，2026-12-22 定稿）构成视频三维投影配对双件套；旧消费者忽略未知字段零影响。v1.3 为加性检测项轨迹键：`payload.detections[]` 新增可选的 track_id、track_state、track_age_frames、track_history_len、track_history、track_lost_reason（生产方轨迹开关缺省关闭，开启后仅对有轨迹视图的检测项写入；不进 required，旧消费者忽略未知键零影响；轨迹点只用于跟踪展示与回放评测，不作三维投影数据源）。本 Schema 描述现网真实线格式（framework.cpp 事件构造实测）：外层信封 + payload 内层对象。云端消费方：spatial_platform EdgeEventListener（读 event_id/rule_key/ts_ms/idempotency_key/channel_id/payload）；事件消费落库后经 edge/events/{device_id}/ack 回执（详见 mqtt-topics.yaml）。
  */
-export interface InferenceEventV12 {
+export interface InferenceEventV13 {
   /**
    * 事件 ID（EDQ 分配，ULID 风格：48bit 毫秒 + 80bit 随机；v1.1 放宽第二段为 16—24 hex，兼容 %08llx 承载 64 位 lo1 的实际输出）
    */
@@ -115,6 +115,32 @@ export interface Payload {
     association_status?: string;
     count_as_person?: boolean;
     suggest_threshold_tuning?: boolean;
+    /**
+     * v1.3 加性：轨迹编号（通道内从 1 起编号、跨模型不重号；匹配按模型隔离）。源中断（超过停滞阈值）与重置后从 1 重新编号，短于阈值的短暂重连不重置；须与通道标识组合使用，不得单独作为全局标识。仅当轨迹开关开启且该检测项有轨迹视图时写入
+     */
+    track_id?: number;
+    /**
+     * v1.3 加性：轨迹状态。active=在跟踪，lost=已丢失；本版事件载荷只出现 active，不发布 lost 条目与 track_lost_reason；消费方须容忍后续新增枚举
+     */
+    track_state?: "active" | "lost";
+    /**
+     * v1.3 加性：轨迹已跟踪帧数（首帧到当前帧的跨度加 1）；不写视为未知
+     */
+    track_age_frames?: number;
+    /**
+     * v1.3 加性：当前保留的轨迹点数，等于 track_history 数组长度，且不超过 64；运行建议值为 10
+     */
+    track_history_len?: number;
+    /**
+     * v1.3 加性：轨迹点列表，按时间升序，每项为 [frame_idx, x_center, y_center]。frame_idx 为通道内单调递增的帧序号；热重载与通道重建后重置，断流恢复后连续；中心点为原图像素坐标（左上原点，x 向右、y 向下），与同一检测项的 bbox 同源同空间，不做边界截断。带计划的任务路径逐推理帧推进；无计划的本地模式按上报事件推进。数组长度上限 64，运行建议值为 10
+     *
+     * @maxItems 64
+     */
+    track_history?: [number, number, number][];
+    /**
+     * v1.3 加性：丢失原因，仅 track_state=lost 的条目携带；作为兼容性扩展保留，本版事件载荷不发布
+     */
+    track_lost_reason?: "out_of_frame" | "low_confidence" | "source_interrupted";
     [k: string]: unknown;
   }[];
   /**

@@ -16,9 +16,11 @@
  * 6. 任务载荷退役过渡键登记核对（见 task-payload-keys.ts）：已退役的 `source_event_id`、`source_hints`
  *    不得再被 `task-command.v1.json` 的 `payload` 说明列为放行的过渡键、不得登记为结构属性，
  *    `payload` 不得改为封闭对象；`contracts/README.md`「过渡键登记」须保留退役登记行。
- * 7. 次级守卫：`git diff --exit-code -- contracts/gen/types`。
+ * 7. 推理事件检测项轨迹键核对（见 inference-event-tracking.ts）：`samples/` 下的推理事件样例对 `inference-event.v1.json`
+ *    做结构校验（开关开启态样例须通过，应拒绝样例须被拒），六个轨迹键须登记为可选且不进 required。
+ * 8. 次级守卫：`git diff --exit-code -- contracts/gen/types`。
  *
- * `--self-test`：只跑障碍事件矩阵与样例判定、退役过渡键登记核对的内存用例，不编译、不写文件。
+ * `--self-test`：只跑障碍事件矩阵与样例判定、退役过渡键登记核对、推理事件轨迹键的内存用例，不编译、不写文件。
  *
  * 检查模式不落盘的原因：此前两种模式都把编译结果写回输出目录，而 Windows 检出的
  * 文件是 CRLF 行尾、索引里是 LF，改写后内容不变但文件字节变化，`git status` 会报出
@@ -32,6 +34,7 @@ import { fileURLToPath } from "node:url";
 import { compile } from "json-schema-to-typescript";
 import { checkObstacleMatrix, selfTestObstacleMatrix } from "./obstacle-matrix.ts";
 import { checkTaskPayloadKeys, selfTestTaskPayloadKeys } from "./task-payload-keys.ts";
+import { checkInferenceEventTracking, selfTestInferenceEventTracking } from "./inference-event-tracking.ts";
 
 type JsonSchema = {
   title?: string;
@@ -298,6 +301,14 @@ async function main(): Promise<void> {
       `task payload keys self-test: ${keys.failures.length === 0 ? "PASS" : "FAIL"} (${keys.total} cases, ${keys.failures.length} failed)`,
     );
     if (keys.failures.length > 0) process.exitCode = 1;
+    const tracking = await selfTestInferenceEventTracking();
+    for (const failure of tracking.failures) {
+      console.error(`  - ${failure}`);
+    }
+    console.log(
+      `inference-event tracking self-test: ${tracking.failures.length === 0 ? "PASS" : "FAIL"} (${tracking.total} cases, ${tracking.failures.length} failed)`,
+    );
+    if (tracking.failures.length > 0) process.exitCode = 1;
     return;
   }
 
@@ -335,6 +346,7 @@ async function main(): Promise<void> {
   const topicTable = await checkTopicTable();
   const obstacle = await checkObstacleMatrix();
   const taskPayloadKeys = await checkTaskPayloadKeys();
+  const tracking = await checkInferenceEventTracking(schemas.get("inference-event.v1.json"));
 
   if (writeOnly) {
     await mkdir(outputDir, { recursive: true });
@@ -343,7 +355,7 @@ async function main(): Promise<void> {
       await writeFile(outputPath, toEol(ts, await diskEol(outputPath)), "utf8");
       console.log(`generated ${outputPath}`);
     }
-    if (crossIssues.length > 0 || topicTable.issues.length > 0 || obstacle.issues.length > 0 || taskPayloadKeys.issues.length > 0) {
+    if (crossIssues.length > 0 || topicTable.issues.length > 0 || obstacle.issues.length > 0 || taskPayloadKeys.issues.length > 0 || tracking.issues.length > 0) {
       console.error(`cross-schema check: ${crossIssues.length > 0 ? "FAIL" : "PASS"}`);
       for (const issue of crossIssues) {
         console.error(`  - ${issue}`);
@@ -360,18 +372,23 @@ async function main(): Promise<void> {
       for (const issue of taskPayloadKeys.issues) {
         console.error(`  - ${issue}`);
       }
+      console.error(`inference-event tracking check: ${tracking.issues.length > 0 ? "FAIL" : "PASS"}`);
+      for (const issue of tracking.issues) {
+        console.error(`  - ${issue}`);
+      }
       process.exitCode = 1;
       return;
     }
     console.log("cross-schema check: PASS");
     console.log(`topic-table check: PASS (${topicTable.count} categories, ${topicTable.entries} entries)`);
     console.log(obstacle.summary);
+    console.log(tracking.summary);
     console.log("contracts/gen/types regenerated; inspect git diff before commit.");
     return;
   }
 
   // 检查模式：只比对，不写文件。
-  const issues: string[] = [...crossIssues, ...topicTable.issues, ...obstacle.issues, ...taskPayloadKeys.issues];
+  const issues: string[] = [...crossIssues, ...topicTable.issues, ...obstacle.issues, ...taskPayloadKeys.issues, ...tracking.issues];
   const onDisk = (await readdir(outputDir)).filter(name => name.endsWith(".ts")).sort();
   for (const [name, ts] of generated) {
     const outputPath = join(outputDir, name);
@@ -409,7 +426,7 @@ async function main(): Promise<void> {
       stdio: "inherit",
     });
     console.log(
-      `contract drift check: PASS (${generated.size} files compared, cross-schema PASS, topic table PASS: ${topicTable.count} categories / ${topicTable.entries} entries, ${obstacle.summary}, task payload keys PASS)`,
+      `contract drift check: PASS (${generated.size} files compared, cross-schema PASS, topic table PASS: ${topicTable.count} categories / ${topicTable.entries} entries, ${obstacle.summary}, task payload keys PASS, ${tracking.summary})`,
     );
   } catch {
     console.error("contract drift check: FAIL");

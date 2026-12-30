@@ -1,0 +1,37 @@
+{
+  "event_id": "evt_018fd5a1b2c03_9f3e2d1c0b9a8f72",
+  "idempotency_key": "helmet_detect:ch-001:no_helmet:1767100000",
+  "rule_key": "density:person",
+  "ts_ms": 1767100000123,
+  "enqueue_ts_ms": 1767100000200,
+  "device_id": "jetson_orin_001",
+  "channel_id": "ch-001",
+  "plugin_name": "helmet_detect",
+  "attempt_count": 0,
+  "frame_ts_ms": 1767100000100,
+  "payload": {
+    "device_id": "jetson_orin_001",
+    "model_id": "helmet_detect",
+    "model_version": "1.1.1 · aa0eecde2b55",
+    "inference_time_ms": 18.5,
+    "frame_count": 1080,
+    "frame_width": 1280,
+    "frame_height": 720,
+    "timestamp": "2026-12-30T21:00:00",
+    "detections": [
+      {
+        "class_name": "person",
+        "class_id": 0,
+        "confidence": 0.91,
+        "is_alert": false,
+        "plugin_owned": false,
+        "bbox": [412, 180, 96, 244],
+        "track_id": 7,
+        "track_state": "active",
+        "track_age_frames": 4,
+        "track_history_len": 3,
+        "track_history": [[101, 460.0, 302.0], [102, 459.5, 302.0], [103, 459.0, 301.5]]
+      }
+    ]
+  }
+}
