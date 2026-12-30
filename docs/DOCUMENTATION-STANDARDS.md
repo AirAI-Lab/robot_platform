@@ -525,7 +525,7 @@
 | L2 | `acceptance/verification-tiers.md` | 分支按改动影响面分层验证与复核去重 | 不降低正式验收门与发布门禁 |
 | L2 | `release/version-and-build-identity.md` | 唯一产品版本号、发布后修复的登记方式与构建标识 | 不改变发布流程与发布门禁 |
 | L2 | `acceptance/ci-and-push-policy.md` | 持续集成暂停期口径、恢复日全量检查清单与推送策略 | 不改变各仓工作流文件与分支保护设置 |
-| L2 | `acceptance/runtime-guard-governance.md`（评审稿，评审确认转正式后生效） | 运行时守护与看门狗的治理口径、新增守卫责任表、阈值集中要求与门禁指标提案 | 不改变各仓代码与单元文件；门禁指标只提案 |
+| L2 | `acceptance/runtime-guard-governance.md`（正式） | 运行时守护与看门狗的治理口径、新增守卫责任表、阈值集中要求与门禁指标提案 | 不改变各仓代码与单元文件；门禁指标只提案 |
 | L3 | 岗位指南、外部评估指南 | 任务执行和沟通模板 | 不成为战略或指标的权威来源 |
 | L3 | `docs/adr/` | 对具体架构决策的记录 | ADR不得绕过PLAN和事实源审批 |
 
