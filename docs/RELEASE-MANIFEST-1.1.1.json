@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "5bf81c2c9b2b496b340bb46a3b6904d1b5d9cff1",
+  "source_commit": "80157b55b8fe66e50217be6f963b878019e0f6e2",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 154827,
-      "sha256": "c221cfe03a691fa4379e99e5305fdc90c05dd2d7a56ce08744053c147580e83f"
+      "size": 155577,
+      "sha256": "f02ec3a3f5168e6f0cc42e3b2a00b9f05b7b2276e702329815d7ff347615153f"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -29,12 +29,12 @@
       "sha256": "4a54834ae09593bd0b37de91d29d88c11ab4a4bd3ac402a4bab3b6008e78ada4"
     },
     "docs/DOCUMENTATION-STANDARDS.md": {
-      "size": 95878,
-      "sha256": "ae5375d25168c3ceff31e3f7f13196ba9b11063bdab6f419d921ff1927645523"
+      "size": 95928,
+      "sha256": "020d8ac23775ab6853ce71571abfa7df6df8ec4def3bd52ed05bcdab40d8d6a4"
     },
     "docs/PLAN.md": {
-      "size": 54990,
-      "sha256": "9050f1032fd4ca0f19c8f475d560b7a649c1558156f5427b4efccfb43a840bf2"
+      "size": 55184,
+      "sha256": "76c62e55d62c3ec93bca3beece8962cbb29a7359be904da605f5f0c3f3635534"
     },
     "docs/README.md": {
       "size": 16271,
@@ -377,8 +377,8 @@
       "sha256": "de807af28e0dd98de844958e8181a2c3fae7102a57eb594935b14c58d8a61d75"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 33227,
-      "sha256": "63f7429bfb2b69c38ea37d2a3b0e272ea8c918cf1e86b779c65d5c5cb02ac0f3"
+      "size": 33286,
+      "sha256": "6bab58308bec5ef73e684fdaae049447bc3700a71a09e731d6ad3d38cf964abb"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
@@ -417,8 +417,8 @@
       "sha256": "4df44464fd80254a47667f351866ef708beb279f57d9a3b4b5c491feabcc36e8"
     },
     "docs/team/newcomer-onboarding.md": {
-      "size": 22692,
-      "sha256": "a4c2a7c529baea6d101a5fe4d1da92d0eefb040f32f33d97d2efc09937489564"
+      "size": 22876,
+      "sha256": "f432f644b2ac676cffbe0778a7e3506ad8b140025f3ced617059ba4765281a2f"
     },
     "docs/team/perception-group-plan.md": {
       "size": 14083,
