@@ -1,7 +1,7 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "c50498423db3e405a24ed484e794b61a62863025",
+  "source_commit": "0287209fb1271c4f9c9e7bd23f85def870ee74d3",
   "description": "",
   "files": {
     "CHANGELOG.md": {
@@ -225,8 +225,8 @@
       "sha256": "5dec68eae70fdc6310a01073b5897da9026477539fed3f6553d09781e0929ecb"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 48586,
-      "sha256": "49b3b4c1ccf4d2c2e3d8f51752f5e777c5ab19919e80e45629ea7fa1c373a57e"
+      "size": 48589,
+      "sha256": "516dbdad69a00a9dc686155c7d67185f1e5f560b8b727815b1de7291f07f875c"
     },
     "docs/design/protocol-contracts-merge-plan.md": {
       "size": 6580,
