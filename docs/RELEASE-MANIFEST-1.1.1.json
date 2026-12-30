@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "fab8cd3081d777f9be9df15922b6b12ea57fe539",
+  "source_commit": "8f4863bff6c7bede10bee520974bd5f293799f2b",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 129007,
-      "sha256": "ba3e1ffb221753fa0b2ecfa044f6960b9ff73e239555fdb297db1a3928e93569"
+      "size": 129263,
+      "sha256": "078c564cbacf2f705ea50e58de29dec369c6ad077d0ff96ab489b77beecba091"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -49,8 +49,8 @@
       "sha256": "ef187afbc96cecb500ce6bf83432cdf7aea6f2e0af62ba9e427796dae424bc34"
     },
     "docs/TEXT-AND-PATH-CONVENTIONS.md": {
-      "size": 16273,
-      "sha256": "5863d1a12ad5841842be511d1927db0833e0859d13d3882b58fe1da6d8d2b67a"
+      "size": 17248,
+      "sha256": "bee97ecfe62954bd1be6ef390991c884cf166cdd0449fab1dfa1b9a3ed8e65d0"
     },
     "docs/acceptance/STG-0/G0-01-object-registry-plan.md": {
       "size": 4235,
@@ -401,8 +401,8 @@
       "sha256": "57547f813207ba966fde48736f64039505fbc7cd4a24f97a7bde593319f19a79"
     },
     "docs/team/newcomer-onboarding.md": {
-      "size": 20815,
-      "sha256": "acc9dbe8c5ad956d89a7fe5e5b8cf55cc06e2425f75f34fc69954e802ab769aa"
+      "size": 21613,
+      "sha256": "c05703a2c0fbf135e9f2448851cd037c5078de5f56171af10899bc31e3e9d769"
     },
     "docs/team/perception-group-plan.md": {
       "size": 14083,
