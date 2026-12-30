@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "55d1675378cd9f111a500fe6fd6efb60f89f7edc",
+  "source_commit": "86e8bae04b5a148f46374dae09d39acd23700ae1",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 98312,
-      "sha256": "917eebfad96221e2e64a4e8351175355a029e30851390cfeb208e3dd7c6f6395"
+      "size": 98148,
+      "sha256": "55e9db3c63a38aead9ef0b482ac8b1d55dcb73d350b00f324495d63c2959986b"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -65,8 +65,12 @@
       "sha256": "2fac211308952d5bfdbfbb78635618ccf43764030b6ac091464293c34926d443"
     },
     "docs/acceptance/STG-0/G0-03-detection-accuracy.md": {
-      "size": 2045,
-      "sha256": "7f738184b15bdcb1f48702acb59d98c5a8d35158019f1cb88341bfebb785f3c8"
+      "size": 2215,
+      "sha256": "74a9eecf3447060e3425268d005d77d2c7b2c0ebca6f43cae6fa7456422e9877"
+    },
+    "docs/acceptance/STG-0/G0-03-truth-review-guide.md": {
+      "size": 6473,
+      "sha256": "76c05e03cbf0423e092b39d75770dee83962ce4f61a2962bd6f455254e7f42ca"
     },
     "docs/acceptance/STG-0/G0-04-fixed-camera-projection.md": {
       "size": 1165,
@@ -97,8 +101,8 @@
       "sha256": "a1f28367a29adc40557f25ef6a1f43bcbe7d61a193c89c6ad9934fe5ad103f10"
     },
     "docs/acceptance/STG-0/manifest.md": {
-      "size": 2790,
-      "sha256": "8830db783261a27c1f4a92eb181c62d17f158ef0807ee4afd2cc919110e0d75c"
+      "size": 2878,
+      "sha256": "5dfb1a927bcd94d10ca775cc807ea98ad42cbf9e1f035a7b320becb7025ca8a0"
     },
     "docs/acceptance/ci-and-push-policy.md": {
       "size": 7216,
