@@ -53,7 +53,7 @@ gh release create v1.0.0 --repo AirAI-Lab/spatial_platform \
 
 ## 五、标签移动版·Release 重建口径（2026-12-22 发布收口批新增）
 
-**用户裁决**：统一仍用 1.0.0；**标签移动与 Release 重建在站点服务器部署验证通过后执行**（核对/命令/回退见 `docs/release/v1.0.0-tag-move-checklist.md`）。
+**用户裁决**：统一仍用 1.0.0；**标签移动与 Release 重建在站点服务器部署验证通过后执行**（核对/命令/回退见 `docs/archive/v1.0.0-tag-move-checklist.md`）。
 
 - **需重建五仓**（tag 移动+Release 删建）：spatial_platform / edge_infer / robotdog_runtime / uav_runtime / robot_platform（最后）——文案已按各自主干新 HEAD 重写（本目录对应文件，含发布后当日批次内容与新回滚点=旧 tag 指向）。
 - **不重建五仓**（tag 与内容无变化，Release 保持不动）：robotdog-inspection / edge_agent / carrier-core / edge_hw / ZLMediaKit。

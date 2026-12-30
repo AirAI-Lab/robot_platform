@@ -55,7 +55,7 @@
 | `docs/STANDARDS.md` | 工程规范：协议、目录、发布门禁、安全与禁止事项 | 1.1.1 |
 | `docs/TERMINOLOGY-AND-NAMING.md` | 术语与命名规范（正式名称表、分支命名） | 1.1.1 |
 | `docs/DOCUMENTATION-STANDARDS.md` | 文档规范（结构、元数据、变更日志、索引） | 1.1.1 |
-| `docs/DOCUMENT-CONTROL.md` | 文件权威关系、版本控制与归档规则 | 1.1.1 |
+| `docs/DOCUMENTATION-STANDARDS.md` 第 13 节 | 文件权威关系、版本控制与归档规则（承接原《文档控制与变更管理规范》） | 1.1.1 |
 | `docs/ci-action-versions.md` | 持续集成动作版本基线 | 1.1.1 |
 | `docs/compatibility-matrix.md` | 兼容矩阵 | 1.1.1 |
 | `docs/manuals/版本基线-统一口径.md` | 运行时与依赖基线统一口径 | 1.1.1 |
@@ -81,8 +81,7 @@
 | `docs/team/perception-group-plan.md` | 感知组计划 | 1.1.1 |
 | `docs/team/governance-group-plan.md` | 治理组计划 | 1.1.1 |
 | `docs/team/personal-development-plan.md` | 岗位与个人发展计划：双线模型、四阶段框架、成长卡与命题卡模板、软硬交接表（填写件不入仓） | 1.1.1 |
-| `docs/team/algorithm-post-stage-tables.md` | 算法岗四岗阶段全表（附表） | 1.1.1 |
-| `docs/team/software-hardware-post-stage-tables.md` | 软件岗与硬件岗阶段全表（附表） | 1.1.1 |
+| `docs/team/software-hardware-post-stage-tables.md` | 软件岗、硬件岗与算法岗阶段全表（附表） | 1.1.1 |
 | `docs/team/newcomer-onboarding.md` | 新成员上手指南：第一天、第一周、第一月，文档地图、环境与权限、任务流转、完成定义、各组上手任务与第 1 月验收 | 1.1.1 |
 | `docs/team/role-methods/perception-role-methods.md` | 感知组岗位详细方法（感知-01～04），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.1 |
 | `docs/team/role-methods/carrier-role-methods.md` | 载体组岗位详细方法（载体-01～05），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.1 |
@@ -97,7 +96,7 @@
 | `docs/agents/ai-agent-organization-design.md` | 研发协作智能体的职责、权限与治理 | 1.1.1 |
 | `docs/agents/role-document-agent-usage-guide.md` | 各岗位必读文件与智能体使用指南 | 1.1.1 |
 | `docs/release/v1.1.0-scope.md` | v1.1.0 版本范围清单（已发布版本的范围依据） | v1.1.0 |
-| `docs/release/v1.1.0-version-node-steps.md` | v1.1.0 版本节点的中枢侧步骤（已执行；执行记录见打标签清单第十节） | v1.1.0 |
+| `docs/archive/v1.1.0-version-node-steps.md` | v1.1.0 版本节点的中枢侧步骤（已执行；执行记录见打标签清单第十节） | v1.1.0 |
 
 ## 6. 决策
 
@@ -107,11 +106,12 @@
 | `docs/architecture/空地协同系统总体架构设计.md` | 全系统唯一总体架构基线 | 1.1.1 |
 | `docs/architecture/产品理解与资产基线.md` | 各仓能力与资产基线 | 1.1.1 |
 | `docs/architecture/digital-twin-3d-landing-plan.md` | 数字孪生三维落地计划 | 1.1.1 |
-| `docs/architecture/navigation-framework-evaluation-20261220.md` | 导航框架评估 | 2026-12 |
-| `docs/architecture/ros2-zero-copy-evaluation-20261220.md` | ROS 2 零拷贝评估 | 2026-12 |
-| `docs/design/` | 设计说明：巡检任务与命令回路的契约差距、载荷收紧、视频投影核对、帧位姿契约、回调转发架构、命令回路集成对齐、文档骨架迁移、遗留技术问题复核表 | 1.1.1 |
+| `docs/archive/navigation-framework-evaluation-20261220.md` | 导航框架评估 | 2026-12 |
+| `docs/archive/ros2-zero-copy-evaluation-20261220.md` | ROS 2 零拷贝评估 | 2026-12 |
+| `docs/design/` | 设计说明：巡检任务与命令回路的契约差距、载荷收紧、视频投影核对、帧位姿契约、回调转发架构、遗留技术问题复核表、协议目录与契约中枢合并方案 | 1.1.1 |
 | `docs/evaluation/external-evaluation-guide.md` | 外部评估任务说明 | 1.1.1 |
 
+| `docs/archive/` | 归档件：已完成使命的一次性执行件与历史评估件（清单见归档 README），历史发布材料仍留在 `docs/release/` 原位 | — |
 ## 7. 证据
 
 | 文档 | 一句话 | 适用版本 |
@@ -126,10 +126,10 @@
 | `docs/release/github-release/v1.0.3/` | v1.0.3 发布页文案副本（十仓） | v1.0.3 |
 | `docs/release/github-release/v1.0.0/`、`docs/release/github-release/v1.0.1/`、`docs/release/github-release/v1.0.2/` | v1.0.0 至 v1.0.2 发布页文案副本 | 已发布 |
 | `docs/release/v1.0.0-release-notes.md`、`docs/release/v1.0.1-release-notes.md`、`docs/release/v1.0.2-release-notes.md` | v1.0.0 至 v1.0.2 发布说明 | 已发布 |
-| `docs/release/v1.0.0-tag-move-checklist.md`、`docs/release/v1.0.2-tag-checklist.md` | v1.0.0 标签移动与 v1.0.2 打标签清单 | 已发布 |
+| `docs/archive/v1.0.0-tag-move-checklist.md`、`docs/release/v1.0.2-tag-checklist.md` | v1.0.0 标签移动与 v1.0.2 打标签清单 | 已发布 |
 | `docs/release/release-notes-template.md`、`docs/release/release-acceptance-record-template.md` | 发布说明模板与验收记录模板 | 1.1.1 |
 | `docs/release/version-and-build-identity.md` | 版本号与构建标识口径：唯一产品版本号、发布后修复的登记方式、构建标识与功能卡落点 | 1.1.1 |
-| `docs/release/naming-final-v1.md` | 命名终审记录 | v1 |
+| `docs/archive/naming-final-v1.md` | 命名终审记录 | v1 |
 | `docs/release/zlm-fork-statement.md` | 流媒体引擎定制分支说明文案 | 1.1.1 |
 | docs/release/v1.1.0-release-notes.md | v1.1.0 总发布说明（已执行） | v1.1.0 |
 | docs/release/v1.1.1-release-notes.md | v1.1.1 总发布说明 | v1.1.1 |
@@ -139,7 +139,7 @@
 | docs/release/github-release/v1.1.0/ | v1.1.0 发布页文案（目录说明与十仓正文） | v1.1.0 |
 | docs/release/github-release/v1.1.1/ | v1.1.1 发布页文案（目录说明与十仓正文） | v1.1.1 |
 | `docs/release/exemption-review.md` | 整目录豁免复核清单（读数已列；收窄由各仓归属方执行） | v1.1.0 |
-| docs/RELEASE-MANIFEST-1.1.0.json | 1.1.0 版本清单（活文档文件集，按产品版本生成与核对） | 1.1.0 |
+| docs/archive/RELEASE-MANIFEST-1.1.0.json | 1.1.0 版本清单（已归档，按产品版本生成与核对） | 1.1.0 |
 | docs/RELEASE-MANIFEST-1.1.1.json | 1.1.1 版本清单（活文档文件集，按产品版本生成与核对） | 1.1.1 |
 | `qa/stability/` | 稳定性测试矩阵、基线与验收记录模板 | 1.1.1 |
 | `release/acceptance-record-template.md` | 验收记录模板 | 1.1.1 |

@@ -45,7 +45,7 @@
 | 治理-01 | `contracts/README.md`；`docs/adr/`；`docs/STANDARDS.md`；`docs/architecture/空地协同系统总体架构设计.md` | 架构-Architect | 契约合并；架构决策签署 |
 | 治理-02 | `docs/ACCEPTANCE-TEST-CATALOG.md`；`docs/acceptance/` | 审计-Auditor | 验收结论签字；发布放行复核 |
 | 治理-03 | `docs/manuals/09-版本发布流程.md`；`docs/release/` 下的打标签清单与发布说明；`docs/security/credential-baseline.md` | 运维-Ops | 打标签；建发布页；生产变更 |
-| 治理-04 | `docs/STANDARDS.md` 的文档章节；`docs/DOCUMENT-CONTROL.md`；内部归档仓的归档说明 | 文档-Docs | 正式文档的发布签字 |
+| 治理-04 | `docs/STANDARDS.md` 的文档章节；《文档规范》第 13 节；内部归档仓的归档说明 | 文档-Docs | 正式文档的发布签字 |
 | 治理-05 | `docs/team/governance-group-plan.md` 第 5.3 节（研究课题）；`docs/team/team-plan.md` 第 7 节；`docs/architecture/空地协同系统总体架构设计.md` 的算法层章节；`docs/team/team-capability-matrix.md` 第 6 节 | 架构-Architect | 课题卡评审与阶段门结论确认（规划原型不进产品，不签产品发布） |
 | 产品-01 | `docs/PLAN.md`；`docs/release/v1.1.0-scope.md`；决策台账（不随本仓公开） | 产品-Product | 需求裁决；交付承诺 |
 | 产品-02 | `docs/PLAN.md`；`docs/architecture/digital-twin-3d-landing-plan.md` | 体验-UX | 设计规范签署 |
@@ -60,10 +60,10 @@
 
 | 角色 | 必读文件 | 常用固定角色 | 人类不可委托职责 |
 |---|---|---|---|
-| 项目负责人 | `docs/PLAN.md` 全文；`docs/DOCUMENT-CONTROL.md`；财务模型（不随本仓公开） | 产品-Product、架构-Architect | 战略、融资、合同、报价、客户承诺；合并主干与阶段放行 |
+| 项目负责人 | `docs/PLAN.md` 全文；《文档规范》第 13 节；财务模型（不随本仓公开） | 产品-Product、架构-Architect | 战略、融资、合同、报价、客户承诺；合并主干与阶段放行 |
 | 技术负责人 | `docs/architecture/空地协同系统总体架构设计.md`；`docs/adr/`；`contracts/README.md` | 架构-Architect、审计-Auditor | 架构终审；安全审批；技术路线 |
 | 财务 | 财务模型（不随本仓公开） | — | 付款；税务；融资；现金管理 |
-| 项目协调 | `docs/DOCUMENT-CONTROL.md`；`docs/team/team-plan.md` | 文档-Docs、审计-Auditor | 优先级；资源冲突仲裁；任务关闭 |
+| 项目协调 | 《文档规范》第 13 节；`docs/team/team-plan.md` | 文档-Docs、审计-Auditor | 优先级；资源冲突仲裁；任务关闭 |
 
 ## 4. 一项任务的标准流程
 

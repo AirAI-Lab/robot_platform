@@ -29,7 +29,7 @@
 9. `docs/agents/ai-agent-organization-design.md`
 10. `docs/agents/role-document-agent-usage-guide.md`
 11. `docs/ACCEPTANCE-TEST-CATALOG.md`
-12. `docs/DOCUMENT-CONTROL.md`
+12. 《文档规范》第 13 节（文档控制与变更管理）
 13. `docs/adr/ADR-002-safety-boundary.md`
 14. `docs/adr/ADR-003-hardware-platform.md`
 15. `contracts/README.md`

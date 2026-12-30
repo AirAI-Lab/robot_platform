@@ -18,7 +18,7 @@
       "description": "无人系统契约中枢",
       "forbiddenPaths": [
         "docs/adr/ADR-000-template.md",
-        "docs/RELEASE-MANIFEST-1.1.0.json"
+        "docs/archive/RELEASE-MANIFEST-1.1.0.json"
       ],
       "actions": [
         { "kind": "package_version", "file": "package.json" },

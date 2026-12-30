@@ -6,11 +6,22 @@
 > 状态：正式
 > 维护：平台组（各岗位核对本岗方法与读数；框架与八节模板由治理组维护）
 
+## 目录
+
+- [口径说明](#口径说明)
+- [平台-01 Java 后端](#平台-01-java-后端)
+- [平台-02 Vue/MapLibre 前端](#平台-02-vuemaplibre-前端)
+- [平台-03 Cesium 3D](#平台-03-cesium-3d)
+- [平台-04 三维资产/AIGC 管线](#平台-04-三维资产aigc-管线)
+- [平台-05 GIS/测绘](#平台-05-gis测绘)
+- [平台-06 视频链路/ZLM](#平台-06-视频链路zlm)
+- [平台-07 edge_agent 开发](#平台-07-edge_agent-开发)
+
 ## 口径说明
 
 - 岗位编号、名称、投入当量与专职层级以 `docs/team/team-capability-matrix.md` 为准；岗位与仓库的对应以 `docs/team/repo-position-mapping.md` 为准。
 - 阶段与日期以团队总体计划引用的 18 个月四阶段表为准：阶段一＝第 1–3 月（STG-0 收口，2027-03-26）；阶段二＝第 4–6 月（STG-1 上半）；阶段三＝第 7–12 月（STG-1 下半收口 2027-08-31 并启动 STG-2 产品化）；阶段四＝第 13–18 月（STG-2 收口 2028-02-29、STG-3 并行线收口 2028-03-31、STG-4 多站点试点 2028-04～06）。展望（第 18 月后）不构成承诺。
-- 逐岗阶段内容以 `docs/team/software-hardware-post-stage-tables.md` 第 2.3 节与 `docs/team/algorithm-post-stage-tables.md` 第 4 节为准；本文件只引用不改写，发现口径出入以阶段全表与能力矩阵为准并回改本文件。
+- 逐岗阶段内容以 `docs/team/software-hardware-post-stage-tables.md` 第 2.3 节（软件岗）与第 4.4 节（平台-07）为准；本文件只引用不改写，发现口径出入以阶段全表与能力矩阵为准并回改本文件。
 - 组内职责边界、上下游接口、智能体席位与质量门以 `docs/team/platform-group-plan.md` 为准；岗位必读文件与不可委托职责以 `docs/agents/role-document-agent-usage-guide.md` 为准。
 - 数字孪生三维相关岗位（平台-02 的第一阶段渲染接入、平台-03、平台-04、平台-05）的阶段任务按已确认的「白模基线 → AIGC 建模试点 → 三维视频叠加」路线展开；倾斜摄影另立项，本路线内只做接口预留与数据来源选型评估。
 - 平台-07 属平台组（算法方向），岗位编号与归属以能力矩阵为准，第 7 节写全研究路线与工程化边界；建议器归平台-07，规划原型归认知规划与多载体协同研究岗（治理组、平台组兼管），两岗边界不在本文件调整。
@@ -1404,7 +1415,7 @@
 - 备份岗位：机动-01（提配不到位时定向补位，次序在三维单点之后）；感知-02 供行为模型。
 - 交接物：规则库与候选规则册、金标准事件集、行为模型清单与读数、VLM 触发配置与护栏说明、闭环与建议链路图、课题卡与影子日志。
 
-本节读回：`docs/team/platform-group-plan.md` 单点风险表；`docs/team/algorithm-post-stage-tables.md` 第 4 节平台-07 行。
+本节读回：`docs/team/platform-group-plan.md` 单点风险表；`docs/team/software-hardware-post-stage-tables.md` 第 4.4 节平台-07 行。
 
 ### 3. 输入与输出
 
@@ -1434,7 +1445,7 @@
 - 月：金标准集扩充、课题读数回顾。
 - 里程碑：阶段验收读数、课题卡评审、影子日志评审。
 
-本节读回：`docs/team/algorithm-post-stage-tables.md` 第 4 节输入列；`docs/team/platform-group-plan.md` 第 5.1 节平台-7 验证项。
+本节读回：`docs/team/software-hardware-post-stage-tables.md` 第 4.4 节输入列；`docs/team/platform-group-plan.md` 第 5.1 节平台-7 验证项。
 
 ### 4. 工作方法
 
@@ -1536,7 +1547,7 @@
 | 完成定义 | 建议可信度覆盖主场景；季度回归稳定 |
 | 验收读数 | 建议可信度覆盖率；人工改判率；季度回归 |
 
-本节读回：`docs/team/algorithm-post-stage-tables.md` 第 4 节平台-07 全行；`docs/PLAN.md` 四阶段表。
+本节读回：`docs/team/software-hardware-post-stage-tables.md` 第 4.4 节平台-07 全行；`docs/PLAN.md` 四阶段表。
 
 ### 6. 验收与关键指标
 
@@ -1554,7 +1565,7 @@
 | 空地协同响应 | 小于 60 秒 | 演示记录 |
 | 工程验证 | 每次发布随平台重建镜像；静态检查、构建、带竞态检测的测试通过；版本注入读数一致 | 持续集成与部署读数 |
 
-本节读回：`docs/team/algorithm-post-stage-tables.md` 第 4 节验收列；`docs/team/platform-group-plan.md` 第 5.1 节平台-7 验证项。
+本节读回：`docs/team/software-hardware-post-stage-tables.md` 第 4.4 节验收列；`docs/team/platform-group-plan.md` 第 5.1 节平台-7 验证项。
 
 ### 7. 技能发展路线
 
@@ -1591,7 +1602,7 @@
 5. 研究门：复现基线级课题必须课题卡过评审，且影子日志覆盖园区主要场景，才可申请升级试点。
 6. 工程准入：任何课题成果进产品都走候选规则与灰度流程，读数不达标不上线。
 
-本节读回：`docs/team/personal-development-plan.md` 第 4.3 节平台-07 三级阶梯与主课题；`docs/team/algorithm-post-stage-tables.md` 第 4 节。
+本节读回：`docs/team/personal-development-plan.md` 第 4.3 节平台-07 三级阶梯与主课题；`docs/team/software-hardware-post-stage-tables.md` 第 4.4 节。
 
 ### 8. 晋升与替补
 

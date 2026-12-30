@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "2a2f26484fd8059804c27551e0a90b9cc8ed41f8",
+  "source_commit": "afdbf3d3143e2b09e02f79eda963e2c0ffa93448",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 88978,
-      "sha256": "3ddbdca515252f1897400f94607007ae7808fc90b12a875880d7e7115b61dcda"
+      "size": 94359,
+      "sha256": "01629580c04eb40b517f5fb85766183839be0a5b4ed2849dd94aaeb1b1180e0c"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -25,28 +25,28 @@
       "sha256": "0e06a91649ce57ed8f3377c54cde6c8ab3b16719b508bbb85b10dfecad1401bf"
     },
     "docs/DOCUMENT-CONTROL.md": {
-      "size": 9560,
-      "sha256": "dc0d4b995a3d97a45b4e37be01fc98327f965110efe83c8b530ea8958193d5b7"
+      "size": 510,
+      "sha256": "4a54834ae09593bd0b37de91d29d88c11ab4a4bd3ac402a4bab3b6008e78ada4"
     },
     "docs/DOCUMENTATION-STANDARDS.md": {
-      "size": 86051,
-      "sha256": "67fd012410f65c1d9d09fbe783ad7485ac5b8ffe0068c906dcd605ecf29bffd6"
+      "size": 95385,
+      "sha256": "076805ecc945fa59e1943a1c50dd4816ec26cb116246e710b49cfc38f987b6ed"
     },
     "docs/PLAN.md": {
-      "size": 37870,
-      "sha256": "001d9afeb39b979cad41caf6acfb58c235f8a5f761a72175deca505d702e6196"
+      "size": 37760,
+      "sha256": "74386118bb28ac0d7edc14f39500a9e73f495f7b3f67abf19e74e164ba6447e5"
     },
     "docs/README.md": {
-      "size": 13714,
-      "sha256": "b4e14c4610d71bc3c93cc32e6da24ab285cfac203cddd40df35b0c433408797e"
+      "size": 13684,
+      "sha256": "950e31f831526b9ce98c6a9b68556aab90ca204d440950f919174a433e99f32f"
     },
     "docs/STANDARDS.md": {
-      "size": 91916,
-      "sha256": "8c32ebfce9d79f71b6957d49ad03346ca82e01524c7fe7f9395917b3e757d05d"
+      "size": 91404,
+      "sha256": "c5dffe7abd7ffabeadc958c3f8b7dca3cc912656a15aa8e4ae816a29e7aa5699"
     },
     "docs/TERMINOLOGY-AND-NAMING.md": {
-      "size": 62821,
-      "sha256": "6e9f10054dfbdaab5a84f1a94cbe9bdfa36420f4795748fdba8d7604a975a696"
+      "size": 62815,
+      "sha256": "ef187afbc96cecb500ce6bf83432cdf7aea6f2e0af62ba9e427796dae424bc34"
     },
     "docs/acceptance/STG-0/G0-01-object-registry-plan.md": {
       "size": 4235,
@@ -100,13 +100,9 @@
       "size": 2790,
       "sha256": "8830db783261a27c1f4a92eb181c62d17f158ef0807ee4afd2cc919110e0d75c"
     },
-    "docs/acceptance/ci-and-push-policy.md": {
-      "size": 7216,
-      "sha256": "deaf9985f070a0a0c5b19ae979953064b8817369dd32128ba25c4b1bda744a0b"
-    },
     "docs/acceptance/verification-tiers.md": {
-      "size": 6479,
-      "sha256": "a6b71b6176e71db144f669eeac570b876e36d85fe8975c739826af163488e67b"
+      "size": 6285,
+      "sha256": "fba8b6face55a6090a1670b1cb41ae2f30283f93a1dddb5247b38e95726801f0"
     },
     "docs/adr/ADR-000-template.md": {
       "size": 774,
@@ -165,24 +161,16 @@
       "sha256": "4e9bca9513009fc3104429c5004449207c2c82b279ac0a9351bc882220a04926"
     },
     "docs/agents/ai-agent-organization-design.md": {
-      "size": 42027,
-      "sha256": "3fea0f0024485dabdbc7e74340711c13e6c727bdd1c3a5985920f282d9f1dd0e"
+      "size": 42037,
+      "sha256": "b9dd8f8a1f0544e7d4b64fec5ccf9ca99ea88f11a7ad8e7c33d003ab3d95be8b"
     },
     "docs/agents/role-document-agent-usage-guide.md": {
-      "size": 10464,
-      "sha256": "d7a39cba8d3b020f5e7afaa13edad857f21d78ed1e87912a1fe916f921916a77"
+      "size": 10470,
+      "sha256": "2959af9c9e26f556af88eee69e83e0297fc95e3f634b532fd8701f8119134887"
     },
     "docs/architecture/digital-twin-3d-landing-plan.md": {
       "size": 3072,
       "sha256": "f65cafb4ba0d4118b00f232befd0c0210e373bc302a52b79006cd5d83fb8cb20"
-    },
-    "docs/architecture/navigation-framework-evaluation-20261220.md": {
-      "size": 3690,
-      "sha256": "5a05dfd76aa3bfef081a063d46e72cd39bc13313f237d91ca2e28e9139164a04"
-    },
-    "docs/architecture/ros2-zero-copy-evaluation-20261220.md": {
-      "size": 2554,
-      "sha256": "7e2d837c5157fae166ecef51c52436eee3e1113cd858a8071f8b1adf25a89d5b"
     },
     "docs/architecture/产品理解与资产基线.md": {
       "size": 11878,
@@ -193,36 +181,28 @@
       "sha256": "cf3b51597d41467d01a22c7fb2c828a00be802c0f07e9ba88efae22ac4d596c7"
     },
     "docs/ci-action-versions.md": {
-      "size": 31309,
-      "sha256": "230528b2c41bc194e1e4a36c06031c4ac5d00119d80fa4be9d05df4aa1652bb9"
+      "size": 31117,
+      "sha256": "fb96193c87479115b6a4e2e2a274cb02dbfe523a36f20dd97a28f152b283b1cc"
     },
     "docs/compatibility-matrix.md": {
       "size": 8829,
       "sha256": "4c34b8e3660938c4b3ef89a5386c20442ebe9d7669f4e94c868274e6996d118d"
-    },
-    "docs/design/command-loop-contract-gap.md": {
-      "size": 340,
-      "sha256": "99006b3e75e1a762016c68cb93e86a4091b8448105051a567ab84ce876a36372"
-    },
-    "docs/design/command-loop-integration-alignment.md": {
-      "size": 476,
-      "sha256": "ba6ed7cf5a140e86bfcd4e1eb8473d36ebef28f9970ec151ffcb506960fadd27"
-    },
-    "docs/design/doc-skeleton-migration-plan.md": {
-      "size": 7715,
-      "sha256": "6ac25ae21f37e19acff9da7eab227713b489ad20c15d32f6d238fda006276d83"
     },
     "docs/design/frame-pose-contract-gaps.md": {
       "size": 12283,
       "sha256": "e0400f682d4337edec738520f0a39a41a5da2bbdb49d2f43c326ac17cd120433"
     },
     "docs/design/inspection-task-contract-gaps.md": {
-      "size": 61679,
-      "sha256": "b055c160fc039af18c63a0820c04fea2f9c82e760c944c431629ea98dde7ab58"
+      "size": 61779,
+      "sha256": "9e4b0176853d766344da60325270d67120261f88ecb0b2087454c98c11a4fe6e"
     },
     "docs/design/legacy-technical-issues-review.md": {
       "size": 29700,
       "sha256": "7f56ca42e7a820462ba7f867c7976e17dac30d89f0626fa2f76730336641b5e0"
+    },
+    "docs/design/protocol-contracts-merge-plan.md": {
+      "size": 6580,
+      "sha256": "f0c671c2001c191f3b3d060665755fb1fc6070ae9949c0ccef5ddbda7c70372a"
     },
     "docs/design/task-command-payload-tightening-design.md": {
       "size": 7489,
@@ -237,8 +217,8 @@
       "sha256": "8a3a3b13b535b0f66cf744ef9731c39f389171c0a8cb40aba216503a6ec075ab"
     },
     "docs/evaluation/external-evaluation-guide.md": {
-      "size": 5055,
-      "sha256": "33d2fbd6fb5bd6bb446612aa9b443e2ebd77b80c483dfa0af243cb2b894c5fd0"
+      "size": 5090,
+      "sha256": "7118d1336046701b31ef625976624aa766a8d87cc2f5ef02bb9931b7c4d94677"
     },
     "docs/hardware/edge-box-design.md": {
       "size": 17375,
@@ -281,8 +261,8 @@
       "sha256": "a68b4c30fa9780cc879de95f81ddcaaa1c48b1c208afcefa5e41d393ea1ddd71"
     },
     "docs/manuals/09-版本发布流程.md": {
-      "size": 20561,
-      "sha256": "be06a9789bdea76fe0d8b369197755932812976475de74ec144a9ec7d6439dd7"
+      "size": 20567,
+      "sha256": "c25f85850aa6ba11bea7b5ec77aa260d0dfbba1612bec34531002476609e0b25"
     },
     "docs/manuals/10-密钥轮换.md": {
       "size": 1593,
@@ -305,12 +285,12 @@
       "sha256": "1632d08ad9f3aca31a4d93943f9fe7ad1834803970e1d93f3aa1fa515080473b"
     },
     "docs/manuals/16-仓库门禁.md": {
-      "size": 59017,
-      "sha256": "653eabdb1a7d3f1890f6a63ae787995859035097541f5a58bbb0065f55161aef"
+      "size": 59047,
+      "sha256": "218a002eedd12ef457e3d3dbffa4cf6b4b6d60565dedd8d15318e87e04dcd709"
     },
     "docs/manuals/18-文档骨架与发布清单.md": {
-      "size": 11871,
-      "sha256": "4961606d6ddda0e59d1c8adad63517e44fb73077695854938b79041470750816"
+      "size": 12026,
+      "sha256": "9accaddf6348462cbec90e6ec477b93eb0f7973163c8e6e6d2870290995a62c6"
     },
     "docs/manuals/19-商用合规口径.md": {
       "size": 5134,
@@ -336,10 +316,6 @@
       "size": 15972,
       "sha256": "7f7c60d0f53eecf28b9eec65c3d7b4de3a8fc3ffcd7cab4dcabf90441fd7225b"
     },
-    "docs/release/naming-final-v1.md": {
-      "size": 1700,
-      "sha256": "909f8d8240f9e1f81089a61e734df5e9e41449c5e0d7b66f99ef06203bc7f66b"
-    },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
       "sha256": "0b09ca3fd86be82ee015db6ea0415d865c9fd84d7bb333f74247edce61e9556e"
@@ -349,8 +325,8 @@
       "sha256": "98ad4f3036f8b26dce97e25ba0ff363a65dbb7f90906620b255d758bbe173bd8"
     },
     "docs/release/version-and-build-identity.md": {
-      "size": 5710,
-      "sha256": "786cf9cfcaaf42d1a0c43a4bd0e4558d80c44f71375e3d7272ae4707b30aae12"
+      "size": 5706,
+      "sha256": "b4f5680ae01594d637b3418fadf32e1de1272cd40af4b268f35e28d06eea79dc"
     },
     "docs/release/zlm-fork-statement.md": {
       "size": 1320,
@@ -368,10 +344,6 @@
       "size": 4264,
       "sha256": "7fc686573a05df9f8a76799b886e17f0f943b0ab126dde3617a55aed74a1b6aa"
     },
-    "docs/team/algorithm-post-stage-tables.md": {
-      "size": 21147,
-      "sha256": "488cc530fcbed7f127d3cad4fab9a21cb21d152ad0d175747325668a2711a4b3"
-    },
     "docs/team/carrier-group-plan.md": {
       "size": 17799,
       "sha256": "eda47fa6574304e69825e0f9ca0661da6246cf67e3421fed69496c26655dc5f4"
@@ -381,24 +353,24 @@
       "sha256": "cd96f0c71c4b07c113ff8c3cc3dcf6e662f8c2a8fbae6d59e735a00f500baf06"
     },
     "docs/team/newcomer-onboarding.md": {
-      "size": 16145,
-      "sha256": "557e29700b8625fa17938a2109d3f0d7142cf9c779984d0a3a1f8d396041ea50"
+      "size": 16147,
+      "sha256": "f99c15bd828ca291d2f2108a0963396d37842955bd586b4ceb64c964a8a07449"
     },
     "docs/team/perception-group-plan.md": {
       "size": 13403,
       "sha256": "78bd5a596b1d4de289a7b92c84fd0b10dc7a16373df51c59fe0a1f3a85e78429"
     },
     "docs/team/personal-development-plan.md": {
-      "size": 59169,
-      "sha256": "4fddd7e892aeae6c5d456379df7f182ef33bbb9b8dcd1d3e6d051a17e09b3fc4"
+      "size": 59189,
+      "sha256": "8309758c916b4ec6c2fe7daf8a5a14df3a5e59f841b0a34fe67f91533fd4ab89"
     },
     "docs/team/platform-group-plan.md": {
       "size": 18983,
       "sha256": "cbceac1b6e595fdbde201ebcd3ce1ce5c52da59857bf9165b117bad2ba7c55b1"
     },
     "docs/team/repo-position-mapping.md": {
-      "size": 16921,
-      "sha256": "4939f64f8dae91259b98b32e0d4a7d2157e1b7f3da7c6b66ddbf7dd66aef4114"
+      "size": 17117,
+      "sha256": "91a4984c8e37d29d34dc9fd5e11809b999a1bf3228cfccbc055758091947b994"
     },
     "docs/team/role-methods/carrier-role-methods.md": {
       "size": 57912,
@@ -413,16 +385,16 @@
       "sha256": "1110c49a0d363b059fad22ed6861dda18839526b7bf0d39d9ef42a88dca0d38c"
     },
     "docs/team/role-methods/hardware-role-methods.md": {
-      "size": 77585,
-      "sha256": "8704daa67f338e186b0882dfe2917d57f6445d34001ce7853d2ec4facd7bdd23"
+      "size": 78103,
+      "sha256": "092b7708312824f24dd5502c81882bd51d796b5d3baaebbf15b2375e16eea164"
     },
     "docs/team/role-methods/perception-role-methods.md": {
       "size": 45224,
       "sha256": "e935dd77b4b5333e3ca4cb31eea2879874c9ba5b3801a613f0061c7cd5e48c34"
     },
     "docs/team/role-methods/platform-role-methods.md": {
-      "size": 82963,
-      "sha256": "8ca1f7b41a56fc9e465d76775ca3c916ac0bf9e49ba3afbef70b68105daddddd"
+      "size": 83449,
+      "sha256": "937a753ee745641c5c9fac9189359a034011b8679d05f85fdcd74ac09c386711"
     },
     "docs/team/role-methods/product-role-methods.md": {
       "size": 24442,
@@ -433,16 +405,16 @@
       "sha256": "814f6a42d76ea5c41ace7fb7c16e73640532cd65aa1b59bf763410708e1303a9"
     },
     "docs/team/software-hardware-post-stage-tables.md": {
-      "size": 173726,
-      "sha256": "b6bc9a85e8c746376f15d26208aa3652b247543aeac5e33fad497b5f2430e62b"
+      "size": 195582,
+      "sha256": "1454b52ce1597cf081d36b9ff4c62c3d306f9ab8887ba18e9fd7b594e7368638"
     },
     "docs/team/team-capability-matrix.md": {
       "size": 18360,
       "sha256": "af10ed384e94a175c867561486f2062c8add1b4b73a21c27843c6686279fabd5"
     },
     "docs/team/team-plan.md": {
-      "size": 29441,
-      "sha256": "addfb554d1a325c3d2a8af9c925927c3f0c9526977ade62fd6602d3abb6be2b7"
+      "size": 29462,
+      "sha256": "75d1acc5904024213161b5c66237f7353c6fce0f5432d4650b275335fde8138b"
     }
   }
 }
