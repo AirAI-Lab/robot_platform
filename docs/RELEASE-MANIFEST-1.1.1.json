@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "e2936e70ed0c644945ef0fa6ecd65cc612e99b24",
+  "source_commit": "d4239fa89870828f36d2bc1e08ee9c009acd9595",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 138416,
-      "sha256": "183a365e28a198777c88bb8f0587c0b74ac3ca88ba9b9250a5d3202a0590d844"
+      "size": 139906,
+      "sha256": "405da7817f5e3ed054b758b380245d1299b3ae3a7a6f0108ba44f38420534425"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,8 +33,8 @@
       "sha256": "cd71355d484b08b908a57a73c6ba1c06d768c514cf621e3111e6d8a2d8f8d4a2"
     },
     "docs/PLAN.md": {
-      "size": 51424,
-      "sha256": "bd68d951d90c61298028a8d2dfc5ccc2a83664c3166eb1e55c9ce7c7b73b2906"
+      "size": 51676,
+      "sha256": "6c968af49fc92c7dee728c79ffb08035b5d3a1c243eb518721633078b6f1d1d4"
     },
     "docs/README.md": {
       "size": 15533,
@@ -125,8 +125,8 @@
       "sha256": "74f33d7bf135ed17438c88b8ad3cb61c0d9f4694664ad04515391656b63b695f"
     },
     "docs/acceptance/verification-tiers.md": {
-      "size": 8500,
-      "sha256": "bbc1d8d8027394d2e16cd4b805ba8329e39c13e242968262c6e7a27b66977f00"
+      "size": 9367,
+      "sha256": "61a6630fde9beebccebebd5318c52cfbbc87766edaf5c49b09d561ec391d8366"
     },
     "docs/adr/ADR-000-template.md": {
       "size": 774,
@@ -225,8 +225,8 @@
       "sha256": "5dec68eae70fdc6310a01073b5897da9026477539fed3f6553d09781e0929ecb"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 54058,
-      "sha256": "383d3a33e6adc5ec23c3b75de5c92147fc44c71acf514eb67000f8a8d1bf82fb"
+      "size": 56144,
+      "sha256": "2dfddfd40f9ef5a7809f393df9783b84448a561e8514989ee8b44b27150d6c93"
     },
     "docs/design/protocol-contracts-merge-plan.md": {
       "size": 6580,
@@ -369,8 +369,8 @@
       "sha256": "7c2e970343ee6f01f98303e1c2a03877357ba8f6f66c5e1b8f7325be1f42af27"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 23682,
-      "sha256": "708563ed7a6879cc9f1cb854c57762e184bd899af541d9eb435a24ef06dcd223"
+      "size": 24559,
+      "sha256": "336a01237d2f3df362fc5baa3b3c76e4b52ac5d7bf5dbea20bf418a3225f9335"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
