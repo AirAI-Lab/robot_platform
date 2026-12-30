@@ -93,6 +93,7 @@
 | `docs/team/role-methods/qa-role-methods.md` | QA 岗位详细方法（QA-01～02），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补 | 1.1.1 |
 | `docs/team/role-methods/flex-role-methods.md` | 机动席岗位详细方法（机动-01），逐岗八节：岗位定位、职责细化、输入与输出、工作方法、阶段任务、验收与关键指标、技能发展路线、晋升与替补；八份合计覆盖 34 岗 | 1.1.1 |
 | `docs/hardware/edge-box-design.md` | 边缘智能盒子（边缘计算单元）设计：地载盒与机载盒产品线、芯片平台对比、可选模组与接口约定、机载盒方案、共性设计、阶段计划、验收读数 | 1.1.1 |
+| `docs/hardware/perception-requirements.md` | 感知侧对边缘智能盒的需求输入：通道与分辨率、帧率与降帧、视场与安装、算力与内存、功耗与环境、可选模组影响、验收读数 | 1.1.1 |
 | `docs/agents/ai-agent-organization-design.md` | 研发协作智能体的职责、权限与治理 | 1.1.1 |
 | `docs/agents/role-document-agent-usage-guide.md` | 各岗位必读文件与智能体使用指南 | 1.1.1 |
 | `docs/release/v1.1.0-scope.md` | v1.1.0 版本范围清单（已发布版本的范围依据） | v1.1.0 |
