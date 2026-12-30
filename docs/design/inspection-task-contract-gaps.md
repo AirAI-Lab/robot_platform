@@ -11,7 +11,7 @@
 1. **契约如实反映线上**：差距在登记期间不得以「实现自行约定」长期存在；每条差距都要有收口方向与建议版本。
 2. **加性变更走 v1.x，破坏性变更走 v2 新文件并存**（`contracts/README.md` 的版本演进规则）。加枚举值、加可选字段属加性；收紧 `additionalProperties`、把可选改必填属收紧型，须先确认现网没有违反新约束的载荷。
 3. **契约唯一写者**：差距的修订只经无人系统契约中枢的变更流程落地；实现侧整改在各自仓库进行，不视为契约变更。
-4. **依据文档**：差距的初次核对见已内部归档、不再维护的两份过程文档 [`command-loop-contract-gap.md`](command-loop-contract-gap.md)（五维字段核对与三项增补建议）与 [`command-loop-integration-alignment.md`](command-loop-integration-alignment.md)（无人机单点初检与机器狗复核的接口口径）；过渡键的登记位置为 `contracts/README.md`「过渡键登记」小节。归档件的结论以本文的现役登记为准。
+4. **依据文档**：差距的初次核对见已内部归档、不再维护的两份过程文档 [`docs/archive/command-loop-contract-gap.md`](../archive/command-loop-contract-gap.md)（五维字段核对与三项增补建议）与 [`docs/archive/command-loop-integration-alignment.md`](../archive/command-loop-integration-alignment.md)（无人机单点初检与机器狗复核的接口口径）；过渡键的登记位置为 `contracts/README.md`「过渡键登记」小节。归档件的结论以本文的现役登记为准。
 
 ## 二、现状摘要（初次核对 2026-12-26，整改前的读取）
 
@@ -61,7 +61,7 @@
 
 - **现状**：`inspection-task.v1` 的 `route_ref.type` 枚举只有 `kmz / waypoint_route / preset_route`，`route_ref` 与顶层均封闭（`additionalProperties: false`），任务与命令都没有「单个目标点」的正式字段。无人机单点初检任务以 `route_ref.type='preset_route'` 引用模拟航线，另以过渡键 `payload.extras.target={crs, lat, lon, z}` 携带真实目标（空间智能平台 `commandLoop.ts:118`、`:130-137`）；无人机载体平台以「有无该过渡键」分流（`point_inspection_provider.ts:129-133`）。
 - **影响面**：任务载荷里的「航线引用」与「实际执行目标」不一致，审计与回放只能依赖过渡键；按契约新接入的消费方读不到目标点；现行按「过渡键有无」分流，与契约 `mission_type` 说明「消费端不依赖 `route_ref.type` 隐式分流」的意图相悖。
-- **已登记依据**：归档件 `command-loop-integration-alignment.md` 第一节（目标点位走 `payload.extras.target`、`route_ref` 沿用既有模拟航线引用）；`contracts/README.md` 过渡键登记第 1 条（退役条件为单点目标字段正式化评估）。
+- **已登记依据**：归档件 `docs/archive/command-loop-integration-alignment.md` 第一节（目标点位走 `payload.extras.target`、`route_ref` 沿用既有模拟航线引用）；`contracts/README.md` 过渡键登记第 1 条（退役条件为单点目标字段正式化评估）。
 - **当前处置**：空间智能平台的任务下发契约边界整改已合入主干并部署（`ee30d3d`）：创建与下发接口把顶层 `extras` 作为已登记的过渡键放行，载荷合约化不改变本条差距；无人机载体平台保留兼容读取。差距待裁决。
 - **收口方向**：
   - A. `route_ref.type` 增枚举值 `waypoint`，`ref` 约定为目标点的序列化串或点位资产引用。优点：沿用既有 `route_ref` 结构，不新增顶层字段。缺点：`ref` 需另行约定序列化格式，把「资产引用」的位置用作「内联坐标」，语义不纯；任务与命令两处枚举须同步。
@@ -74,7 +74,7 @@
 
 - **现状**：`task-command.v1` 的 `cross_carrier_confirmation.hover_seconds`（及 `inspect_height_m`）只对跨载体确认块开放（`task-command.v1.json:143` 的说明写明「联调过渡期满后统一走本正式字段」）；无人机单点初检命令没有该块，时长经过渡键 `payload.extras.hover_seconds` 携带，无人机载体平台兼容读取 `extras.hover_seconds` 与 `payload.hover_seconds`（`point_inspection_provider.ts:136-140`）。空间智能平台现行的无人机初检载荷未携带时长（取载体默认）。
 - **影响面**：同一语义两个位置，字段名相同、路径不同；单点初检任务无法经契约正式表达时长与检查高度。
-- **已登记依据**：归档件 `command-loop-contract-gap.md` 第三节第 1 条（`inspect_height_m` / `hover_seconds` 加性采纳）；`contracts/README.md` 过渡键登记第 2 条。
+- **已登记依据**：归档件 `docs/archive/command-loop-contract-gap.md` 第三节第 1 条（`inspect_height_m` / `hover_seconds` 加性采纳）；`contracts/README.md` 过渡键登记第 2 条。
 - **当前处置**：无实现侧整改；随 G-01 一并定。
 - **收口方向**：
   - A. 在 G-01 选定的单点目标对象内并入 `hover_seconds` / `inspect_height_m`（目标点与拍摄参数同处）。优点：单点任务一处表达。缺点：跨载体块内的同名字段保持原位，仍是两处定义。
@@ -87,7 +87,7 @@
 
 - **现状**：契约规定 `carrier_type=DOG` 时 `carrier_params` 引用 `dogParams`，必填 `waypoints / speed_mps / safety_policy / slam_mode` 且封闭（`inspection-task.v1.json:103-104`、`:122-125`）。空间智能平台实际下发 `{od_target_lat, od_target_lon}`（`commandLoop.ts:162-167`），并取 `route_ref.type='waypoints'`（枚举外，`:159`）。机器狗载体平台对该命令无 `waypoints` 判 `PLAN_MISSING`（`task-plan.parser.ts:29-30`），跨载体确认链按命令顶层块执行（`command-attribution.ts:31`）。
 - **影响面**：机器狗复核任务载荷必然不合约；按契约校验的消费方会拒绝该任务；创建接口不校验使不合约载荷入库。
-- **已登记依据**：归档件 `command-loop-integration-alignment.md` 第二节（`od_target_lat/lon` 为展示参考、非权威，B 点唯一权威为命令顶层 `cross_carrier_confirmation.target_position`）；`contracts/README.md` 过渡键登记第 3 条。
+- **已登记依据**：归档件 `docs/archive/command-loop-integration-alignment.md` 第二节（`od_target_lat/lon` 为展示参考、非权威，B 点唯一权威为命令顶层 `cross_carrier_confirmation.target_position`）；`contracts/README.md` 过渡键登记第 3 条。
 - **当前处置**：空间智能平台整改已合入主干并部署（`ee30d3d`）：创建与下发接口对 `mission_type=cross_carrier_confirmation` 且 `carrier_params` 为 `{od_target_lat, od_target_lon}` 的任务按登记的过渡形态放行，其余机器狗任务按 `dogParams` 校验；机器狗载体平台按顶层块执行，不受影响。差距待裁决。
 - **收口方向**：
   - A. `inspection-task.v1` 按 `mission_type` 分支：`cross_carrier_confirmation` 任务的 `carrier_params` 引用新增的 `$defs/crossCarrierParams`（可选的展示参考字段，封闭），不要求航点计划。优点：如实反映线上形态，校验可落地。缺点：`allOf` 分支增多，新旧消费方都须按 `mission_type` 分支读取。
@@ -100,7 +100,7 @@
 
 - **现状**：契约的权威位置是 `task-command.v1` 顶层 `cross_carrier_confirmation`（`:61-63`，五个必填字段）。空间智能平台前端在任务载荷顶层另放 `payload` 对象，内含 `cross_carrier_confirmation` 副本并注明已标退役（`commandLoop.ts:168-190`）；后端把该块提升到命令顶层，并把归一化结果回写副本位置（`InspectionTaskService.java:364-432`、`:443-449`）。机器狗载体平台只读顶层块（`command-attribution.ts:31`）。
 - **影响面**：同一块两处存放，改一处易漂移；任务载荷顶层多出契约外键（见 I-02）。
-- **已登记依据**：归档件 `command-loop-integration-alignment.md` 第二节（命令顶层为权威）；`contracts/cross-carrier-confirmation-design.md`。
+- **已登记依据**：归档件 `docs/archive/command-loop-integration-alignment.md` 第二节（命令顶层为权威）；`contracts/cross-carrier-confirmation-design.md`。
 - **当前处置**：空间智能平台整改已合入主干并部署（`ee30d3d`）：顶层 `payload` 作为已登记的过渡键放行，副本保留并标注已退役（`InspectionTaskService.java:377`）；副本退役取决于本条裁决。
 - **收口方向**：
   - A. 契约描述明示「权威位置为命令顶层；载荷内副本属过渡形态，空间智能平台一版本内删除」，结构不变。优点：零结构变更，口径唯一。缺点：副本的删除时点靠实现侧保证。

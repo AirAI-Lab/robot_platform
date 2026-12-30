@@ -62,7 +62,7 @@ contracts/
 **枚举门禁特例**：`od-asset.v1` 的 `od_type` 枚举（OD_ORIGIN/OD_DEST/WAYPOINT/CAMERA/DOCK/GEO_FENCE）即 spatial_objects OD 子类型的唯一注册处——平台侧不得在 layer_code/metadata 中引入本契约外的子类型词表（护栏 ②）。
 
 **冻结纪律**：v1 冻结后不回改语义；每次变更必须走 robot_platform PR（见 §5）并同步更新 CHANGELOG。
-**过渡键登记（登记于 2026-12-22；2026-12-27 随 `inspection-task.v1` 与 `task-command.v1` 的 v1.2 与 v1.3 修订分项收编）**：指挥闭环联调期间以下过渡键经评审确认（口径=`docs/design/command-loop-integration-alignment.md`）。`inspection-task.v1` 与 `task-command.v1` 的 v1.2 加性修订已为前三项与确认块副本给出正式位置（`inspection-task.v1.json`、`task-command.v1.json`；裁决落点见 `docs/design/inspection-task-contract-gaps.md` 第三节 G-01 至 G-04）；`inspection-task.v1` 的 v1.3 为 `payload.mission_type` 给出正式位置（任务顶层 `mission_type`），并把 `source_event_id`、`source_hints` 的过渡期口径写入下表（G-06，方向 A；收紧方向的设计稿见 `docs/design/task-command-payload-tightening-design.md`）：生产方改写到正式字段、消费方兼容读取保留一个版本后按下表退役；三端同步顺序为无人机载体平台 → 机器狗载体平台 → 空间智能平台（新字段均为可选，旧读取不受影响）。
+**过渡键登记（登记于 2026-12-22；2026-12-27 随 `inspection-task.v1` 与 `task-command.v1` 的 v1.2 与 v1.3 修订分项收编）**：指挥闭环联调期间以下过渡键经评审确认（口径=`docs/archive/command-loop-integration-alignment.md`）。`inspection-task.v1` 与 `task-command.v1` 的 v1.2 加性修订已为前三项与确认块副本给出正式位置（`inspection-task.v1.json`、`task-command.v1.json`；裁决落点见 `docs/design/inspection-task-contract-gaps.md` 第三节 G-01 至 G-04）；`inspection-task.v1` 的 v1.3 为 `payload.mission_type` 给出正式位置（任务顶层 `mission_type`），并把 `source_event_id`、`source_hints` 的过渡期口径写入下表（G-06，方向 A；收紧方向的设计稿见 `docs/design/task-command-payload-tightening-design.md`）：生产方改写到正式字段、消费方兼容读取保留一个版本后按下表退役；三端同步顺序为无人机载体平台 → 机器狗载体平台 → 空间智能平台（新字段均为可选，旧读取不受影响）。
 
 | 过渡键 | 出现位置 | 语义 | 正式位置（`inspection-task.v1` / `task-command.v1` 的 v1.2 起） | 退役时点 |
 |---|---|---|---|---|
