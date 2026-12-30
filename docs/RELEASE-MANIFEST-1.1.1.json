@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "c75a23ac745beb4074f20b4638c733cb4f24af0d",
+  "source_commit": "7a923390cb7f7063a67f7d5ac61fc8f6e971bb33",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 142597,
-      "sha256": "fbb3c1fa931c4a8fcb4489bfc1a17ce59197524af4a7ebfc95aaf92ea7a14e3f"
+      "size": 144105,
+      "sha256": "426a144f11700d28b7f06dc08ec9998afea7e3fc03a7a5042cfaefa2318ceabd"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,12 +33,12 @@
       "sha256": "ae5375d25168c3ceff31e3f7f13196ba9b11063bdab6f419d921ff1927645523"
     },
     "docs/PLAN.md": {
-      "size": 51803,
-      "sha256": "e4a3dd7efc4b495aab95b4b896d4b69bde608efd8778732cad49ddb65bc76c6c"
+      "size": 52049,
+      "sha256": "487e3a135ea44b90c4e05412f14589470fb5a26cd7e70004cff198869b496f20"
     },
     "docs/README.md": {
-      "size": 15518,
-      "sha256": "6d283858bffd6507050617a9ea3eae25858c775eba8fea007c65d69463464299"
+      "size": 15747,
+      "sha256": "50bef0e2d9a5a3669029f81c345b90f4f0ca293b1783d98c2c7081328ef522cd"
     },
     "docs/STANDARDS.md": {
       "size": 92284,
@@ -120,13 +120,17 @@
       "size": 7429,
       "sha256": "e46ce10907dc73a5c4f9e5694b02714a8aacc29abe2634fcfcdb80f56758437d"
     },
+    "docs/acceptance/independent-review-overreach-incident-review.md": {
+      "size": 9083,
+      "sha256": "c6d751807c3bb2aa03d618d22c9feb357fc5157f60ad431d7a12eeb56ae2d9c3"
+    },
     "docs/acceptance/runtime-guard-governance.md": {
       "size": 32556,
       "sha256": "fe105f7a3ec9f4673245fbd4b3dad689bce487cbff7b356ce7e52f74c85e4af9"
     },
     "docs/acceptance/verification-tiers.md": {
-      "size": 9367,
-      "sha256": "61a6630fde9beebccebebd5318c52cfbbc87766edaf5c49b09d561ec391d8366"
+      "size": 9874,
+      "sha256": "3319a093b21134c0862007e1a1633963cca9cc345525671467f85babb6355a4b"
     },
     "docs/adr/ADR-000-template.md": {
       "size": 774,
@@ -185,8 +189,8 @@
       "sha256": "4e9bca9513009fc3104429c5004449207c2c82b279ac0a9351bc882220a04926"
     },
     "docs/agents/ai-agent-organization-design.md": {
-      "size": 42292,
-      "sha256": "9b08285bca5fae067069e12c815feb0cb1feebd52fe357860dea78b5739250d2"
+      "size": 42376,
+      "sha256": "82a8c271dbd6c8ed78f8859477fa3fef6fc26835c51abe92b7c2532faa2d5645"
     },
     "docs/agents/role-document-agent-usage-guide.md": {
       "size": 10470,
@@ -225,8 +229,8 @@
       "sha256": "5dec68eae70fdc6310a01073b5897da9026477539fed3f6553d09781e0929ecb"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 56144,
-      "sha256": "2dfddfd40f9ef5a7809f393df9783b84448a561e8514989ee8b44b27150d6c93"
+      "size": 56255,
+      "sha256": "1984368e66da76fe15f3bb0fb80fbcf1f0a4435bfa4e1176a679f224a755023e"
     },
     "docs/design/protocol-contracts-merge-plan.md": {
       "size": 6580,
@@ -369,8 +373,8 @@
       "sha256": "b5b806508225263eb442535dda06b1b2baf77909b24218197aeef3e5c9373567"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 25761,
-      "sha256": "5e343abf2a1c8b8b6be83b2087b26cb1953bca672888d65beaba461d9b4a8f78"
+      "size": 26594,
+      "sha256": "75f006ec161224bf970e22b99656fad982c5cdee5705f3d5833554af4bce1df8"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
@@ -409,8 +413,8 @@
       "sha256": "4df44464fd80254a47667f351866ef708beb279f57d9a3b4b5c491feabcc36e8"
     },
     "docs/team/newcomer-onboarding.md": {
-      "size": 21967,
-      "sha256": "d5fb6238f815409c4258b6556d29270057d536da03d4734c117884c2318d457a"
+      "size": 22051,
+      "sha256": "93b8af47954caaa32b5dc645fa7ef81d09118e2205b0dab4075b22393a639b40"
     },
     "docs/team/perception-group-plan.md": {
       "size": 14083,
