@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "a40d33bee8f44c25e34a5b29de57fb0d00c51748",
+  "source_commit": "1e2edc1e5f6e8b350b6856b086a5e453863c289c",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 87691,
-      "sha256": "35b58d5f7a605898a7124408df450e4f6326961a5098110f92c64e7431b96aff"
+      "size": 87030,
+      "sha256": "99b36d0d40b98653a308896ee5f03af7f3b479bed1d3daf4cfe0abaf096aac8b"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -25,24 +25,24 @@
       "sha256": "0e06a91649ce57ed8f3377c54cde6c8ab3b16719b508bbb85b10dfecad1401bf"
     },
     "docs/DOCUMENT-CONTROL.md": {
-      "size": 9560,
-      "sha256": "dc0d4b995a3d97a45b4e37be01fc98327f965110efe83c8b530ea8958193d5b7"
+      "size": 9387,
+      "sha256": "1d8c5e6d3be140d207cd76d5ebe9c32039aee652e6cc74ecd07340f3302d8185"
     },
     "docs/DOCUMENTATION-STANDARDS.md": {
       "size": 86051,
       "sha256": "67fd012410f65c1d9d09fbe783ad7485ac5b8ffe0068c906dcd605ecf29bffd6"
     },
     "docs/PLAN.md": {
-      "size": 37891,
-      "sha256": "6cfe9201ca41a8c665cd2853bc2c5687591524f364e135ebd282618ca1ab3f59"
+      "size": 37742,
+      "sha256": "4b06d0c9b1844ee7c2c9673cebf63a1db40f2205e56870d0b2d0c6d605631129"
     },
     "docs/README.md": {
-      "size": 13485,
-      "sha256": "d29815febf910815736634d4f3ade106c92af2633b80c2a90e59260681d05e62"
+      "size": 13538,
+      "sha256": "d41174879200258784abb7bfd5dd7b817c2fb45160d21e9dc0146d307976c0ab"
     },
     "docs/STANDARDS.md": {
-      "size": 91916,
-      "sha256": "8c32ebfce9d79f71b6957d49ad03346ca82e01524c7fe7f9395917b3e757d05d"
+      "size": 91386,
+      "sha256": "31d07fcb893a491c144d0cb9667e15aaf89cfd272857270f557dae8b61df1eab"
     },
     "docs/TERMINOLOGY-AND-NAMING.md": {
       "size": 62821,
@@ -100,13 +100,9 @@
       "size": 2790,
       "sha256": "8830db783261a27c1f4a92eb181c62d17f158ef0807ee4afd2cc919110e0d75c"
     },
-    "docs/acceptance/ci-and-push-policy.md": {
-      "size": 7216,
-      "sha256": "deaf9985f070a0a0c5b19ae979953064b8817369dd32128ba25c4b1bda744a0b"
-    },
     "docs/acceptance/verification-tiers.md": {
-      "size": 6479,
-      "sha256": "a6b71b6176e71db144f669eeac570b876e36d85fe8975c739826af163488e67b"
+      "size": 6285,
+      "sha256": "fba8b6face55a6090a1670b1cb41ae2f30283f93a1dddb5247b38e95726801f0"
     },
     "docs/adr/ADR-000-template.md": {
       "size": 774,
@@ -193,8 +189,8 @@
       "sha256": "cf3b51597d41467d01a22c7fb2c828a00be802c0f07e9ba88efae22ac4d596c7"
     },
     "docs/ci-action-versions.md": {
-      "size": 31327,
-      "sha256": "ec524793c3914e6abe3b4c2394d5da4be5a4f5eb1e0125fad86bb2e6ddb6ffef"
+      "size": 31117,
+      "sha256": "fb96193c87479115b6a4e2e2a274cb02dbfe523a36f20dd97a28f152b283b1cc"
     },
     "docs/compatibility-matrix.md": {
       "size": 8829,
@@ -241,8 +237,12 @@
       "sha256": "33d2fbd6fb5bd6bb446612aa9b443e2ebd77b80c483dfa0af243cb2b894c5fd0"
     },
     "docs/hardware/edge-box-design.md": {
-      "size": 17043,
-      "sha256": "ebd86149ff00d4dfc556098b751d6279dbe5bc07395c741353fe37dd438e455e"
+      "size": 17375,
+      "sha256": "fd93e8487890a654af66d60d98027c339aae53ec5be54f76aabb9cada3ee24b4"
+    },
+    "docs/hardware/perception-requirements.md": {
+      "size": 15907,
+      "sha256": "f2be5ebbfbc0ea3e5648b57bcc0f72001875d329654c93acb90f627f93b87f47"
     },
     "docs/manuals/01-产品概述.md": {
       "size": 5534,
