@@ -204,7 +204,7 @@
 
 ## 9. 开发机操作规范（Windows PowerShell）
 
-开发机是 Windows，产品部署在 Linux。仓内文本的口径（行尾 LF、UTF-8 无 BOM、含中文的 `.ps1` 带 BOM、路径只用正斜杠）见《跨平台文本与路径规范》；本节只写怎样在 Windows PowerShell 下写出合规的文件、不踩常见的坑。每条都是分组任务里反复出现过的真实问题。
+开发机是 Windows，产品部署在 Linux。仓内文本的口径（行尾 LF、UTF-8 无 BOM、`.ps1` 带 BOM、路径只用正斜杠）见《跨平台文本与路径规范》；本节只写怎样在 Windows PowerShell 下写出合规的文件、不踩常见的坑。每条都是分组任务里反复出现过的真实问题。
 
 | 坑 | 后果 | 正确写法 |
 |---|---|---|
@@ -218,8 +218,10 @@
 | 控制台输出中文乱码 | 读错日志、看错门禁结论 | 会话开头执行 `[Console]::OutputEncoding = [Text.Encoding]::UTF8`；`chcp 65001` 只对当前窗口生效 |
 | 写新文件漏掉文末换行，或沿用了模板的多余空行 | 门禁第九项报出 | 写入前确认文本以恰好一个换行结尾（代码块 A 已处理） |
 | 以为工作树里是 CRLF 就是仓内 CRLF | 误判、误改 | 核对提交内容：`git ls-files --eol <路径>` 看索引侧标记 `i/lf`，或 `git show HEAD:<路径>` 读对象字节 |
+| 把执行单里的 `uptime` 读回行从 Windows 文档复制进 Linux 终端 | 命令末尾带回车，输出混入回车、读回值带不可见字符，窗口时间线记录对不上（载体部署窗口实际发生过） | 执行单与脚本按规范保持 LF，从仓内文件而不是本地 CRLF 副本复制；粘贴后先看行尾再回车；读回值用 `tr -d '\r'` 归一后再记录 |
+| 在 PowerShell 里用双引号写 `wsl bash -c "echo $VAR"` | `$VAR` 先被外层 PowerShell 展开成空串，WSL 里变量为空且不报错（部署前检查实际发生过） | 外层用单引号 `wsl bash -c 'echo "$VAR"'`，让变量在 WSL 内展开；要传入外层变量时显式拼接，例如 `wsl bash -c "echo '$name'"` |
 
-代码块 A：用 UTF-8 无 BOM、LF 行尾写一个新文件（含中文的 `.ps1` 改用带 BOM 的编码对象，见下）。
+代码块 A：用 UTF-8 无 BOM、LF 行尾写一个新文件（`.ps1` 一律改用带 BOM 的编码对象，见下）。
 
 ```powershell
 $text = @'
@@ -232,7 +234,7 @@ $text = $text.Replace("`r`n", "`n").TrimEnd("`n") + "`n"
 [System.IO.File]::WriteAllText($path, $text, $utf8NoBom)
 ```
 
-含中文的 `.ps1` 必须带 BOM（《商业化开发规范》第 9.8 节），把编码对象换成 `New-Object System.Text.UTF8Encoding $true`，写入后核对前三字节：
+`.ps1` 一律带 BOM（《跨平台文本与路径规范》第 4 节；《商业化开发规范》第 9.8 节的「含中文必须带 BOM」是最低要求），把编码对象换成 `New-Object System.Text.UTF8Encoding $true`，写入后核对前三字节：
 
 ```powershell
 $b = [System.IO.File]::ReadAllBytes($path)
