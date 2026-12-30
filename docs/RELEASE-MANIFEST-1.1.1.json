@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "e05084c63845157d4a00762caac10ef8641b82af",
+  "source_commit": "afdbf3d3143e2b09e02f79eda963e2c0ffa93448",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 93578,
-      "sha256": "97ee113bfab56387eccb23b4e02394fe43d27b980e04c409105af5cf66819f81"
+      "size": 94359,
+      "sha256": "01629580c04eb40b517f5fb85766183839be0a5b4ed2849dd94aaeb1b1180e0c"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -37,8 +37,8 @@
       "sha256": "74386118bb28ac0d7edc14f39500a9e73f495f7b3f67abf19e74e164ba6447e5"
     },
     "docs/README.md": {
-      "size": 13455,
-      "sha256": "4aff277c8b25ebe731189be2c9653710d6213522a82d18ab206989e84405bb98"
+      "size": 13684,
+      "sha256": "950e31f831526b9ce98c6a9b68556aab90ca204d440950f919174a433e99f32f"
     },
     "docs/STANDARDS.md": {
       "size": 91404,
@@ -221,8 +221,12 @@
       "sha256": "7118d1336046701b31ef625976624aa766a8d87cc2f5ef02bb9931b7c4d94677"
     },
     "docs/hardware/edge-box-design.md": {
-      "size": 17043,
-      "sha256": "ebd86149ff00d4dfc556098b751d6279dbe5bc07395c741353fe37dd438e455e"
+      "size": 17375,
+      "sha256": "fd93e8487890a654af66d60d98027c339aae53ec5be54f76aabb9cada3ee24b4"
+    },
+    "docs/hardware/perception-requirements.md": {
+      "size": 15907,
+      "sha256": "f2be5ebbfbc0ea3e5648b57bcc0f72001875d329654c93acb90f627f93b87f47"
     },
     "docs/manuals/01-产品概述.md": {
       "size": 5534,
