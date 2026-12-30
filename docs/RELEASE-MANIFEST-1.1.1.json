@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "edbffa4f5d6ab55044b90963deb2a6378497d6eb",
+  "source_commit": "ef96d68a12c5d3ebe280a9f3cf1f5fd95a3c1abb",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 83085,
-      "sha256": "92216678b1d015b0dc39ef442ec8420616782668d1715cb5200f357d01f2883c"
+      "size": 86249,
+      "sha256": "1da3aa160ee9f9220226d1fc0f4642f0a4030df997c5629757222bad172250a7"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -21,12 +21,12 @@
       "sha256": "b0d04dfe4682e8f8d4a83cd523fec1e9d683ead29ae4f107c87abdff03a7d9e4"
     },
     "docs/ACCEPTANCE-TEST-CATALOG.md": {
-      "size": 7880,
-      "sha256": "01a7a9d7ab9fa37421b0f8bfeb98354d0a57b838adb3b97c4ee93cba2f677e44"
+      "size": 8092,
+      "sha256": "0e06a91649ce57ed8f3377c54cde6c8ab3b16719b508bbb85b10dfecad1401bf"
     },
     "docs/DOCUMENT-CONTROL.md": {
-      "size": 8784,
-      "sha256": "36015e63a17cfeb4f79cd851ee334c08caca431f02ee329a3a0ed36f5d4eaa01"
+      "size": 9387,
+      "sha256": "1d8c5e6d3be140d207cd76d5ebe9c32039aee652e6cc74ecd07340f3302d8185"
     },
     "docs/DOCUMENTATION-STANDARDS.md": {
       "size": 86051,
@@ -37,12 +37,12 @@
       "sha256": "4b06d0c9b1844ee7c2c9673cebf63a1db40f2205e56870d0b2d0c6d605631129"
     },
     "docs/README.md": {
-      "size": 12999,
-      "sha256": "175856b8f6df88f27540f69854972f492a0e649a0b41430db7f3f183aae16004"
+      "size": 13309,
+      "sha256": "df3f57440b6310dd1a6be45acc16a66b81faf44c2ab643543f26fa7f416b0fef"
     },
     "docs/STANDARDS.md": {
-      "size": 90976,
-      "sha256": "94a954d9166c69bfb8e88659286e93f3f1243ff04b779f85e67b837ef6d73c6d"
+      "size": 91386,
+      "sha256": "31d07fcb893a491c144d0cb9667e15aaf89cfd272857270f557dae8b61df1eab"
     },
     "docs/TERMINOLOGY-AND-NAMING.md": {
       "size": 62821,
@@ -99,6 +99,10 @@
     "docs/acceptance/STG-0/manifest.md": {
       "size": 2790,
       "sha256": "8830db783261a27c1f4a92eb181c62d17f158ef0807ee4afd2cc919110e0d75c"
+    },
+    "docs/acceptance/verification-tiers.md": {
+      "size": 6285,
+      "sha256": "fba8b6face55a6090a1670b1cb41ae2f30283f93a1dddb5247b38e95726801f0"
     },
     "docs/adr/ADR-000-template.md": {
       "size": 774,
@@ -269,8 +273,8 @@
       "sha256": "a68b4c30fa9780cc879de95f81ddcaaa1c48b1c208afcefa5e41d393ea1ddd71"
     },
     "docs/manuals/09-版本发布流程.md": {
-      "size": 19914,
-      "sha256": "6384a3bd1b3dc3d98695cbf9ccdfebfd57b72dacbb94c30a966f6b78497781f8"
+      "size": 20567,
+      "sha256": "e2844e3751ff7fd908354a96a4ed32c65fc7f47402ab6ffcdf95536dd97a0d89"
     },
     "docs/manuals/10-密钥轮换.md": {
       "size": 1593,
@@ -336,6 +340,10 @@
       "size": 984,
       "sha256": "98ad4f3036f8b26dce97e25ba0ff363a65dbb7f90906620b255d758bbe173bd8"
     },
+    "docs/release/version-and-build-identity.md": {
+      "size": 5710,
+      "sha256": "786cf9cfcaaf42d1a0c43a4bd0e4558d80c44f71375e3d7272ae4707b30aae12"
+    },
     "docs/release/zlm-fork-statement.md": {
       "size": 1320,
       "sha256": "50079ac86f0f6a6aa776829b8799447586c95d67ae5e57edc6b3fcda944afd02"
@@ -369,8 +377,8 @@
       "sha256": "557e29700b8625fa17938a2109d3f0d7142cf9c779984d0a3a1f8d396041ea50"
     },
     "docs/team/perception-group-plan.md": {
-      "size": 13207,
-      "sha256": "0705ba2aeae0e1a90892208e46122d54dc2709f2fede19dfea46d3f999416a6b"
+      "size": 13403,
+      "sha256": "78bd5a596b1d4de289a7b92c84fd0b10dc7a16373df51c59fe0a1f3a85e78429"
     },
     "docs/team/personal-development-plan.md": {
       "size": 59169,
