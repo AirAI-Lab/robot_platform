@@ -223,8 +223,8 @@ export function checkMatrix(rows: MatrixRow[], instance: Json): string[] {
 }
 
 const UNSUPPORTED_KEYWORDS = [
-  "oneOf", "anyOf", "not", "patternProperties", "dependencies", "dependentRequired", "dependentSchemas",
-  "propertyNames", "minItems", "maxItems", "uniqueItems", "contains", "multipleOf", "minProperties", "maxProperties",
+  "oneOf", "not", "patternProperties", "dependencies", "dependentRequired", "dependentSchemas",
+  "propertyNames", "uniqueItems", "contains", "multipleOf", "minProperties", "maxProperties",
 ];
 
 function isObject(v: unknown): v is Json {
@@ -262,7 +262,7 @@ function typeOk(v: unknown, t: string): boolean {
 const DATE_TIME_RE = /^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2})$/;
 
 /**
- * 最小结构校验：只实现本契约用到的关键字。返回问题描述（空数组为通过）。
+ * 最小结构校验：只实现契约用到的关键字（含 anyOf 与数组长度 minItems / maxItems）。返回问题描述（空数组为通过）。
  * 遇到会影响判定而未支持的关键字时报「校验器不支持」，不静默放行。
  */
 export function validateSchema(schema: Schema, instance: unknown, root: Schema, path = "$"): string[] {
@@ -325,6 +325,16 @@ export function validateSchema(schema: Schema, instance: unknown, root: Schema, 
   }
   if (Array.isArray(instance) && isObject(schema.items)) {
     instance.forEach((item, i) => issues.push(...validateSchema(schema.items as Schema, item, root, `${path}[${i}]`)));
+  }
+  if (Array.isArray(instance)) {
+    if (typeof schema.minItems === "number" && instance.length < schema.minItems) issues.push(`${path}: 元素个数不得少于 ${schema.minItems}`);
+    if (typeof schema.maxItems === "number" && instance.length > schema.maxItems) issues.push(`${path}: 元素个数不得多于 ${schema.maxItems}`);
+  }
+  if (Array.isArray(schema.anyOf)) {
+    const branches = (schema.anyOf as Schema[]).map((sub) => validateSchema(sub, instance, root, path));
+    if (branches.length > 0 && !branches.some((branch) => branch.length === 0)) {
+      issues.push(`${path}: 不满足任一分支（${branches.map((b) => b[0] ?? "").filter(Boolean).join("；")}）`);
+    }
   }
   for (const sub of (schema.allOf as Schema[] | undefined) ?? []) {
     issues.push(...validateSchema(sub, instance, root, path));

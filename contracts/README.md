@@ -17,7 +17,7 @@ contracts/
 │   ├── inspection-task.v1.json    # 双载体统一巡检/建图任务（v1.1：mission_type；v1.2 加性：target_position、crossCarrierParams；v1.3：事件触发类别词表与调度条件必填显式化）
 │   ├── task-command.v1.json       # 云→载任务命令（幂等键+超时+安全网关；v1.2 加性：顶层 target_position / hover_seconds / inspect_height_m；2026-12-30 描述修订：载荷内 source_event_id、source_hints 退役登记）
 │   ├── task-progress.v1.json      # 载→云任务进度（v1.1：mapping phase 语义分离；多航点执行进度字段提案见 drafts/）
-│   ├── inference-event.v1.json    # 推理事件信封（v1.1 event_id 放宽；v1.2 加性 frame_ts_ms 事件侧帧锚点——与 video-frame-pose 配对双件套）
+│   ├── inference-event.v1.json    # 推理事件信封（v1.1 event_id 放宽；v1.2 加性 frame_ts_ms 事件侧帧锚点——与 video-frame-pose 配对双件套；v1.3 加性：检测项可选轨迹键 track_*，开关缺省关闭）
 │   ├── telemetry.v1.json          # 载体遥测（30s 心跳，QoS0）
 │   ├── carrier-status.v1.json     # 载体状态（online/offline/degraded/autonomous）
 │   ├── slam-map.v1.json           # SLAM 地图元数据（独立契约，B 方案）
@@ -31,7 +31,6 @@ contracts/
 │   ├── rest/video-viewer-lease.v1.yaml       # 云端观看租约接口（草案）
 │   ├── heartbeat-ack-local-fallback.v1.json  # 心跳回执可选对象 localFallback（草案）
 │   ├── task-progress-waypoint-progress.md    # 任务进度多航点执行进度字段提案（未实现）
-│   └── inference-event-tracking-fields.md    # 推理事件检测项可选轨迹键（已实现，字段登记草案）
 ├── samples/                  # 契约样例消息（联调与消费方自测用；与 Schema 同批维护）
 │   ├── video-frame-pose.v1.local-slam.json   # 位姿流样例（LOCAL_SLAM，回放数据）
 │   └── obstacle-event.v1.*.json   # 障碍事件样例（合法 6 份、应拒绝 4 份，按对照表矩阵核对）
@@ -77,13 +76,15 @@ contracts/
 
 > **已确认（2026-12-22）**：v1.x 正式字段 `cross_carrier_confirmation.inspect_height_m`/`hover_seconds` 已随 task-command.v1 落地；telemetry.v1 词表口径已补（sim 前缀+容忍）；mission_type 维持 `inspection`（不新增单点枚举）。`task-command.v1` 的 v1.2 为加性修订：结构只增不改不删，导出类型名不变；`video-frame-pose.v1.json` 本批未动，两仓夹具哈希守卫不变（该文件变更时的同步办法见差距登记第五节第 4 条）。`inspection-task.v1` 的 v1.3（2026-12-27）：`inspection-task.v1.json` 登记 `$defs/eventTriggerCategory` 并把调度的条件必填与互斥写成结构约束（修订前只读核对现网任务表无定时与事件触发任务，收紧零影响），过渡键 `payload.mission_type`、`source_event_id`、`source_hints` 的正式位置与退役时点见上表；`video-frame-pose.v1.json` 与 `telemetry.v1.json` 完成描述修订（结构不变，两仓夹具按 `docs/design/frame-pose-contract-gaps.md` 的修订记录替换副本并更新守卫）；新增 `cloud-frame.v1.json` 收编关键帧转发主题。2026-12-30（过渡键下线第二步，`task-command.v1.json` 描述修订，结构不变）：`source_event_id`、`source_hints` 退役登记——载体侧无业务读取，`source_event_id` 改平台内部存储、`source_hints` 移出载荷；三端顺序为空间智能平台前端停发与后端改读内部存储 → 契约登记删除（本次）→ 两载体仓无需改动；平台校验器与前端组装的改动与本次修订同窗合入。
 
+> **推理事件 v1.3（2026-12-30，加性修订，待冻结裁决合入）**：`inference-event.v1.json` 在 `payload.detections[]` 新增六个可选轨迹键 `track_id`、`track_state`、`track_age_frames`、`track_history_len`、`track_history`、`track_lost_reason`（形状与语义取自已并入正式目录的字段登记草案；轨迹点为原图像素坐标、左上原点，与同一检测项 `bbox` 同源同空间、不截断，经感知侧实测确认；`frame_idx` 通道内单调、重连后重置）。按第 2 节版本策略属「加可选字段」，标题版本位记 v1.3、文件名不变、不进必填；旧消费者忽略未知键零影响。生成类型 `contracts/gen/types/inference-event.v1.ts` 重生成，导出的接口名随标题版本位由 `InferenceEventV12` 改为 `InferenceEventV13`（与 v1.2 先例一致，仓内无其它引用）。本仓新增四份推理事件样例（开关开启态一份、应拒绝三份），契约检查脚本新增轨迹键核对与自测用例；最小结构校验器补 `anyOf` 与数组长度关键字。登记提交对象字节：11595 字节，SHA-256 `cd550ee84f566d8e5d0d278bee51beed5d20093af616d3c19d82ad354bed5442`。生产方边缘推理框架已实现（开关缺省关闭），开启态样例待感知侧补入；平台侧消费方式待确认；两载体仓无副本、不需更新。
+
 ## 3. Codegen 命令（三端引用）
 
 正式接线规范见 [`CODEGEN.md`](CODEGEN.md)。本节保留命令摘要，冲突时以 `CODEGEN.md` 为准。
 
 快速接线指南见 [`CODEGEN-QUICKSTART.md`](CODEGEN-QUICKSTART.md)。
 
-本仓的漂移检查 `npm run check:contracts`（`contracts/gen/check.ts`）只编译、不落盘：生成结果与 `contracts/gen/types/` 的已提交文件按规范化行尾逐字节比对（缺失、多余或内容不同均判失败），并做跨 Schema 一致性核对（推理事件信封的 `channel_id` 与位姿流的 `channel`：类型、长度约束一致且描述互指），同时核对障碍事件的档位与动作矩阵（《避障等级对照表》`obstacle-tier-mapping.md` 的两张表、巡检任务契约的任务策略枚举与 `samples/` 下的障碍事件样例：合法样例须通过结构校验与矩阵核对，应拒绝样例须被拒，矩阵每行至少一个合法样例）。`npm run check:contracts -- --self-test` 只跑矩阵与样例判定的内存用例，不编译、不写文件。重生成用 `npm run gen:contracts`，写入时沿用磁盘上已有文件的行尾。检查模式不写文件，避免 Windows 检出（CRLF）被改写成 LF 后主检出出现仅行尾不同的修改。
+本仓的漂移检查 `npm run check:contracts`（`contracts/gen/check.ts`）只编译、不落盘：生成结果与 `contracts/gen/types/` 的已提交文件按规范化行尾逐字节比对（缺失、多余或内容不同均判失败），并做跨 Schema 一致性核对（推理事件信封的 `channel_id` 与位姿流的 `channel`：类型、长度约束一致且描述互指），同时核对障碍事件的档位与动作矩阵（《避障等级对照表》`obstacle-tier-mapping.md` 的两张表、巡检任务契约的任务策略枚举与 `samples/` 下的障碍事件样例：合法样例须通过结构校验与矩阵核对，应拒绝样例须被拒，矩阵每行至少一个合法样例），并核对推理事件检测项的轨迹键（`samples/` 下的推理事件样例：开关开启态样例须通过结构校验，应拒绝样例须被拒；六个轨迹键须登记为可选且不进检测项必填）。`npm run check:contracts -- --self-test` 只跑矩阵与样例判定、退役过渡键登记与推理事件轨迹键的内存用例，不编译、不写文件。重生成用 `npm run gen:contracts`，写入时沿用磁盘上已有文件的行尾。检查模式不写文件，避免 Windows 检出（CRLF）被改写成 LF 后主检出出现仅行尾不同的修改。
 
 ### TypeScript（robotdog_runtime / edge_agent / uav_runtime / carrier-core）
 
@@ -121,9 +122,9 @@ npx json-schema-to-typescript contracts/schemas/workorder.v1.json \
 
 | 端 | 引用契约 | 消费方式 |
 |---|---|---|
-| **spatial_platform**（云） | 全部 11 类主题（媒体事件为规划中、未实装）+ workorder/inspection-task/task-command | MQTT 发布订阅 + jsonschema2pojo 生成 DTO；EdgeEventListener 消费 inference-event.v1（v1.2 帧锚点）；数字孪生 3D 消费 video-frame-pose.v1（配对+插值+置信圈渲染）；cloud-frame 只作人工查看 |
+| **spatial_platform**（云） | 全部 11 类主题（媒体事件为规划中、未实装）+ workorder/inspection-task/task-command | MQTT 发布订阅 + jsonschema2pojo 生成 DTO；EdgeEventListener 消费 inference-event.v1（v1.2 帧锚点；v1.3 检测项可选轨迹键的消费方式待平台侧确认，无副本、不需改守卫）；数字孪生 3D 消费 video-frame-pose.v1（配对+插值+置信圈渲染）；cloud-frame 只作人工查看 |
 | **robotdog_runtime / uav_runtime**（载体） | task-command / task-progress / telemetry / carrier-status / **video-frame-pose（生产方）** | json-schema-to-typescript 生成类型；3581 安全网关执行命令前置检查；帧位姿生产者（模拟已备/真机后续） |
-| **edge_infer**（边缘感知） | inference-event.v1（现网已实现；v1.2 帧锚点已并入推理框架主干）/ ota / cloud-frame.v1（现网已发布，按 v1.0 登记）；media-event 为规划中主题，现网未实装 | 线格式以 inference-event.v1.json 为验收基准（本 Schema 即从 framework.cpp 实测回写）；事件侧 frame_ts_ms 锚点已并入推理框架主干 |
+| **edge_infer**（边缘感知） | inference-event.v1（现网已实现；v1.2 帧锚点与 v1.3 检测项可选轨迹键均已并入推理框架主干，轨迹开关缺省关闭）/ ota / cloud-frame.v1（现网已发布，按 v1.0 登记）；media-event 为规划中主题，现网未实装 | 线格式以 inference-event.v1.json 为验收基准（本 Schema 即从 framework.cpp 实测回写）；事件侧 frame_ts_ms 锚点已并入推理框架主干；轨迹键的开关开启态样例由感知侧补入本仓 `samples/` |
 | **edge_agent**（站点大脑） | workorder / inference-event（本地分级）/ task-command（L2 白名单） | 自本版起以 workorder.v1 为数据库模型基线 |
 
 ### SLAM 地图契约（B 方案）
