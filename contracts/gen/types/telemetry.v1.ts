@@ -64,6 +64,9 @@ export interface TelemetryV1 {
   heartbeat: {
     sequence: number;
     uptime_seconds: number;
+    /**
+     * 运行时版本串（可选）。取值形态由生产方既有实现决定，现网为「运行时标识@产品版本」（如 uav_runtime@1.1.1）；「产品版本 · 构建标识」组合串形态在本字段启用前另行加性修订。消费方原样展示；比较版本只取其中的产品版本分量（X.Y.Z），不按整串比较
+     */
     runtime_version?: string;
     site_id?: string;
   };

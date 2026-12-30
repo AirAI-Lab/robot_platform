@@ -179,4 +179,4 @@ robot_platform 仓内已存在 `protocol/schemas/`（state.v1 / edge_config_v3 /
 | 4 | 端到端实测（真实收发一条消息） | 测试-QA | 消息轨迹证据 |
 
 **规则**：新增主题类（如未来的 `workorder/#`、`media/#` 实装）未过第 3 项不得宣布"已接入"；ACL 变更走 PR 评审 + 热加载，禁止改 fail-closed 为 allow-all。
-- **心跳回执顶层可选字段 `agent_version`（加性草案）**：边缘推理框架每次心跳回执携带框架版本号，平台据此刷新设备详情「边缘框架版本」。字段定义见 `contracts/drafts/heartbeat-ack-local-fallback.v1.json`；旧版边缘不带该字段时平台行为不变。
+- **心跳回执顶层可选字段 `agent_version`（加性草案）**：边缘推理框架每次心跳回执携带框架上报的运行时版本串（形态为「产品版本 · 构建标识」，如 `1.1.1 · aa0eecde2b55`；`inference-event.v1.json` 的 `model_version` 与本字段同口径，字段名为历史命名），平台原样显示并据此刷新设备详情「边缘框架版本」，比较版本只取「·」之前的产品版本分量。字段定义见 `contracts/drafts/heartbeat-ack-local-fallback.v1.json`；旧版边缘不带该字段时平台行为不变。
