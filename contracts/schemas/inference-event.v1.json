@@ -103,7 +103,7 @@
         "task_id": { "type": "string", "description": "任务级上报标识（巡检任务关联，可选）" },
         "channel_id": { "type": "string", "description": "视频通道（可选；云端优先读外层 channel_id）。与外层 channel_id 同义，词表同 video-frame-pose.v1 的 channel（站点视频通道表的通道标识）" },
         "target_key": { "type": "string", "description": "显式场景目标键（可选，统一 schema）" },
-        "model_version": { "type": "string", "description": "框架版本（FRAMEWORK_VERSION）" },
+        "model_version": { "type": "string", "description": "框架上报的运行时版本串，取值形态为「产品版本 · 构建标识」（产品版本为 X.Y.Z，构建标识为部署源提交的短哈希，中间用一个「·」加空格分隔）；消费方原样展示，比较版本只取「·」之前的产品版本分量。字段名为历史命名，不表示模型版本" },
         "inference_time_ms": { "type": "number", "minimum": 0 },
         "frame_count": { "type": "integer", "minimum": 0 },
         "frame_width": { "type": "integer", "minimum": 1 },

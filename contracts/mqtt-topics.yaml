@@ -258,7 +258,7 @@ legacy_in_deployment:
   - topic: "device/+/config/ack"
     consumer: spatial_platform
     disposition: 通道配置 ack（edge_config_v3 体系，归属 protocol/schemas/）
-  # 回执可选顶层字段 agent_version（字符串）：边缘框架版本号（加性，旧版边缘不带该字段时平台行为不变）；定义见 contracts/drafts/heartbeat-ack-local-fallback.v1.json
+  # 回执可选顶层字段 agent_version（字符串）：框架上报的运行时版本串「产品版本 · 构建标识」（加性，旧版边缘不带该字段时平台行为不变）；定义见 contracts/drafts/heartbeat-ack-local-fallback.v1.json
   - topic: "edge_cloud/+/config/heartbeat_ack"
     consumer: spatial_platform
     disposition: 协同心跳 ack（LOCAL/CLOUD 模式协商，edge_config_v3 体系）

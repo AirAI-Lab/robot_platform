@@ -75,7 +75,7 @@ export interface Payload {
    */
   target_key?: string;
   /**
-   * 框架版本（FRAMEWORK_VERSION）
+   * 框架上报的运行时版本串，取值形态为「产品版本 · 构建标识」（产品版本为 X.Y.Z，构建标识为部署源提交的短哈希，中间用一个「·」加空格分隔）；消费方原样展示，比较版本只取「·」之前的产品版本分量。字段名为历史命名，不表示模型版本
    */
   model_version: string;
   inference_time_ms: number;

@@ -91,7 +91,7 @@
       "properties": {
         "sequence": { "type": "integer", "minimum": 0 },
         "uptime_seconds": { "type": "number", "minimum": 0 },
-        "runtime_version": { "type": "string", "maxLength": 64 },
+        "runtime_version": { "type": "string", "maxLength": 64, "description": "运行时版本串（可选）。取值形态由生产方既有实现决定，现网为「运行时标识@产品版本」（如 uav_runtime@1.1.1）；「产品版本 · 构建标识」组合串形态在本字段启用前另行加性修订。消费方原样展示；比较版本只取其中的产品版本分量（X.Y.Z），不按整串比较" },
         "site_id": { "type": "string", "maxLength": 128 }
       }
     },
