@@ -122,7 +122,7 @@ npx json-schema-to-typescript contracts/schemas/workorder.v1.json \
 
 | 端 | 引用契约 | 消费方式 |
 |---|---|---|
-| **spatial_platform**（云） | 全部 11 类主题（媒体事件为规划中、未实装）+ workorder/inspection-task/task-command | MQTT 发布订阅 + jsonschema2pojo 生成 DTO；EdgeEventListener 消费 inference-event.v1（v1.2 帧锚点；v1.3 检测项可选轨迹键的消费方式待平台侧确认，无副本、不需改守卫）；数字孪生 3D 消费 video-frame-pose.v1（配对+插值+置信圈渲染）；cloud-frame 只作人工查看 |
+| **spatial_platform**（云） | 全部 11 类主题（媒体事件为规划中、未实装）+ workorder/inspection-task/task-command | MQTT 发布订阅 + jsonschema2pojo 生成 DTO；EdgeEventListener 消费 inference-event.v1（v1.2 帧锚点；v1.3 检测项可选轨迹键当前不消费，平台侧已确认（要求显式上限与标识作用域、三类跟踪标识互不隶属），无副本、不需改守卫）；数字孪生 3D 消费 video-frame-pose.v1（配对+插值+置信圈渲染）；cloud-frame 只作人工查看 |
 | **robotdog_runtime / uav_runtime**（载体） | task-command / task-progress / telemetry / carrier-status / **video-frame-pose（生产方）** | json-schema-to-typescript 生成类型；3581 安全网关执行命令前置检查；帧位姿生产者（模拟已备/真机后续） |
 | **edge_infer**（边缘感知） | inference-event.v1（现网已实现；v1.2 帧锚点与 v1.3 检测项可选轨迹键均已并入推理框架主干，轨迹开关缺省关闭）/ ota / cloud-frame.v1（现网已发布，按 v1.0 登记）；media-event 为规划中主题，现网未实装 | 线格式以 inference-event.v1.json 为验收基准（本 Schema 即从 framework.cpp 实测回写）；事件侧 frame_ts_ms 锚点已并入推理框架主干；轨迹键的开关开启态样例由感知侧在其仓内提供（`test/tracking-contract@40585ff`），本仓 `samples/` 登记的开启态样例为结构校验样例 |
 | **edge_agent**（站点大脑） | workorder / inference-event（本地分级）/ task-command（L2 白名单） | 自本版起以 workorder.v1 为数据库模型基线 |

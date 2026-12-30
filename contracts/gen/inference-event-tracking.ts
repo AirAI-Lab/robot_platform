@@ -13,7 +13,7 @@
  * 3. `track_history` 的显式上限为 64（运行建议值 10，实现侧钳制不在本仓登记）：恰好 64 点通过，65 点被拒且拒绝原因为元素个数上限。
  *
  * 结构校验复用 `obstacle-matrix.ts` 的最小校验器（支持 anyOf、数组长度、枚举、引用等本契约用到的关键字）。
- * `--self-test` 用内存样例核对上述规则（含负例与 Schema 自身的守卫），不读样例目录、不写文件。
+ * `--self-test` 用内存样例核对上述规则（含负例、三类已登记丢失原因的正向用例与 Schema 自身的守卫），不读样例目录、不写文件。
  */
 
 import { readdir, readFile } from "node:fs/promises";
@@ -181,7 +181,7 @@ function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
 
-/** 内存用例：用真实 Schema 核对开启态样例通过、四类负例被拒、轨迹点上限边界（64 过、65 拒且原因为上限）、关闭态与降级载荷通过，以及 Schema 登记住掉后的报错。 */
+/** 内存用例：用真实 Schema 核对开启态样例通过、四类负例被拒、轨迹点上限边界（64 过、65 拒且原因为上限）、三类已登记丢失原因的正向用例、关闭态与降级载荷通过，以及 Schema 登记住掉后的报错。 */
 export async function selfTestInferenceEventTracking(): Promise<{ total: number; failures: string[] }> {
   const schema = JSON.parse(await readFile(join(repoRoot, schemaRel), "utf8")) as Json;
   const failures: string[] = [];
@@ -262,6 +262,14 @@ export async function selfTestInferenceEventTracking(): Promise<{ total: number;
   lostItemOk.track_state = "lost";
   lostItemOk.track_lost_reason = "out_of_frame";
   expect("lost 条目带已登记原因通过", validateSchema(schema, lostOk, schema), true);
+
+  for (const reason of ["low_confidence", "source_interrupted"] as const) {
+    const lostWithReason = clone(base);
+    const item = ((lostWithReason.payload as Json).detections as Json[])[0];
+    item.track_state = "lost";
+    item.track_lost_reason = reason;
+    expect(`lost 条目带原因 ${reason} 通过`, validateSchema(schema, lostWithReason, schema), true);
+  }
 
   expect("Schema 六键登记且不进 required", checkTrackingRegistration(schema), true);
 
