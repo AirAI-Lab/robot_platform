@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "eb53d3cacdb0e50d64155d0237126fecba3ae059",
+  "source_commit": "77939313a68aa037be387907740128079df8fb71",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 112886,
-      "sha256": "b70188436f4a6f3d8b131c1a5ddb99297d833f8dd3032644c4e75eb9da57b49c"
+      "size": 113890,
+      "sha256": "a6b4ef3f43956ed0475815a35a44504fb85b0793c886848f7e96cadc2e5c0c64"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,8 +33,8 @@
       "sha256": "2f1110385bdadcbb1002c150debf290870f7995a7cdedc5f7212d901a320ecef"
     },
     "docs/PLAN.md": {
-      "size": 43586,
-      "sha256": "530621990dbe75d535e7115a2b6429f49ae23c54a3fb7703bb0504071d122eee"
+      "size": 43782,
+      "sha256": "71522487c0e9f159774ae9abdbbe4ae87742d96d8759c60ecdb03d5755849efd"
     },
     "docs/README.md": {
       "size": 14072,
@@ -217,8 +217,8 @@
       "sha256": "9e4b0176853d766344da60325270d67120261f88ecb0b2087454c98c11a4fe6e"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 30969,
-      "sha256": "9e3118be773a4bf5699842d9384ce8674fa0994672f8f3422b700697ca0b2369"
+      "size": 32013,
+      "sha256": "9df2aede6b14966818aa06cb2d9e4f57d1fbd8015a08b4192e115215bfb79bd7"
     },
     "docs/design/protocol-contracts-merge-plan.md": {
       "size": 6580,
@@ -373,8 +373,8 @@
       "sha256": "fd5de7929bff7e6c4fb08cd6b22306db58545df96ce6cab3ce347e0f6c380417"
     },
     "docs/team/governance-group-plan.md": {
-      "size": 19959,
-      "sha256": "9a7756c8f37df84d120787818d37229e60e0cbb90c6bae46e48410ccad9d0764"
+      "size": 20155,
+      "sha256": "7ab2a6450efef2f1312d894fd21242cdec5fef02a5e8b117ea458daecc72f525"
     },
     "docs/team/newcomer-onboarding.md": {
       "size": 16147,
