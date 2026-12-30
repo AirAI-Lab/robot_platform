@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "de049ef7e169672eeaeb6282fd590ea5ef8088b0",
+  "source_commit": "e1b93dcf596a76f366fdd7786f1f5f7ded506a6f",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 105005,
-      "sha256": "f44fd9dc463efbdaac10eb6a91aad672775a2d195b79f319d42f87e6da200c56"
+      "size": 105760,
+      "sha256": "a7c7e2ba9ac48c77f665cd42ee121cd98e31106bcdd865d536564d221a6ea874"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -381,8 +381,8 @@
       "sha256": "78bd5a596b1d4de289a7b92c84fd0b10dc7a16373df51c59fe0a1f3a85e78429"
     },
     "docs/team/personal-development-plan.md": {
-      "size": 60674,
-      "sha256": "aaca129265ba30470daca8aa8c519704f7c6772ea2ddae5fe2d8d58ea9fcacb5"
+      "size": 113167,
+      "sha256": "c781bd22440630dc440e39092879fcc773c249850f17baf1e1819807dd391b99"
     },
     "docs/team/platform-group-plan.md": {
       "size": 18983,
