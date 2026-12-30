@@ -1,7 +1,7 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "8f4863bff6c7bede10bee520974bd5f293799f2b",
+  "source_commit": "53bc15fc2c39b53d32c90858041cf9be96759f36",
   "description": "",
   "files": {
     "CHANGELOG.md": {
@@ -49,8 +49,8 @@
       "sha256": "ef187afbc96cecb500ce6bf83432cdf7aea6f2e0af62ba9e427796dae424bc34"
     },
     "docs/TEXT-AND-PATH-CONVENTIONS.md": {
-      "size": 17248,
-      "sha256": "bee97ecfe62954bd1be6ef390991c884cf166cdd0449fab1dfa1b9a3ed8e65d0"
+      "size": 17249,
+      "sha256": "1002e7dcb03e3f0c9df25d96462ead75e9617e8485531b99a3027e1c4394998d"
     },
     "docs/acceptance/STG-0/G0-01-object-registry-plan.md": {
       "size": 4235,
