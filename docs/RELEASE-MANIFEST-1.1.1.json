@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "587a397e48bebc21a8d91f8f1387887a9cfac9fe",
+  "source_commit": "6164a42af3a98db2a867bf48ae0ba2a659777e54",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 101522,
-      "sha256": "71fe66de872007968a55433b7410a84bc149564d9054f84f00d01a914462e29f"
+      "size": 101982,
+      "sha256": "356b6f54100674f17a4da5bf97c816e86ae9e9fdd6495858f5fac691b5d782b5"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -69,8 +69,8 @@
       "sha256": "74a9eecf3447060e3425268d005d77d2c7b2c0ebca6f43cae6fa7456422e9877"
     },
     "docs/acceptance/STG-0/G0-03-truth-review-guide.md": {
-      "size": 6473,
-      "sha256": "76c05e03cbf0423e092b39d75770dee83962ce4f61a2962bd6f455254e7f42ca"
+      "size": 6551,
+      "sha256": "7b8e4d3d4c2c8d3c6599e1e835fdaaf11103662ca8a4d593f29de74478fc3206"
     },
     "docs/acceptance/STG-0/G0-04-fixed-camera-projection.md": {
       "size": 1165,
