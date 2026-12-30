@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "ca4df41d478a859cb12e2a0c79c98ce8e723c0c8",
+  "source_commit": "80cdde495ba3e13db9a90ea5af289fc9e7a28af6",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 122429,
-      "sha256": "a9dc30922d4be38c00c4c6d84a857ba2ce2a380eb907f3b17679ddda7e0109b5"
+      "size": 123156,
+      "sha256": "a2688f6502524e712a177a2fd8267378fc4c86ca1b7ac128a4daabcddea8eae0"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -214,7 +214,7 @@
     },
     "docs/design/inspection-task-contract-gaps.md": {
       "size": 63821,
-      "sha256": "937d3196380b3eebd1578b6e04601f44922f22885cc953ddcf00ebb34790d674"
+      "sha256": "6e5d17aeaffb26a2e48b851557c08de59536833a5169e7ed087d692147ddeedb"
     },
     "docs/design/legacy-technical-issues-review.md": {
       "size": 32889,
