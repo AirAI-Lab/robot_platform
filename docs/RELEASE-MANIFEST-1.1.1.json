@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "dfcee5bd2f472b649dca1642444fa19a5d5cd1cb",
+  "source_commit": "d7370aa897e9ed5ce26da966337fb06a88ab44f4",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 99899,
-      "sha256": "7eb9c24baffe22253fb9ce4404ec7a3269e759ff7e0955fd6deac6f4486fc2aa"
+      "size": 100683,
+      "sha256": "5cde668fad72e89d821c7ea8a6fbc71d4c10947268b072c66afb87523c5cef6c"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -97,12 +97,20 @@
       "sha256": "ba85e5708e4edcf893b5fc9304447cab18192165058a27f13446ae913b6f1357"
     },
     "docs/acceptance/STG-0/README.md": {
-      "size": 2766,
-      "sha256": "a1f28367a29adc40557f25ef6a1f43bcbe7d61a193c89c6ad9934fe5ad103f10"
+      "size": 3075,
+      "sha256": "f41f464fb2f4a67a0ce68e5b148ed01b5144e117167f063f09b0bd53d9a55de3"
+    },
+    "docs/acceptance/STG-0/failure-attribution-template.md": {
+      "size": 3821,
+      "sha256": "86948d99b1b220264c3789c5dd427bcd16d263964b0ea90dba70e98a118f09f8"
+    },
+    "docs/acceptance/STG-0/location-confidence-candidates.md": {
+      "size": 4418,
+      "sha256": "9558ba9486300021afbadc5d9312cc8cca7132a08d3e4566ba87795f4ea1ccdc"
     },
     "docs/acceptance/STG-0/manifest.md": {
-      "size": 2878,
-      "sha256": "5dfb1a927bcd94d10ca775cc807ea98ad42cbf9e1f035a7b320becb7025ca8a0"
+      "size": 3460,
+      "sha256": "88b4446a2e9446fe864ee821c4d78078465cf04fb13a042e16d84f4919e2fa76"
     },
     "docs/acceptance/ci-and-push-policy.md": {
       "size": 7216,
