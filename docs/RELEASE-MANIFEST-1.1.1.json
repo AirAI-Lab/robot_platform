@@ -1,7 +1,7 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "2f56de2eb9dc8a81a0383bba4cf5276f3a71afd0",
+  "source_commit": "ac6e713a3cfd877e9af2730a5f731ee6bbf0cc25",
   "description": "",
   "files": {
     "CHANGELOG.md": {
@@ -229,8 +229,8 @@
       "sha256": "3b5bffde57644bd4bf74699dc665da641333cb78a497b0b3230cd2d977eae20b"
     },
     "docs/design/task-progress-action-results.md": {
-      "size": 3304,
-      "sha256": "fda31cb7940f3db12f0351f2cd86a14d5c0a1de1927405f137174e812c4e046a"
+      "size": 3305,
+      "sha256": "a9105c725735cd42bc2eb6ddc8ac1e71760577875db555f5cbba029ad0394b31"
     },
     "docs/design/video-projection-contract-check.md": {
       "size": 7665,
