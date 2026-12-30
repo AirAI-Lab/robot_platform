@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "2851ff30f35a45390d8bc0f4e8e4bbebb4ebe633",
+  "source_commit": "77939313a68aa037be387907740128079df8fb71",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 109262,
-      "sha256": "7121712efd31202a40bfd532402e6de7a77e8bfb633876aab7bab7a3fd4d987f"
+      "size": 113890,
+      "sha256": "a6b4ef3f43956ed0475815a35a44504fb85b0793c886848f7e96cadc2e5c0c64"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,12 +33,12 @@
       "sha256": "2f1110385bdadcbb1002c150debf290870f7995a7cdedc5f7212d901a320ecef"
     },
     "docs/PLAN.md": {
-      "size": 43093,
-      "sha256": "83dfe7f17271d6121b12f4b36c130a74e30dc181c3258ab4e26493e227c26d68"
+      "size": 43782,
+      "sha256": "71522487c0e9f159774ae9abdbbe4ae87742d96d8759c60ecdb03d5755849efd"
     },
     "docs/README.md": {
-      "size": 14039,
-      "sha256": "2e7017486718ce23747a96c974d93c4ee4edd05e5e9c35eb3aef6f9be253da79"
+      "size": 14072,
+      "sha256": "d9788b016ef4c68ac0889d0f5022df9bee9a1dd84bf08ce9379493cccc1e7df6"
     },
     "docs/STANDARDS.md": {
       "size": 91934,
@@ -208,21 +208,25 @@
       "size": 12283,
       "sha256": "e0400f682d4337edec738520f0a39a41a5da2bbdb49d2f43c326ac17cd120433"
     },
+    "docs/design/inference-event-track-fields.md": {
+      "size": 4572,
+      "sha256": "cd7649ff059d67d5fc76ef60582516366f3a36abffb6df375638bdf9a50f07ef"
+    },
     "docs/design/inspection-task-contract-gaps.md": {
-      "size": 63821,
-      "sha256": "937d3196380b3eebd1578b6e04601f44922f22885cc953ddcf00ebb34790d674"
+      "size": 61779,
+      "sha256": "9e4b0176853d766344da60325270d67120261f88ecb0b2087454c98c11a4fe6e"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 30969,
-      "sha256": "9e3118be773a4bf5699842d9384ce8674fa0994672f8f3422b700697ca0b2369"
+      "size": 32013,
+      "sha256": "9df2aede6b14966818aa06cb2d9e4f57d1fbd8015a08b4192e115215bfb79bd7"
     },
     "docs/design/protocol-contracts-merge-plan.md": {
       "size": 6580,
       "sha256": "f0c671c2001c191f3b3d060665755fb1fc6070ae9949c0ccef5ddbda7c70372a"
     },
     "docs/design/task-command-payload-tightening-design.md": {
-      "size": 10513,
-      "sha256": "3b5bffde57644bd4bf74699dc665da641333cb78a497b0b3230cd2d977eae20b"
+      "size": 7489,
+      "sha256": "177a1eebfd6b2c25806a91d650a25051442000571cce47ac4abc9e07008116c1"
     },
     "docs/design/video-projection-contract-check.md": {
       "size": 7665,
@@ -365,12 +369,12 @@
       "sha256": "7fc686573a05df9f8a76799b886e17f0f943b0ab126dde3617a55aed74a1b6aa"
     },
     "docs/team/carrier-group-plan.md": {
-      "size": 19680,
-      "sha256": "46871865f41d04f6700d7add429ebd9378c25b3b7d6181eec19da2a5cdc96eed"
+      "size": 20168,
+      "sha256": "fd5de7929bff7e6c4fb08cd6b22306db58545df96ce6cab3ce347e0f6c380417"
     },
     "docs/team/governance-group-plan.md": {
-      "size": 19732,
-      "sha256": "beaa6f2924fa82f96d3ef1d2c7009dabcd8704572baaab5aa0fd23f9893e8dc8"
+      "size": 20155,
+      "sha256": "7ab2a6450efef2f1312d894fd21242cdec5fef02a5e8b117ea458daecc72f525"
     },
     "docs/team/newcomer-onboarding.md": {
       "size": 16147,
@@ -385,8 +389,8 @@
       "sha256": "781fe1b5f0f62328e354574e1ffcad2f23efa26ef8277bb2561989debcc2a063"
     },
     "docs/team/platform-group-plan.md": {
-      "size": 20789,
-      "sha256": "84c13b43df13359df9358466deaa4e2fdb666ce9a73e1eab767424c8a494f90d"
+      "size": 21063,
+      "sha256": "f1b118c18624965ecd00c95dffa1f8467a57ff84ce7215955275237ecaa04be8"
     },
     "docs/team/repo-position-mapping.md": {
       "size": 17117,
@@ -429,8 +433,8 @@
       "sha256": "58a3ebe26c2bf3cf939c969b573da91be72b5422d2bdedb27b04095c63191f9f"
     },
     "docs/team/team-capability-matrix.md": {
-      "size": 18360,
-      "sha256": "af10ed384e94a175c867561486f2062c8add1b4b73a21c27843c6686279fabd5"
+      "size": 18480,
+      "sha256": "fde54e3a4dea98fbbc040091746dab622e476693d7964c6f56a4a968d3277c50"
     },
     "docs/team/team-plan.md": {
       "size": 29826,

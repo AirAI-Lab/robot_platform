@@ -30,7 +30,8 @@ contracts/
 │   ├── README.md            # 草案索引、冻结前置与主题登记片段
 │   ├── rest/video-viewer-lease.v1.yaml       # 云端观看租约接口（草案）
 │   ├── heartbeat-ack-local-fallback.v1.json  # 心跳回执可选对象 localFallback（草案）
-│   └── task-progress-waypoint-progress.md    # 任务进度多航点执行进度字段提案（未实现）
+│   ├── task-progress-waypoint-progress.md    # 任务进度多航点执行进度字段提案（未实现）
+│   └── inference-event-tracking-fields.md    # 推理事件检测项可选轨迹键（已实现，字段登记草案）
 ├── samples/                  # 契约样例消息（联调与消费方自测用；与 Schema 同批维护）
 │   ├── video-frame-pose.v1.local-slam.json   # 位姿流样例（LOCAL_SLAM，回放数据）
 │   └── obstacle-event.v1.*.json   # 障碍事件样例（合法 6 份、应拒绝 4 份，按对照表矩阵核对）
