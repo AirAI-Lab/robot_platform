@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "72c4b43ddbbd4a39eeabc7434a87b8a91aba8cb4",
+  "source_commit": "65407d8ddcbef02acb35ace2a1584b987ef22648",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 118353,
-      "sha256": "a6c1b20219064181caa13741fc5b9a463b5bb991152b1e0d1587ef9c25bfee14"
+      "size": 118850,
+      "sha256": "87df78c397e0b557fbb37d9783cd0df5aacbe81024d683c22267c996d087f379"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,12 +33,12 @@
       "sha256": "2f1110385bdadcbb1002c150debf290870f7995a7cdedc5f7212d901a320ecef"
     },
     "docs/PLAN.md": {
-      "size": 44089,
-      "sha256": "f807f97a9a77642aff61980b4f37a06d407025f89176c71e0f51cfa2f06a0c15"
+      "size": 45200,
+      "sha256": "5e735615582bd9c8e7cae73f62b475402e31c789e0a87f7439aa8ea9c712eda7"
     },
     "docs/README.md": {
-      "size": 14072,
-      "sha256": "d9788b016ef4c68ac0889d0f5022df9bee9a1dd84bf08ce9379493cccc1e7df6"
+      "size": 14216,
+      "sha256": "099255ec8af652412a80d4fa179d6177ff3fe94d2ece50a7bad916939aa86d4f"
     },
     "docs/STANDARDS.md": {
       "size": 91934,
@@ -209,16 +209,16 @@
       "sha256": "e0400f682d4337edec738520f0a39a41a5da2bbdb49d2f43c326ac17cd120433"
     },
     "docs/design/inference-event-track-fields.md": {
-      "size": 6277,
-      "sha256": "4d1237bac80b39fa88e217f085b73a5b0ca7a885bd497ca7f4b0d4889d1372ba"
+      "size": 4572,
+      "sha256": "cd7649ff059d67d5fc76ef60582516366f3a36abffb6df375638bdf9a50f07ef"
     },
     "docs/design/inspection-task-contract-gaps.md": {
       "size": 63821,
       "sha256": "937d3196380b3eebd1578b6e04601f44922f22885cc953ddcf00ebb34790d674"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 32013,
-      "sha256": "9df2aede6b14966818aa06cb2d9e4f57d1fbd8015a08b4192e115215bfb79bd7"
+      "size": 32682,
+      "sha256": "1069110337d732eb8312927a03eef9b40c9f3baa824d75d4296c0463d05d4d01"
     },
     "docs/design/protocol-contracts-merge-plan.md": {
       "size": 6580,
@@ -337,8 +337,12 @@
       "sha256": "b6675476f4d73d8adb87888cf4cbe76770e23ee391a3d91c62c84537521d61db"
     },
     "docs/release/exemption-review.md": {
-      "size": 15972,
-      "sha256": "7f7c60d0f53eecf28b9eec65c3d7b4de3a8fc3ffcd7cab4dcabf90441fd7225b"
+      "size": 18380,
+      "sha256": "073e74b363863dcf5c2e6d4b02db424f0ccdd20d03a3da79c36f24a96f091022"
+    },
+    "docs/release/post-release-pending-items.md": {
+      "size": 11988,
+      "sha256": "1882d7d34120f512993ad97296dec9e55836f9405ab6813cec5c613156a1f999"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
@@ -389,8 +393,8 @@
       "sha256": "781fe1b5f0f62328e354574e1ffcad2f23efa26ef8277bb2561989debcc2a063"
     },
     "docs/team/platform-group-plan.md": {
-      "size": 21063,
-      "sha256": "f1b118c18624965ecd00c95dffa1f8467a57ff84ce7215955275237ecaa04be8"
+      "size": 21726,
+      "sha256": "139d913edf95c54e5169c4687b4a3426718f73067736c64a9e30c5f2f73ca64b"
     },
     "docs/team/repo-position-mapping.md": {
       "size": 17117,
