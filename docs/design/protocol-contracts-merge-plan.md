@@ -62,7 +62,7 @@
 - 两套校验（`check:contracts` 与 `scripts/validate_video_relay_contracts.py`，含测试）切换前后各跑一次，结果一致。
 - 样例与反例逐文件核对：迁移动作不改变任何样例内容。
 - 文档索引核对与契约漂移检查通过；`git diff --check` 干净。
-- `protocol/README.md`、`docs/manuals/05-接入协议.md`、`docs/repository-guide.md`、`docs/DOCUMENT-CONTROL.md` 第 6 节目录树中的路径引用逐处读回。
+- `protocol/README.md`、`docs/manuals/05-接入协议.md`、`docs/repository-guide.md`、`docs/DOCUMENTATION-STANDARDS.md` 第 13.6 节目录树中的路径引用逐处读回。
 - MQTT 主题表条目与 Schema 文件一一对应，无悬空登记。
 
 ## 6. 不做的事
