@@ -108,7 +108,7 @@
 | `docs/architecture/digital-twin-3d-landing-plan.md` | 数字孪生三维落地计划 | 1.1.1 |
 | `docs/archive/navigation-framework-evaluation-20261220.md` | 导航框架评估 | 2026-12 |
 | `docs/archive/ros2-zero-copy-evaluation-20261220.md` | ROS 2 零拷贝评估 | 2026-12 |
-| `docs/design/` | 设计说明：巡检任务与命令回路的契约差距、载荷收紧、视频投影核对、帧位姿契约、回调转发架构、遗留技术问题复核表、协议目录与契约中枢合并方案 | 1.1.1 |
+| `docs/design/` | 设计说明：巡检任务与命令回路的契约差距、载荷收紧、视频投影核对、帧位姿契约、推理事件轨迹字段落位、回调转发架构、遗留技术问题复核表、协议目录与契约中枢合并方案 | 1.1.1 |
 | `docs/evaluation/external-evaluation-guide.md` | 外部评估任务说明 | 1.1.1 |
 
 | `docs/archive/` | 归档件：已完成使命的一次性执行件与历史评估件（清单见归档 README），历史发布材料仍留在 `docs/release/` 原位 | — |
