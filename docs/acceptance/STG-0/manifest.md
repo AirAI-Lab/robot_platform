@@ -14,6 +14,15 @@
 | G0-08 | MET-RPT | ≤10s | **passed** | `G0-08-standard-report.md`（P95 0.19s，`ccd77a8`，2026-12-19，`G0-08/report-generation-benchmark-20261219.md`） |
 | G0-09 | MET-EVIDENCE | 100% | **passed** | `G0-09-evidence-completeness.md`（42/42，`d4cdf03`，2026-12-18，`G0-09/g009-report-fields-20261218-230913.md`） |
 
+## 归因与候选命题辅助登记
+
+以下文件不是独立验收门，用于登记感知链路失效归因和定位可信候选；正式结论仍以上表验收门为准。
+
+| 文件 | 用途 | 状态 |
+|---|---|---|
+| `failure-attribution-template.md` | 固定检测、关联、标定、位姿、投影五类失效的登记列、状态口径与会签口径 | 模板已登记 |
+| `location-confidence-candidates.md` | 登记位姿假设有效率、误差椭圆覆盖率、误切换率上界与退化段投影偏差四项候选命题 | 候选登记，待载体侧语义会签 |
+
 ## 未达标门差距与建议行动
 
 | 门 | 当前差距 | 建议行动 |

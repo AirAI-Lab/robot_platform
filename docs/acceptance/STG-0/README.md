@@ -1,7 +1,7 @@
 # 校园技术验证阶段（STG-0）验收证据目录
 
 > 适用版本：1.1.1
-> 更新日期：2026-12-29
+> 更新日期：2026-12-30
 > 状态：正式
 
 **阶段：校园技术验证阶段（STG-0） | 证据口径：G0-01 ~ G0-09**
@@ -29,6 +29,13 @@
 | G0-07 | `G0-07-cross-carrier-review.md` | MET-CROSS | ≥1 次真实载体参与 |
 | G0-08 | `G0-08-standard-report.md` | MET-RPT | 生成 ≤10s |
 | G0-09 | `G0-09-evidence-completeness.md` | MET-EVIDENCE | 必填字段完整率 100% |
+
+## 辅助归因登记
+
+| 文件 | 用途 |
+|---|---|
+| `failure-attribution-template.md` | 登记检测、关联、标定、位姿、投影五类失效；不设独立验收门 |
+| `location-confidence-candidates.md` | 登记定位可信四项候选命题；待载体侧语义会签后才升级正式验收 |
 
 ## 证据状态
 
