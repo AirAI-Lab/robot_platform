@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "e49c14abddacabd94b6faff87faebc437611221a",
+  "source_commit": "2647cad95d632a71bdab1756c706d0cc872366e3",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 130637,
-      "sha256": "6e19d3002efc6cc98697bb0858dbe2afbc9e0dddf9aebec55b6d7ea1ddabc311"
+      "size": 130643,
+      "sha256": "5fae4e2e919ae9f89762999d0ac8d4498d5f7c0ccb30d3f9f3fcb31d3eb09b36"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,8 +33,8 @@
       "sha256": "cd71355d484b08b908a57a73c6ba1c06d768c514cf621e3111e6d8a2d8f8d4a2"
     },
     "docs/PLAN.md": {
-      "size": 50094,
-      "sha256": "935bfb05baf8955011d775ba0c787bb6cbd905dd53144d191c00fab046390ca0"
+      "size": 50124,
+      "sha256": "6d84ace6b43d1026d416b09c21aa41da041df2983e8187cc6b8b4ae8771ba183"
     },
     "docs/README.md": {
       "size": 15290,
