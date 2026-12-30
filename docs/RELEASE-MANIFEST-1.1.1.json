@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "62bd13a35b9acbedde52c4330df58f226e770d3c",
+  "source_commit": "f065d5b1f59bf9e15372614c2a768354f7a358ce",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 108134,
-      "sha256": "0b4a0850831717a0107b22dfbaed96da4d141dcfcc693cc634521b324d43bd33"
+      "size": 109218,
+      "sha256": "4a685ae22e14093c7ec268ad5f78b061dc25428bea5982231686c83285c3de31"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,8 +33,8 @@
       "sha256": "2f1110385bdadcbb1002c150debf290870f7995a7cdedc5f7212d901a320ecef"
     },
     "docs/PLAN.md": {
-      "size": 43093,
-      "sha256": "83dfe7f17271d6121b12f4b36c130a74e30dc181c3258ab4e26493e227c26d68"
+      "size": 43292,
+      "sha256": "40da2cf403e9dde87062d54b0283fb0e057478041edb1ebebd3c35f83db148e4"
     },
     "docs/README.md": {
       "size": 14039,
@@ -369,8 +369,8 @@
       "sha256": "46871865f41d04f6700d7add429ebd9378c25b3b7d6181eec19da2a5cdc96eed"
     },
     "docs/team/governance-group-plan.md": {
-      "size": 19732,
-      "sha256": "beaa6f2924fa82f96d3ef1d2c7009dabcd8704572baaab5aa0fd23f9893e8dc8"
+      "size": 19959,
+      "sha256": "9a7756c8f37df84d120787818d37229e60e0cbb90c6bae46e48410ccad9d0764"
     },
     "docs/team/newcomer-onboarding.md": {
       "size": 16147,
@@ -385,8 +385,8 @@
       "sha256": "781fe1b5f0f62328e354574e1ffcad2f23efa26ef8277bb2561989debcc2a063"
     },
     "docs/team/platform-group-plan.md": {
-      "size": 20789,
-      "sha256": "84c13b43df13359df9358466deaa4e2fdb666ce9a73e1eab767424c8a494f90d"
+      "size": 21063,
+      "sha256": "f1b118c18624965ecd00c95dffa1f8467a57ff84ce7215955275237ecaa04be8"
     },
     "docs/team/repo-position-mapping.md": {
       "size": 17117,
