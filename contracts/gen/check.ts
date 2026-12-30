@@ -13,9 +13,12 @@
  *    规划中的另须写 plan；契约说明里写的主题类数等于主题表分组注释的类别数。
  * 5. 障碍事件档位与动作矩阵核对（见 obstacle-matrix.ts）：《避障等级对照表》的两张表、巡检任务契约的任务策略枚举、
  *    障碍事件样例消息（合法样例须通过，应拒绝样例须被拒）。
- * 6. 次级守卫：`git diff --exit-code -- contracts/gen/types`。
+ * 6. 任务载荷退役过渡键登记核对（见 task-payload-keys.ts）：已退役的 `source_event_id`、`source_hints`
+ *    不得再被 `task-command.v1.json` 的 `payload` 说明列为放行的过渡键、不得登记为结构属性，
+ *    `payload` 不得改为封闭对象；`contracts/README.md`「过渡键登记」须保留退役登记行。
+ * 7. 次级守卫：`git diff --exit-code -- contracts/gen/types`。
  *
- * `--self-test`：只跑障碍事件矩阵与样例判定的内存用例，不编译、不写文件。
+ * `--self-test`：只跑障碍事件矩阵与样例判定、退役过渡键登记核对的内存用例，不编译、不写文件。
  *
  * 检查模式不落盘的原因：此前两种模式都把编译结果写回输出目录，而 Windows 检出的
  * 文件是 CRLF 行尾、索引里是 LF，改写后内容不变但文件字节变化，`git status` 会报出
@@ -28,6 +31,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { compile } from "json-schema-to-typescript";
 import { checkObstacleMatrix, selfTestObstacleMatrix } from "./obstacle-matrix.ts";
+import { checkTaskPayloadKeys, selfTestTaskPayloadKeys } from "./task-payload-keys.ts";
 
 type JsonSchema = {
   title?: string;
@@ -286,6 +290,14 @@ async function main(): Promise<void> {
       `obstacle matrix self-test: ${result.failures.length === 0 ? "PASS" : "FAIL"} (${result.total} cases, ${result.failures.length} failed)`,
     );
     if (result.failures.length > 0) process.exitCode = 1;
+    const keys = await selfTestTaskPayloadKeys();
+    for (const failure of keys.failures) {
+      console.error(`  - ${failure}`);
+    }
+    console.log(
+      `task payload keys self-test: ${keys.failures.length === 0 ? "PASS" : "FAIL"} (${keys.total} cases, ${keys.failures.length} failed)`,
+    );
+    if (keys.failures.length > 0) process.exitCode = 1;
     return;
   }
 
@@ -322,6 +334,7 @@ async function main(): Promise<void> {
   const crossIssues = checkCrossSchema(schemas);
   const topicTable = await checkTopicTable();
   const obstacle = await checkObstacleMatrix();
+  const taskPayloadKeys = await checkTaskPayloadKeys();
 
   if (writeOnly) {
     await mkdir(outputDir, { recursive: true });
@@ -330,7 +343,7 @@ async function main(): Promise<void> {
       await writeFile(outputPath, toEol(ts, await diskEol(outputPath)), "utf8");
       console.log(`generated ${outputPath}`);
     }
-    if (crossIssues.length > 0 || topicTable.issues.length > 0 || obstacle.issues.length > 0) {
+    if (crossIssues.length > 0 || topicTable.issues.length > 0 || obstacle.issues.length > 0 || taskPayloadKeys.issues.length > 0) {
       console.error(`cross-schema check: ${crossIssues.length > 0 ? "FAIL" : "PASS"}`);
       for (const issue of crossIssues) {
         console.error(`  - ${issue}`);
@@ -341,6 +354,10 @@ async function main(): Promise<void> {
       }
       console.error(`obstacle matrix check: ${obstacle.issues.length > 0 ? "FAIL" : "PASS"}`);
       for (const issue of obstacle.issues) {
+        console.error(`  - ${issue}`);
+      }
+      console.error(`task payload keys check: ${taskPayloadKeys.issues.length > 0 ? "FAIL" : "PASS"}`);
+      for (const issue of taskPayloadKeys.issues) {
         console.error(`  - ${issue}`);
       }
       process.exitCode = 1;
@@ -354,7 +371,7 @@ async function main(): Promise<void> {
   }
 
   // 检查模式：只比对，不写文件。
-  const issues: string[] = [...crossIssues, ...topicTable.issues, ...obstacle.issues];
+  const issues: string[] = [...crossIssues, ...topicTable.issues, ...obstacle.issues, ...taskPayloadKeys.issues];
   const onDisk = (await readdir(outputDir)).filter(name => name.endsWith(".ts")).sort();
   for (const [name, ts] of generated) {
     const outputPath = join(outputDir, name);
@@ -392,7 +409,7 @@ async function main(): Promise<void> {
       stdio: "inherit",
     });
     console.log(
-      `contract drift check: PASS (${generated.size} files compared, cross-schema PASS, topic table PASS: ${topicTable.count} categories / ${topicTable.entries} entries, ${obstacle.summary})`,
+      `contract drift check: PASS (${generated.size} files compared, cross-schema PASS, topic table PASS: ${topicTable.count} categories / ${topicTable.entries} entries, ${obstacle.summary}, task payload keys PASS)`,
     );
   } catch {
     console.error("contract drift check: FAIL");
