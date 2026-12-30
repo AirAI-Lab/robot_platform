@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "2647cad95d632a71bdab1756c706d0cc872366e3",
+  "source_commit": "c50498423db3e405a24ed484e794b61a62863025",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 130643,
-      "sha256": "5fae4e2e919ae9f89762999d0ac8d4498d5f7c0ccb30d3f9f3fcb31d3eb09b36"
+      "size": 131874,
+      "sha256": "d5ef65b2b18b16242a5d4c9102fc7ca2d924834a77b3a66ab4f94ca31fb04037"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,8 +33,8 @@
       "sha256": "cd71355d484b08b908a57a73c6ba1c06d768c514cf621e3111e6d8a2d8f8d4a2"
     },
     "docs/PLAN.md": {
-      "size": 50124,
-      "sha256": "6d84ace6b43d1026d416b09c21aa41da041df2983e8187cc6b8b4ae8771ba183"
+      "size": 50391,
+      "sha256": "f551430175cf319accb438917cc68fc00f069cdce21a47f2812f5a6a93f99148"
     },
     "docs/README.md": {
       "size": 15290,
@@ -225,8 +225,8 @@
       "sha256": "5dec68eae70fdc6310a01073b5897da9026477539fed3f6553d09781e0929ecb"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 32889,
-      "sha256": "6b184ad53c623839238b6671cf382dd4f366fd95062af3cb6ac47b9a49ce40a1"
+      "size": 48586,
+      "sha256": "49b3b4c1ccf4d2c2e3d8f51752f5e777c5ab19919e80e45629ea7fa1c373a57e"
     },
     "docs/design/protocol-contracts-merge-plan.md": {
       "size": 6580,
@@ -365,8 +365,8 @@
       "sha256": "073e74b363863dcf5c2e6d4b02db424f0ccdd20d03a3da79c36f24a96f091022"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 13098,
-      "sha256": "dae50e04f7503924d30eda652169351ceb5e485da1f13ff9d2a9294e8fc9d01a"
+      "size": 15448,
+      "sha256": "817aaf5bd01e872db0b9cb95804bbeb44e20e1a49c1ed131dda7352e379a4419"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
@@ -401,8 +401,8 @@
       "sha256": "fd5de7929bff7e6c4fb08cd6b22306db58545df96ce6cab3ce347e0f6c380417"
     },
     "docs/team/governance-group-plan.md": {
-      "size": 21301,
-      "sha256": "57547f813207ba966fde48736f64039505fbc7cd4a24f97a7bde593319f19a79"
+      "size": 21455,
+      "sha256": "bf2ca4fffc65a50b20bbfcb94c9aebb82c2239474b2a7851ee906c3917149f89"
     },
     "docs/team/newcomer-onboarding.md": {
       "size": 21613,
