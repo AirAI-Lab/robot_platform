@@ -96,7 +96,7 @@
 |---|---|---|---|---|
 | 产品-Product | Product | spatial_platform（需求侧只读） | 需求分析、信息架构、用户旅程、验收条件、页面/导航规划、展示名口径、客户反馈聚类 | 冻结产品范围、承诺SLA、直接写代码、推翻已Accepted ADR |
 | 架构-Architect | Architect | **robot_platform（契约/ADR/Schema唯一常驻写者）** | 五层架构守护、契约与MQTT主题表、ADR起草、跨仓依赖裁决、技术方案评审、反过度设计把关 | 跳过人类Owner合并契约PR、独自验收、兼任任何批次主执行 |
-| 审计-Auditor | Auditor | 全仓**只读** | 决策前置证据审计、批次独立复验、事实核查（代码/日志/文档比对）、专职挑战主执行与架构结论 | **担任任何批次主执行**、写业务仓、修复自己发现的问题、执行部署目录入口脚本或任何改变本机与现网状态的命令（禁止清单见《分层增量验证策略》第 4 节，`docs/acceptance/verification-tiers.md`；独立复核人自己的一次性构建容器例外见该清单第 3 条；事故复盘见 `docs/acceptance/independent-review-overreach-incident-review.md`） |
+| 审计-Auditor | Auditor | 全仓**只读** | 决策前置证据审计、批次独立复验、事实核查（代码/日志/文档比对）、专职挑战主执行与架构结论 | **担任任何批次主执行**、写业务仓、修复自己发现的问题、执行部署目录入口脚本或任何改变本机与现网状态的命令（禁止清单见《分层增量验证策略》第 4 节，`docs/acceptance/verification-tiers.md`；独立复核人自己的一次性构建容器例外见该清单第 3 条，文件操作一律绝对路径、解冲突只在自建工作树内见该清单第 7 条；事故复盘见 `docs/acceptance/independent-review-overreach-incident-review.md`） |
 
 ### 2.2 开发类（5个）
 
