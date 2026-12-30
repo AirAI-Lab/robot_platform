@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "587a397e48bebc21a8d91f8f1387887a9cfac9fe",
+  "source_commit": "37b129cd030045700515d359ae29ff9af84197f5",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 101522,
-      "sha256": "71fe66de872007968a55433b7410a84bc149564d9054f84f00d01a914462e29f"
+      "size": 102512,
+      "sha256": "405511b5d8893c25244f2c2ddb068e47cd11880f0381cc251843055c7036a09a"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -37,8 +37,8 @@
       "sha256": "260cae064c9689da6fe4392faa6a57cc1de8f5f58d7aff5409f672ec7c9d7535"
     },
     "docs/README.md": {
-      "size": 13860,
-      "sha256": "f98ba9157c7f29157c3b316861320a77f339321aa44588cce4e8d5e99e6550ba"
+      "size": 14039,
+      "sha256": "2e7017486718ce23747a96c974d93c4ee4edd05e5e9c35eb3aef6f9be253da79"
     },
     "docs/STANDARDS.md": {
       "size": 91934,
@@ -327,6 +327,10 @@
     "docs/plan-facts.yaml": {
       "size": 35545,
       "sha256": "b1fb2e2eb951fd7dfe0db7724a69407721386da9d5dcba9147b10db8e530b7c1"
+    },
+    "docs/release/ci-recovery-runbook.md": {
+      "size": 13788,
+      "sha256": "fe72ca3bae4b3c5a10ed7d4bbc2280e406e8777623e5dea1edaefaab5c978675"
     },
     "docs/release/exemption-review.md": {
       "size": 15972,
