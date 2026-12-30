@@ -1095,7 +1095,7 @@ toast 风暴或误导性报错（现场案例：观看租约 409、GET 轮询风
 | 主题 | 权威文档 |
 |---|---|
 | 文档结构、文首元数据、变更日志、索引写法 | `docs/DOCUMENTATION-STANDARDS.md` |
-| 文件权威关系、版本控制与归档规则 | `docs/DOCUMENT-CONTROL.md` |
+| 文件权威关系、版本控制与归档规则 | `docs/DOCUMENTATION-STANDARDS.md` 第 13 节 |
 | 术语与命名 | `docs/TERMINOLOGY-AND-NAMING.md` |
 | 文档总索引与新人路径 | `docs/README.md` |
 | 手册索引 | `docs/manuals/README.md` |

@@ -65,7 +65,7 @@
 | 读什么 | 仓内路径 | 何时需要 |
 |---|---|---|
 | 仓库门禁手册 | `docs/manuals/16-仓库门禁.md` | 第一次门禁失败时 |
-| 文档控制 | `docs/DOCUMENT-CONTROL.md` | 第一次写正式文档时 |
+| 文档控制 | 《文档规范》第 13 节 | 第一次写正式文档时 |
 | 验收目录 | `docs/ACCEPTANCE-TEST-CATALOG.md`、`docs/acceptance/` | 接到验收门相关任务时 |
 | 总体架构 | `docs/architecture/空地协同系统总体架构设计.md`、`docs/adr/` | 做跨仓设计时 |
 | 契约 | `contracts/README.md` | 接到跨仓接口任务时 |
