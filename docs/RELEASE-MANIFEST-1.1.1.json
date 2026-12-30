@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "7a923390cb7f7063a67f7d5ac61fc8f6e971bb33",
+  "source_commit": "1795151cc7acbd107a91569158432a6f03513373",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 144105,
-      "sha256": "426a144f11700d28b7f06dc08ec9998afea7e3fc03a7a5042cfaefa2318ceabd"
+      "size": 145274,
+      "sha256": "5d5500d888e7ad26a187a28669f09fbeb84cf2f9d91d15a9a75eefd7ab39506a"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,12 +33,12 @@
       "sha256": "ae5375d25168c3ceff31e3f7f13196ba9b11063bdab6f419d921ff1927645523"
     },
     "docs/PLAN.md": {
-      "size": 52049,
-      "sha256": "487e3a135ea44b90c4e05412f14589470fb5a26cd7e70004cff198869b496f20"
+      "size": 52265,
+      "sha256": "092dcca138c4246481a6ca8425db845329c94d4b96a63d95904ab7566a38d290"
     },
     "docs/README.md": {
-      "size": 15747,
-      "sha256": "50bef0e2d9a5a3669029f81c345b90f4f0ca293b1783d98c2c7081328ef522cd"
+      "size": 15879,
+      "sha256": "b2f5a849d31806e563704f536480eda4085695577fb0e537c9c10e556b20bafb"
     },
     "docs/STANDARDS.md": {
       "size": 92284,
@@ -117,8 +117,8 @@
       "sha256": "88b4446a2e9446fe864ee821c4d78078465cf04fb13a042e16d84f4919e2fa76"
     },
     "docs/acceptance/ci-and-push-policy.md": {
-      "size": 7429,
-      "sha256": "e46ce10907dc73a5c4f9e5694b02714a8aacc29abe2634fcfcdb80f56758437d"
+      "size": 12760,
+      "sha256": "8da63f7666f0d104dabbc8c6be9c7b455f8bfdca8cf74972c7bc76641e42d2e2"
     },
     "docs/acceptance/independent-review-overreach-incident-review.md": {
       "size": 9083,
@@ -357,8 +357,8 @@
       "sha256": "cfe62b6fd0c918bcbf70fc3718b75e4550a8c9b9108a874375914abb4e6c233e"
     },
     "docs/release/ci-recovery-runbook.md": {
-      "size": 15522,
-      "sha256": "b6675476f4d73d8adb87888cf4cbe76770e23ee391a3d91c62c84537521d61db"
+      "size": 20196,
+      "sha256": "c8aca792b9bbd2b0385909c69f2dbdc74aeae79120182ef18d93d86ccfc4a7bd"
     },
     "docs/release/default-credential-rotation-plan.md": {
       "size": 6677,
@@ -373,8 +373,8 @@
       "sha256": "b5b806508225263eb442535dda06b1b2baf77909b24218197aeef3e5c9373567"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 26594,
-      "sha256": "75f006ec161224bf970e22b99656fad982c5cdee5705f3d5833554af4bce1df8"
+      "size": 27186,
+      "sha256": "e598ebbe303c2d9f2c38b1bf58afdb19817f814ebcb7db517b308fbac4afe3a2"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
