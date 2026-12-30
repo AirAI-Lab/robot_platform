@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "83c711631675d73d3c6bfe399452bce7a73b32c2",
+  "source_commit": "072382cb209033680bc3c3bed5b92d6071fae038",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 146233,
-      "sha256": "33b726c48216843c635f3cc0f73b04ae20d800b16f1548930f6b3674b03f8add"
+      "size": 147475,
+      "sha256": "322894b552479ebf253d3789aa590821aff61e7e6467ba7b072b4d476a82adfc"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,8 +33,8 @@
       "sha256": "ae5375d25168c3ceff31e3f7f13196ba9b11063bdab6f419d921ff1927645523"
     },
     "docs/PLAN.md": {
-      "size": 52517,
-      "sha256": "70ecb698b2e17aa60efcbdf419d8f033b3bd197ca5bd123120afc6eaf6ec71e7"
+      "size": 52704,
+      "sha256": "295ebd31ef97504e7db22063d7fe5caf0c259195949deff1c493b3f7640e03d8"
     },
     "docs/README.md": {
       "size": 16008,
@@ -125,8 +125,8 @@
       "sha256": "c6d751807c3bb2aa03d618d22c9feb357fc5157f60ad431d7a12eeb56ae2d9c3"
     },
     "docs/acceptance/runtime-guard-governance.md": {
-      "size": 32681,
-      "sha256": "86ae0354e4ae103d087f34e459da972a46300e127de88cf146535dad40463165"
+      "size": 43502,
+      "sha256": "b4e472c358a527bf04ff02094cda5f13dc5b590e42248fadff805074651fc828"
     },
     "docs/acceptance/verification-tiers.md": {
       "size": 9874,
@@ -377,8 +377,8 @@
       "sha256": "d07d91e54b2588d2d3720d87c3e3e9d728944259199ef3ef96f0594f1401b888"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 27758,
-      "sha256": "cbbd408766e8ed700b40588cca8efc3b4c7b8022920fe6e6b525d7739ff37c3b"
+      "size": 27921,
+      "sha256": "3e944e3a3b0f58e68320933b84d1d2d9b76d6200e2e684f34678f4cd6622feb7"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
