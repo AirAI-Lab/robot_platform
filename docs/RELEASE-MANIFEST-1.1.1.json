@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "1e2edc1e5f6e8b350b6856b086a5e453863c289c",
+  "source_commit": "2026a809081e8c6b35474716d9dad4f06b9f25af",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 87030,
-      "sha256": "99b36d0d40b98653a308896ee5f03af7f3b479bed1d3daf4cfe0abaf096aac8b"
+      "size": 88969,
+      "sha256": "06831ddcf72b6b0fce480efd5d26fe9d97c081425b91cb20d391c384da86b7f0"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -25,24 +25,24 @@
       "sha256": "0e06a91649ce57ed8f3377c54cde6c8ab3b16719b508bbb85b10dfecad1401bf"
     },
     "docs/DOCUMENT-CONTROL.md": {
-      "size": 9387,
-      "sha256": "1d8c5e6d3be140d207cd76d5ebe9c32039aee652e6cc74ecd07340f3302d8185"
+      "size": 9560,
+      "sha256": "dc0d4b995a3d97a45b4e37be01fc98327f965110efe83c8b530ea8958193d5b7"
     },
     "docs/DOCUMENTATION-STANDARDS.md": {
       "size": 86051,
       "sha256": "67fd012410f65c1d9d09fbe783ad7485ac5b8ffe0068c906dcd605ecf29bffd6"
     },
     "docs/PLAN.md": {
-      "size": 37742,
-      "sha256": "4b06d0c9b1844ee7c2c9673cebf63a1db40f2205e56870d0b2d0c6d605631129"
+      "size": 37870,
+      "sha256": "001d9afeb39b979cad41caf6acfb58c235f8a5f761a72175deca505d702e6196"
     },
     "docs/README.md": {
-      "size": 13538,
-      "sha256": "d41174879200258784abb7bfd5dd7b817c2fb45160d21e9dc0146d307976c0ab"
+      "size": 13714,
+      "sha256": "b4e14c4610d71bc3c93cc32e6da24ab285cfac203cddd40df35b0c433408797e"
     },
     "docs/STANDARDS.md": {
-      "size": 91386,
-      "sha256": "31d07fcb893a491c144d0cb9667e15aaf89cfd272857270f557dae8b61df1eab"
+      "size": 91916,
+      "sha256": "8c32ebfce9d79f71b6957d49ad03346ca82e01524c7fe7f9395917b3e757d05d"
     },
     "docs/TERMINOLOGY-AND-NAMING.md": {
       "size": 62821,
@@ -100,9 +100,13 @@
       "size": 2790,
       "sha256": "8830db783261a27c1f4a92eb181c62d17f158ef0807ee4afd2cc919110e0d75c"
     },
+    "docs/acceptance/ci-and-push-policy.md": {
+      "size": 7216,
+      "sha256": "deaf9985f070a0a0c5b19ae979953064b8817369dd32128ba25c4b1bda744a0b"
+    },
     "docs/acceptance/verification-tiers.md": {
-      "size": 6285,
-      "sha256": "fba8b6face55a6090a1670b1cb41ae2f30283f93a1dddb5247b38e95726801f0"
+      "size": 6479,
+      "sha256": "a6b71b6176e71db144f669eeac570b876e36d85fe8975c739826af163488e67b"
     },
     "docs/adr/ADR-000-template.md": {
       "size": 774,
@@ -189,8 +193,8 @@
       "sha256": "cf3b51597d41467d01a22c7fb2c828a00be802c0f07e9ba88efae22ac4d596c7"
     },
     "docs/ci-action-versions.md": {
-      "size": 31117,
-      "sha256": "fb96193c87479115b6a4e2e2a274cb02dbfe523a36f20dd97a28f152b283b1cc"
+      "size": 31309,
+      "sha256": "230528b2c41bc194e1e4a36c06031c4ac5d00119d80fa4be9d05df4aa1652bb9"
     },
     "docs/compatibility-matrix.md": {
       "size": 8829,
@@ -277,8 +281,8 @@
       "sha256": "a68b4c30fa9780cc879de95f81ddcaaa1c48b1c208afcefa5e41d393ea1ddd71"
     },
     "docs/manuals/09-版本发布流程.md": {
-      "size": 20567,
-      "sha256": "e2844e3751ff7fd908354a96a4ed32c65fc7f47402ab6ffcdf95536dd97a0d89"
+      "size": 20561,
+      "sha256": "be06a9789bdea76fe0d8b369197755932812976475de74ec144a9ec7d6439dd7"
     },
     "docs/manuals/10-密钥轮换.md": {
       "size": 1593,
@@ -301,8 +305,8 @@
       "sha256": "1632d08ad9f3aca31a4d93943f9fe7ad1834803970e1d93f3aa1fa515080473b"
     },
     "docs/manuals/16-仓库门禁.md": {
-      "size": 59047,
-      "sha256": "218a002eedd12ef457e3d3dbffa4cf6b4b6d60565dedd8d15318e87e04dcd709"
+      "size": 59017,
+      "sha256": "653eabdb1a7d3f1890f6a63ae787995859035097541f5a58bbb0065f55161aef"
     },
     "docs/manuals/18-文档骨架与发布清单.md": {
       "size": 11871,
@@ -437,8 +441,8 @@
       "sha256": "af10ed384e94a175c867561486f2062c8add1b4b73a21c27843c6686279fabd5"
     },
     "docs/team/team-plan.md": {
-      "size": 29462,
-      "sha256": "75d1acc5904024213161b5c66237f7353c6fce0f5432d4650b275335fde8138b"
+      "size": 29441,
+      "sha256": "addfb554d1a325c3d2a8af9c925927c3f0c9526977ade62fd6602d3abb6be2b7"
     }
   }
 }
