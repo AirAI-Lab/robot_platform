@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "3f093e2202159921ac54436af191144ecee80cc1",
+  "source_commit": "65407d8ddcbef02acb35ace2a1584b987ef22648",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 117900,
-      "sha256": "3fb6bb672fa0614d58fdf32d52dbeaec0c4b1695a73cb0bb5dda652fa3865f99"
+      "size": 118850,
+      "sha256": "87df78c397e0b557fbb37d9783cd0df5aacbe81024d683c22267c996d087f379"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,8 +33,8 @@
       "sha256": "2f1110385bdadcbb1002c150debf290870f7995a7cdedc5f7212d901a320ecef"
     },
     "docs/PLAN.md": {
-      "size": 44179,
-      "sha256": "1119f08c5e416838c80f67d07bbf509c145e0b48935490323e284364ab673c75"
+      "size": 45200,
+      "sha256": "5e735615582bd9c8e7cae73f62b475402e31c789e0a87f7439aa8ea9c712eda7"
     },
     "docs/README.md": {
       "size": 14216,
@@ -217,8 +217,8 @@
       "sha256": "937d3196380b3eebd1578b6e04601f44922f22885cc953ddcf00ebb34790d674"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 32013,
-      "sha256": "9df2aede6b14966818aa06cb2d9e4f57d1fbd8015a08b4192e115215bfb79bd7"
+      "size": 32682,
+      "sha256": "1069110337d732eb8312927a03eef9b40c9f3baa824d75d4296c0463d05d4d01"
     },
     "docs/design/protocol-contracts-merge-plan.md": {
       "size": 6580,
@@ -341,8 +341,8 @@
       "sha256": "073e74b363863dcf5c2e6d4b02db424f0ccdd20d03a3da79c36f24a96f091022"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 11596,
-      "sha256": "400c5a4351fb5ce472b92def6aba5983ac3945bab0b2ad53023d3d271ce7c739"
+      "size": 11988,
+      "sha256": "1882d7d34120f512993ad97296dec9e55836f9405ab6813cec5c613156a1f999"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
@@ -393,8 +393,8 @@
       "sha256": "781fe1b5f0f62328e354574e1ffcad2f23efa26ef8277bb2561989debcc2a063"
     },
     "docs/team/platform-group-plan.md": {
-      "size": 21063,
-      "sha256": "f1b118c18624965ecd00c95dffa1f8467a57ff84ce7215955275237ecaa04be8"
+      "size": 21726,
+      "sha256": "139d913edf95c54e5169c4687b4a3426718f73067736c64a9e30c5f2f73ca64b"
     },
     "docs/team/repo-position-mapping.md": {
       "size": 17117,
