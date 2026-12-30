@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "22bcbb80968bf8509ceb75387f81b669bf96815e",
+  "source_commit": "de049ef7e169672eeaeb6282fd590ea5ef8088b0",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 103698,
-      "sha256": "9b9c4149aca5d0b6e1874f06346ac016563671f9e7f4a01a5aadebaf96e084c8"
+      "size": 105005,
+      "sha256": "f44fd9dc463efbdaac10eb6a91aad672775a2d195b79f319d42f87e6da200c56"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -381,8 +381,8 @@
       "sha256": "78bd5a596b1d4de289a7b92c84fd0b10dc7a16373df51c59fe0a1f3a85e78429"
     },
     "docs/team/personal-development-plan.md": {
-      "size": 59189,
-      "sha256": "8309758c916b4ec6c2fe7daf8a5a14df3a5e59f841b0a34fe67f91533fd4ab89"
+      "size": 60674,
+      "sha256": "aaca129265ba30470daca8aa8c519704f7c6772ea2ddae5fe2d8d58ea9fcacb5"
     },
     "docs/team/platform-group-plan.md": {
       "size": 18983,
@@ -393,48 +393,48 @@
       "sha256": "91a4984c8e37d29d34dc9fd5e11809b999a1bf3228cfccbc055758091947b994"
     },
     "docs/team/role-methods/carrier-role-methods.md": {
-      "size": 57912,
-      "sha256": "a5db4913a67e98a57b2b0cb0f805d9d286e2a07d679ceaff0b5a3c676c74e773"
+      "size": 57868,
+      "sha256": "6367a6f6d74a9b8863a95fac8c61acb4bc27b90834a0c390bbb1a751b108d373"
     },
     "docs/team/role-methods/flex-role-methods.md": {
-      "size": 8644,
-      "sha256": "a1931e20d9f73ddbd6ae791f2c04ece1063bacd74f40de2c3bf4095845f9942f"
+      "size": 8651,
+      "sha256": "8381232d4baf4d12eeb5a59d5c2a671dae66d3bf15b6d58a93f113f08b7f492a"
     },
     "docs/team/role-methods/governance-role-methods.md": {
-      "size": 48618,
-      "sha256": "1110c49a0d363b059fad22ed6861dda18839526b7bf0d39d9ef42a88dca0d38c"
+      "size": 48653,
+      "sha256": "6c663ae576db811cf61a23a1a385fa451029fe7f4cad86943caba3d486305bf4"
     },
     "docs/team/role-methods/hardware-role-methods.md": {
-      "size": 78103,
-      "sha256": "092b7708312824f24dd5502c81882bd51d796b5d3baaebbf15b2375e16eea164"
+      "size": 78061,
+      "sha256": "675666ceacf487730aad042f6b5590cab384d8a1e43181e79ce686cce10c945d"
     },
     "docs/team/role-methods/perception-role-methods.md": {
-      "size": 45224,
-      "sha256": "e935dd77b4b5333e3ca4cb31eea2879874c9ba5b3801a613f0061c7cd5e48c34"
+      "size": 45252,
+      "sha256": "4e4924f4f4319d1b5e23498fe809e2d80304100b7e5f2b5809eac79e6dd04527"
     },
     "docs/team/role-methods/platform-role-methods.md": {
-      "size": 83449,
-      "sha256": "937a753ee745641c5c9fac9189359a034011b8679d05f85fdcd74ac09c386711"
+      "size": 83553,
+      "sha256": "7a143aea5248314e305f9310ff38a8e9e80e934e52d6902267b92483563d0151"
     },
     "docs/team/role-methods/product-role-methods.md": {
-      "size": 24442,
-      "sha256": "1eb48e1e5999be75ee05e7c6c1854a282f9956fe3b1d1fc9674a01df5bb22b4f"
+      "size": 24463,
+      "sha256": "d619136a9088d2f20a7fbbf10ead31463882b83056c2aa5ae940fb1bc8a8178b"
     },
     "docs/team/role-methods/qa-role-methods.md": {
-      "size": 16368,
-      "sha256": "814f6a42d76ea5c41ace7fb7c16e73640532cd65aa1b59bf763410708e1303a9"
+      "size": 16382,
+      "sha256": "3b4c1e6ae9b58b24a51a0f8d42c0c673673971547f8345081089f8b35da0e723"
     },
     "docs/team/software-hardware-post-stage-tables.md": {
-      "size": 195582,
-      "sha256": "1454b52ce1597cf081d36b9ff4c62c3d306f9ab8887ba18e9fd7b594e7368638"
+      "size": 199030,
+      "sha256": "802293a31f932d938d1ac0dc2a6b4ab6346857ba0c5cd0ae5c4f9c6586a26719"
     },
     "docs/team/team-capability-matrix.md": {
       "size": 18360,
       "sha256": "af10ed384e94a175c867561486f2062c8add1b4b73a21c27843c6686279fabd5"
     },
     "docs/team/team-plan.md": {
-      "size": 29423,
-      "sha256": "de47dc80ad29c8e3ef3a955208bf07386052066a780baf364a210621ad206a75"
+      "size": 29826,
+      "sha256": "069358e820a1ab6b3c457c821fb409f9fc28ee9470ba7c2e368fd428eb98e8bc"
     }
   }
 }
