@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "dfcee5bd2f472b649dca1642444fa19a5d5cd1cb",
+  "source_commit": "6da0838deb36102abcc26a3af2c479545ad28fdf",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 99899,
-      "sha256": "7eb9c24baffe22253fb9ce4404ec7a3269e759ff7e0955fd6deac6f4486fc2aa"
+      "size": 100738,
+      "sha256": "c44cd0faf9fefd7124b6c1e4ea9b82e1b6915c24ad29d1a5cb9a6fe6f44c1b9c"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -189,8 +189,8 @@
       "sha256": "cf3b51597d41467d01a22c7fb2c828a00be802c0f07e9ba88efae22ac4d596c7"
     },
     "docs/ci-action-versions.md": {
-      "size": 31309,
-      "sha256": "230528b2c41bc194e1e4a36c06031c4ac5d00119d80fa4be9d05df4aa1652bb9"
+      "size": 33031,
+      "sha256": "3a500e98365822a0ca7fc6780df94ea244d3671cf9d456b5f7377cb96904686c"
     },
     "docs/compatibility-matrix.md": {
       "size": 8829,
@@ -293,8 +293,8 @@
       "sha256": "1632d08ad9f3aca31a4d93943f9fe7ad1834803970e1d93f3aa1fa515080473b"
     },
     "docs/manuals/16-仓库门禁.md": {
-      "size": 59017,
-      "sha256": "653eabdb1a7d3f1890f6a63ae787995859035097541f5a58bbb0065f55161aef"
+      "size": 61412,
+      "sha256": "cdd2b0774079107a2ba1b38f7afd4235d3e6040a53c7eaed0dd60b35f245cd5e"
     },
     "docs/manuals/18-文档骨架与发布清单.md": {
       "size": 12026,
