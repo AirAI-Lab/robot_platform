@@ -119,7 +119,7 @@
 |---|---|---|
 | `docs/ACCEPTANCE-TEST-CATALOG.md` | 校园技术验证阶段（STG-0）验收门与工程测试目录 | 1.1.1 |
 | `docs/acceptance/verification-tiers.md` | 分层增量验证策略：按改动影响面分四级选测与复核去重 | 1.1.1 |
-| `docs/acceptance/ci-and-push-policy.md` | 持续集成与推送策略：暂停期口径、恢复日（2027-01-05）十仓全量检查清单、分钟数优化清单 | 1.1.1 |
+| `docs/acceptance/ci-and-push-policy.md` | 持续集成与推送策略：暂停期口径、恢复日（2027-01-05）十仓全量检查清单、分钟数优化清单、频次与触发规则、运行分钟数护栏与降级顺序、暂停与恢复登记格式 | 1.1.1 |
 | `docs/acceptance/runtime-guard-governance.md` | 运行时守护与看门狗治理规范：四类保留清单与各仓落点、新增守卫责任表、阈值集中、健康状态模型、五类守卫异味、降级清单、存量分批与门禁指标提案 | 1.1.1 |
 | `docs/acceptance/independent-review-overreach-incident-review.md` | 独立复核越界触发核心栈重建事故复盘（2026-12-31）：时间线、影响面、原因、检测与恢复、纠正措施、经验教训 | 1.1.1 |
 | `docs/acceptance/STG-0/` | 校园技术验证阶段（STG-0）验收门 G0-01 至 G0-08 定义、状态与清单 | 校园技术验证阶段（STG-0） |
@@ -132,7 +132,7 @@
 | `docs/archive/v1.0.0-tag-move-checklist.md`、`docs/release/v1.0.2-tag-checklist.md` | v1.0.0 标签移动与 v1.0.2 打标签清单 | 已发布 |
 | `docs/release/release-notes-template.md`、`docs/release/release-acceptance-record-template.md` | 发布说明模板与验收记录模板 | 1.1.1 |
 | `docs/release/version-and-build-identity.md` | 版本号与构建标识口径：唯一产品版本号、发布后修复的登记方式、构建标识与功能卡落点 | 1.1.1 |
-| `docs/release/ci-recovery-runbook.md` | 持续集成恢复日执行单：恢复判定、十仓逐仓动作与读回、失败处置、分支保护补设、收尾登记 | 1.1.1 |
+| `docs/release/ci-recovery-runbook.md` | 持续集成恢复日执行单：恢复判定、十仓逐仓动作与读回、暂停期跳过标记核对、失败处置与定位、分支保护补设、收尾登记 | 1.1.1 |
 | `docs/release/ci-full-check-checklist.md` | 持续集成恢复后十仓全量检查清单（待执行）：远端头读回、工作流、触发方式、必须通过与已知跳过项、执行登记表 | 1.1.1 |
 | `docs/release/post-release-pending-items.md` | 发布后待办处置表：现在可做、需用户、已裁决暂缓或移出三栏 | 1.1.1 |
 | `docs/release/guard-governance-batch1-cards.md` | 运行时守护治理第一批任务卡：按仓拆分的 7 张卡（条目、验收判据、验证级别、互斥与顺序、不做清单），第二、三批归属与前置条件 | 1.1.1 |
