@@ -72,7 +72,7 @@ robot_platform/
     STANDARDS.md  DOCUMENTATION-STANDARDS.md  TERMINOLOGY-AND-NAMING.md
     RELEASE-MANIFEST-<版本>.json  repository-guide.md  compatibility-matrix.md  ci-action-versions.md
     team/        团队总体计划、分组计划、仓库与岗位匹配表、能力矩阵
-                 岗位与个人发展计划（personal-development-plan.md）及两份阶段全表（algorithm-post-stage-tables.md、software-hardware-post-stage-tables.md）
+                 岗位与个人发展计划（personal-development-plan.md）及阶段全表（software-hardware-post-stage-tables.md，含软件岗、硬件岗与算法岗）
                  岗位详细方法八份（role-methods/：感知、载体、硬件、平台、治理、产品、QA、机动），逐岗八节
     agents/      智能体组织设计与岗位指南
     adr/         架构决策记录（自 002 起）与模板
