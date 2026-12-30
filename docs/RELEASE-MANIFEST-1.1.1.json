@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "2c8bf2a95241a31c3a95f16876f1a8b9cd5dc592",
+  "source_commit": "ac6e713a3cfd877e9af2730a5f731ee6bbf0cc25",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 124399,
-      "sha256": "aae942a2d015772d395fadc2335a14eb703c8a571d5fd6131624640b63cfb13f"
+      "size": 127001,
+      "sha256": "2b2764984ef3c8302d588c03b804345fabd18eecbd06fe6ff9fa888e34b3545e"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,12 +33,12 @@
       "sha256": "2f1110385bdadcbb1002c150debf290870f7995a7cdedc5f7212d901a320ecef"
     },
     "docs/PLAN.md": {
-      "size": 45377,
-      "sha256": "67f4a3bd9871ff3a3367abd15d640464fe2efbe9ca075e9d38e8f7fb467cb909"
+      "size": 45852,
+      "sha256": "b5f87f617d2b88b2fa7b2a98aec1a4c9a6603ec9723325d35f23c806d55ec219"
     },
     "docs/README.md": {
-      "size": 14271,
-      "sha256": "7109aa570d1a58f120836e8917a94c6325d7b1d68608b00831c277ad1a351dc0"
+      "size": 14562,
+      "sha256": "c464c87bdd0f4fda1000e48012707d92172e2d15bd84899a98a7d44876999608"
     },
     "docs/STANDARDS.md": {
       "size": 91934,
@@ -213,8 +213,8 @@
       "sha256": "8ccb5b316c1fdfffc3534500b3d2d61dd14a49ca791f6aeb6a4853896221381b"
     },
     "docs/design/inspection-task-contract-gaps.md": {
-      "size": 65509,
-      "sha256": "07bf94c7c54fc259f565aaa5a810f7eb073fc7de6f358ddd524e8d212ae32b64"
+      "size": 68520,
+      "sha256": "5dec68eae70fdc6310a01073b5897da9026477539fed3f6553d09781e0929ecb"
     },
     "docs/design/legacy-technical-issues-review.md": {
       "size": 32889,
@@ -227,6 +227,10 @@
     "docs/design/task-command-payload-tightening-design.md": {
       "size": 10513,
       "sha256": "3b5bffde57644bd4bf74699dc665da641333cb78a497b0b3230cd2d977eae20b"
+    },
+    "docs/design/task-progress-action-results.md": {
+      "size": 3305,
+      "sha256": "a9105c725735cd42bc2eb6ddc8ac1e71760577875db555f5cbba029ad0394b31"
     },
     "docs/design/video-projection-contract-check.md": {
       "size": 7665,
@@ -317,8 +321,8 @@
       "sha256": "9accaddf6348462cbec90e6ec477b93eb0f7973163c8e6e6d2870290995a62c6"
     },
     "docs/manuals/19-商用合规口径.md": {
-      "size": 5134,
-      "sha256": "6e3bb658b329f5a42fd2052657295c87e850a2aad08ee7ef6774780770e9e548"
+      "size": 5356,
+      "sha256": "23a669a7bd1d9b60badd3a2a8468ead381293383e07a5628022e21b556cf0202"
     },
     "docs/manuals/README.md": {
       "size": 3051,
@@ -340,13 +344,17 @@
       "size": 15522,
       "sha256": "b6675476f4d73d8adb87888cf4cbe76770e23ee391a3d91c62c84537521d61db"
     },
+    "docs/release/default-credential-rotation-plan.md": {
+      "size": 6677,
+      "sha256": "54651ac9be3684a95153271c897a5f5241c6896f3d8d29aca54af0b8ec6d8d5a"
+    },
     "docs/release/exemption-review.md": {
       "size": 18380,
       "sha256": "073e74b363863dcf5c2e6d4b02db424f0ccdd20d03a3da79c36f24a96f091022"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 12183,
-      "sha256": "a577d4c48eb3eda51b43553ae05356c222ce46220dfce3caaf409d37d836df11"
+      "size": 13098,
+      "sha256": "dae50e04f7503924d30eda652169351ceb5e485da1f13ff9d2a9294e8fc9d01a"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
@@ -381,8 +389,8 @@
       "sha256": "fd5de7929bff7e6c4fb08cd6b22306db58545df96ce6cab3ce347e0f6c380417"
     },
     "docs/team/governance-group-plan.md": {
-      "size": 20927,
-      "sha256": "27cb246ec9bfdcc863c5cd7454c940075419d94ffd560e9931b093ea22d8b9c3"
+      "size": 21301,
+      "sha256": "57547f813207ba966fde48736f64039505fbc7cd4a24f97a7bde593319f19a79"
     },
     "docs/team/newcomer-onboarding.md": {
       "size": 16147,

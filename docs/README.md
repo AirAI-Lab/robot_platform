@@ -108,7 +108,7 @@
 | `docs/architecture/digital-twin-3d-landing-plan.md` | 数字孪生三维落地计划 | 1.1.1 |
 | `docs/archive/navigation-framework-evaluation-20261220.md` | 导航框架评估 | 2026-12 |
 | `docs/archive/ros2-zero-copy-evaluation-20261220.md` | ROS 2 零拷贝评估 | 2026-12 |
-| `docs/design/` | 设计说明：巡检任务与命令回路的契约差距、载荷收紧、视频投影核对、帧位姿契约、推理事件轨迹字段落位、到点动作词表 v2 与原因码词表草案说明、回调转发架构、遗留技术问题复核表、协议目录与契约中枢合并方案 | 1.1.1 |
+| `docs/design/` | 设计说明：巡检任务与命令回路的契约差距、载荷收紧、视频投影核对、帧位姿契约、推理事件轨迹字段落位、到点动作词表 v2 与原因码词表草案说明、任务进度动作级结果与媒体资产引用（差距登记第二批）、回调转发架构、遗留技术问题复核表、协议目录与契约中枢合并方案 | 1.1.1 |
 | `docs/evaluation/external-evaluation-guide.md` | 外部评估任务说明 | 1.1.1 |
 
 | `docs/archive/` | 归档件：已完成使命的一次性执行件与历史评估件（清单见归档 README），历史发布材料仍留在 `docs/release/` 原位 | — |
@@ -131,6 +131,7 @@
 | `docs/release/version-and-build-identity.md` | 版本号与构建标识口径：唯一产品版本号、发布后修复的登记方式、构建标识与功能卡落点 | 1.1.1 |
 | `docs/release/ci-recovery-runbook.md` | 持续集成恢复日执行单：恢复判定、十仓逐仓动作与读回、失败处置、分支保护补设、收尾登记 | 1.1.1 |
 | `docs/release/post-release-pending-items.md` | 发布后待办处置表：现在可做、需用户、已裁决暂缓或移出三栏 | 1.1.1 |
+| `docs/release/default-credential-rotation-plan.md` | 默认口令轮换计划：到期条件（公网部署前）、十仓演示默认口令条目位置、步骤、验证与负责人（不列取值） | 1.1.1 |
 | `docs/archive/naming-final-v1.md` | 命名终审记录 | v1 |
 | `docs/release/zlm-fork-statement.md` | 流媒体引擎定制分支说明文案 | 1.1.1 |
 | docs/release/v1.1.0-release-notes.md | v1.1.0 总发布说明（已执行） | v1.1.0 |
