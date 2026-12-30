@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "77939313a68aa037be387907740128079df8fb71",
+  "source_commit": "587c419df3362f74676dc466bcbf29369f0706c5",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 113890,
-      "sha256": "a6b4ef3f43956ed0475815a35a44504fb85b0793c886848f7e96cadc2e5c0c64"
+      "size": 115545,
+      "sha256": "b9a1d6289f866d28a307df47178460b882257e455659358e0845ca975722f21a"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -213,8 +213,8 @@
       "sha256": "cd7649ff059d67d5fc76ef60582516366f3a36abffb6df375638bdf9a50f07ef"
     },
     "docs/design/inspection-task-contract-gaps.md": {
-      "size": 61779,
-      "sha256": "9e4b0176853d766344da60325270d67120261f88ecb0b2087454c98c11a4fe6e"
+      "size": 63821,
+      "sha256": "937d3196380b3eebd1578b6e04601f44922f22885cc953ddcf00ebb34790d674"
     },
     "docs/design/legacy-technical-issues-review.md": {
       "size": 32013,
@@ -225,8 +225,8 @@
       "sha256": "f0c671c2001c191f3b3d060665755fb1fc6070ae9949c0ccef5ddbda7c70372a"
     },
     "docs/design/task-command-payload-tightening-design.md": {
-      "size": 7489,
-      "sha256": "177a1eebfd6b2c25806a91d650a25051442000571cce47ac4abc9e07008116c1"
+      "size": 10513,
+      "sha256": "3b5bffde57644bd4bf74699dc665da641333cb78a497b0b3230cd2d977eae20b"
     },
     "docs/design/video-projection-contract-check.md": {
       "size": 7665,
