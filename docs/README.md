@@ -134,6 +134,7 @@
 | `docs/release/ci-recovery-runbook.md` | 持续集成恢复日执行单：恢复判定、十仓逐仓动作与读回、失败处置、分支保护补设、收尾登记 | 1.1.1 |
 | `docs/release/ci-full-check-checklist.md` | 持续集成恢复后十仓全量检查清单（待执行）：远端头读回、工作流、触发方式、必须通过与已知跳过项、执行登记表 | 1.1.1 |
 | `docs/release/post-release-pending-items.md` | 发布后待办处置表：现在可做、需用户、已裁决暂缓或移出三栏 | 1.1.1 |
+| `docs/release/guard-governance-batch1-cards.md` | 运行时守护治理第一批任务卡：按仓拆分的 7 张卡（条目、验收判据、验证级别、互斥与顺序、不做清单），第二、三批归属与前置条件 | 1.1.1 |
 | `docs/release/default-credential-rotation-plan.md` | 默认口令轮换计划：到期条件（公网部署前）、十仓演示默认口令条目位置、步骤、验证与负责人（不列取值） | 1.1.1 |
 | `docs/archive/naming-final-v1.md` | 命名终审记录 | v1 |
 | `docs/release/zlm-fork-statement.md` | 流媒体引擎定制分支说明文案 | 1.1.1 |
