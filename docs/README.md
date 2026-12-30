@@ -129,6 +129,7 @@
 | `docs/archive/v1.0.0-tag-move-checklist.md`、`docs/release/v1.0.2-tag-checklist.md` | v1.0.0 标签移动与 v1.0.2 打标签清单 | 已发布 |
 | `docs/release/release-notes-template.md`、`docs/release/release-acceptance-record-template.md` | 发布说明模板与验收记录模板 | 1.1.1 |
 | `docs/release/version-and-build-identity.md` | 版本号与构建标识口径：唯一产品版本号、发布后修复的登记方式、构建标识与功能卡落点 | 1.1.1 |
+| `docs/release/ci-recovery-runbook.md` | 持续集成恢复日执行单：恢复判定、十仓逐仓动作与读回、失败处置、分支保护补设、收尾登记 | 1.1.1 |
 | `docs/archive/naming-final-v1.md` | 命名终审记录 | v1 |
 | `docs/release/zlm-fork-statement.md` | 流媒体引擎定制分支说明文案 | 1.1.1 |
 | docs/release/v1.1.0-release-notes.md | v1.1.0 总发布说明（已执行） | v1.1.0 |
