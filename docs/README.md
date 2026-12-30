@@ -116,7 +116,7 @@
 | 文档 | 一句话 | 适用版本 |
 |---|---|---|
 | `docs/ACCEPTANCE-TEST-CATALOG.md` | 校园技术验证阶段（STG-0）验收门与工程测试目录 | 1.1.1 |
-| `docs/acceptance/verification-tiers.md` | 分层增量验证策略：按改动影响面分四级选测与复核去重（草案，经确认合入后生效） | 1.1.1 |
+| `docs/acceptance/verification-tiers.md` | 分层增量验证策略：按改动影响面分四级选测与复核去重 | 1.1.1 |
 | `docs/acceptance/STG-0/` | 校园技术验证阶段（STG-0）验收门 G0-01 至 G0-08 定义、状态与清单 | 校园技术验证阶段（STG-0） |
 | `docs/release/v1.0.3-release-notes.md` | v1.0.3 总发布说明 | v1.0.3 |
 | `docs/release/v1.0.3-tag-checklist.md` | v1.0.3 打标签清单与读数 | v1.0.3 |
@@ -126,7 +126,7 @@
 | `docs/release/v1.0.0-release-notes.md`、`docs/release/v1.0.1-release-notes.md`、`docs/release/v1.0.2-release-notes.md` | v1.0.0 至 v1.0.2 发布说明 | 已发布 |
 | `docs/release/v1.0.0-tag-move-checklist.md`、`docs/release/v1.0.2-tag-checklist.md` | v1.0.0 标签移动与 v1.0.2 打标签清单 | 已发布 |
 | `docs/release/release-notes-template.md`、`docs/release/release-acceptance-record-template.md` | 发布说明模板与验收记录模板 | 1.1.1 |
-| `docs/release/version-and-build-identity.md` | 版本号与构建标识口径：唯一产品版本号、发布后修复的登记方式、构建标识与功能卡落点（草案，经确认合入后生效） | 1.1.1 |
+| `docs/release/version-and-build-identity.md` | 版本号与构建标识口径：唯一产品版本号、发布后修复的登记方式、构建标识与功能卡落点 | 1.1.1 |
 | `docs/release/naming-final-v1.md` | 命名终审记录 | v1 |
 | `docs/release/zlm-fork-statement.md` | 流媒体引擎定制分支说明文案 | 1.1.1 |
 | docs/release/v1.1.0-release-notes.md | v1.1.0 总发布说明（已执行） | v1.1.0 |
