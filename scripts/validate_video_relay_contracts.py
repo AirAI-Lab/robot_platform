@@ -6,7 +6,7 @@
 2. protocol/examples/video-relay/*.json —— 正例必须通过（schema + 语义规则），
    文件名含 ``.invalid.`` 的反例必须被拒绝；
 3. docs/design 四份设计文档中的 JSON 示例（占位符自动归一化）；
-4. 兄弟仓库（robot_dog / edge_infer / edge_infer_cloud，只读、可选）中的
+4. 兄弟仓库（robotdog_runtime / edge_infer / spatial_platform，只读、可选）中的
    schemaVersion 3 配置样例与静态守护（SLAM systemd 依赖隔离、新旧视频服务并行禁用）。
 
 退出码：0=PASS，1=FAIL，2=用法/环境错误。本脚本只读，不修改任何被校验文件。
