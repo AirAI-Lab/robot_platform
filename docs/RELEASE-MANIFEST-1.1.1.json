@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "baf5f4c7f3c5fc44d4e124dea3f67364f019e851",
+  "source_commit": "6f3376f4fa3694839ef0e048e6d0044f6829275c",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 92187,
-      "sha256": "5635f8560d02239d1a578d6fdca7265ee4e2259ade89673b03a6a866c8e8e529"
+      "size": 92786,
+      "sha256": "c8a0f112be61597c18c660f17530b1153fd8d60ef6e11cbe59afdfa269eea152"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -37,8 +37,8 @@
       "sha256": "4b06d0c9b1844ee7c2c9673cebf63a1db40f2205e56870d0b2d0c6d605631129"
     },
     "docs/README.md": {
-      "size": 13341,
-      "sha256": "50a548a8891b9eb4fe36aff97869d05661f08f0db7977817599b7bb0505d2943"
+      "size": 13383,
+      "sha256": "b8a20e00e5b83edbcfc5800cb527a706b5a855dc95c3166617a6886fb0117e56"
     },
     "docs/STANDARDS.md": {
       "size": 91386,
@@ -199,6 +199,10 @@
     "docs/design/legacy-technical-issues-review.md": {
       "size": 29700,
       "sha256": "7f56ca42e7a820462ba7f867c7976e17dac30d89f0626fa2f76730336641b5e0"
+    },
+    "docs/design/protocol-contracts-merge-plan.md": {
+      "size": 6570,
+      "sha256": "b14d5b6bac936a66c6fa29c353597d13324ea561924bc214205ae8d9520ced67"
     },
     "docs/design/task-command-payload-tightening-design.md": {
       "size": 7489,
