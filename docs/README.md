@@ -54,6 +54,7 @@
 |---|---|---|
 | `docs/STANDARDS.md` | 工程规范：协议、目录、发布门禁、安全与禁止事项 | 1.1.1 |
 | `docs/TERMINOLOGY-AND-NAMING.md` | 术语与命名规范（正式名称表、分支命名） | 1.1.1 |
+| `docs/TEXT-AND-PATH-CONVENTIONS.md` | 跨平台文本与路径规范：行尾、编码、BOM 例外、路径写法、Shell 脚本、门禁检查项提案与十仓现状读数 | 1.1.1 |
 | `docs/DOCUMENTATION-STANDARDS.md` | 文档规范（结构、元数据、变更日志、索引） | 1.1.1 |
 | `docs/DOCUMENTATION-STANDARDS.md` 第 13 节 | 文件权威关系、版本控制与归档规则（承接原《文档控制与变更管理规范》） | 1.1.1 |
 | `docs/ci-action-versions.md` | 持续集成动作版本基线 | 1.1.1 |
@@ -108,7 +109,7 @@
 | `docs/architecture/digital-twin-3d-landing-plan.md` | 数字孪生三维落地计划 | 1.1.1 |
 | `docs/archive/navigation-framework-evaluation-20261220.md` | 导航框架评估 | 2026-12 |
 | `docs/archive/ros2-zero-copy-evaluation-20261220.md` | ROS 2 零拷贝评估 | 2026-12 |
-| `docs/design/` | 设计说明：巡检任务与命令回路的契约差距、载荷收紧、视频投影核对、帧位姿契约、推理事件轨迹字段落位、到点动作词表 v2 与原因码词表草案说明、任务进度动作级结果与媒体资产引用（差距登记第二批）、回调转发架构、遗留技术问题复核表、协议目录与契约中枢合并方案 | 1.1.1 |
+| `docs/design/` | 设计说明：巡检任务与命令回路的契约差距、载荷收紧、视频投影核对、帧位姿契约、推理事件轨迹字段落位、到点动作词表 v2 与原因码词表草案说明、任务进度动作级结果（含三端待确认项按归属组汇总）与媒体资产引用（差距登记第二批）、回调转发架构、遗留技术问题复核表、协议目录与契约中枢合并方案 | 1.1.1 |
 | `docs/evaluation/external-evaluation-guide.md` | 外部评估任务说明 | 1.1.1 |
 
 | `docs/archive/` | 归档件：已完成使命的一次性执行件与历史评估件（清单见归档 README），历史发布材料仍留在 `docs/release/` 原位 | — |
@@ -130,6 +131,7 @@
 | `docs/release/release-notes-template.md`、`docs/release/release-acceptance-record-template.md` | 发布说明模板与验收记录模板 | 1.1.1 |
 | `docs/release/version-and-build-identity.md` | 版本号与构建标识口径：唯一产品版本号、发布后修复的登记方式、构建标识与功能卡落点 | 1.1.1 |
 | `docs/release/ci-recovery-runbook.md` | 持续集成恢复日执行单：恢复判定、十仓逐仓动作与读回、失败处置、分支保护补设、收尾登记 | 1.1.1 |
+| `docs/release/ci-full-check-checklist.md` | 持续集成恢复后十仓全量检查清单（待执行）：远端头读回、工作流、触发方式、必须通过与已知跳过项、执行登记表 | 1.1.1 |
 | `docs/release/post-release-pending-items.md` | 发布后待办处置表：现在可做、需用户、已裁决暂缓或移出三栏 | 1.1.1 |
 | `docs/release/default-credential-rotation-plan.md` | 默认口令轮换计划：到期条件（公网部署前）、十仓演示默认口令条目位置、步骤、验证与负责人（不列取值） | 1.1.1 |
 | `docs/archive/naming-final-v1.md` | 命名终审记录 | v1 |

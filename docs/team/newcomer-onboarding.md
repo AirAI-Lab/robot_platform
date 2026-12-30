@@ -2,7 +2,7 @@
 
 > 文档编号：TEAM-ONBOARD-001
 > 适用版本：1.1.1
-> 更新日期：2026-12-29
+> 更新日期：2026-12-31
 > 状态：正式
 > 维护：治理组；各分组核对本组节
 
@@ -201,3 +201,68 @@
 | 工作说明写锁与他人冲突 | 不能并行写同一文件 | 找负责人换卡或拆卡；不要自行协商覆盖 |
 
 求助顺序与入口：卡住先在所在分组会话提问（分组会话由组长组织，会话名格式「组名·主题」，入口由组长在第一天拉入）；组长不在线或涉及规范与工具的问题报治理组；涉及裁决的问题由治理组上报项目负责人。不写个人手机号或邮箱。
+
+## 9. 开发机操作规范（Windows PowerShell）
+
+开发机是 Windows，产品部署在 Linux。仓内文本的口径（行尾 LF、UTF-8 无 BOM、含中文的 `.ps1` 带 BOM、路径只用正斜杠）见《跨平台文本与路径规范》；本节只写怎样在 Windows PowerShell 下写出合规的文件、不踩常见的坑。每条都是分组任务里反复出现过的真实问题。
+
+| 坑 | 后果 | 正确写法 |
+|---|---|---|
+| 用 `Set-Content`、`Out-File` 写文件 | 写出带 BOM 的 UTF-16 或 UTF-8，行尾 CRLF；门禁报 BOM，Linux 上脚本无法执行 | 用 .NET 写文件并显式指定编码与行尾（下方代码块 A） |
+| 用双引号 here-string 包住含 `$`、反引号的文本 | 变量被展开、转义被吃掉 | 文本用单引号 here-string `@' … '@`，内容原样保留，再统一把行尾换成 LF |
+| 在 PowerShell 里改了一个 CRLF 文件，用「读全文→替换→写回」 | 行尾被整体改成 LF 或混入孤立回车，差异里出现整文件变化 | 逐行读、逐行改、按原行尾写回（代码块 B）；提交前用 `git diff --stat` 确认只有预期的行变化 |
+| 用 `[Environment]::CurrentDirectory` 或相对路径调 .NET 方法 | .NET 的当前目录与 PowerShell 的当前位置不是一回事，文件写到了别的目录 | 一律用绝对路径；先用 `$PWD.Path` 拼出绝对路径再传给 .NET 方法 |
+| 把 `git ls-files` 的输出直接拼给读文件命令 | 含中文的路径被 Git 输出成带引号的八进制转义（`"\346\226\207.md"`），文件找不到 | 读之前执行 `git -c core.quotepath=false ls-files`，或用 `-z` 以空字符分隔后逐项处理（代码块 C） |
+| `git rev-parse HEAD^{tree}` 不加引号 | PowerShell 把 `{` 解析成脚本块，命令报错 | 写成 `git rev-parse 'HEAD^{tree}'`，整个参数加单引号 |
+| 在 Windows 路径与 WSL 路径之间手工改写 | 盘符大小写、斜杠方向写错，WSL 里找不到文件 | Windows 的 `<盘符>:\github\x` 对应 WSL `/mnt/<盘符小写>/github/x`；从 WSL 访问用 `wsl wslpath -a '<盘符>:\github\x'` 转换，不手拼 |
+| 控制台输出中文乱码 | 读错日志、看错门禁结论 | 会话开头执行 `[Console]::OutputEncoding = [Text.Encoding]::UTF8`；`chcp 65001` 只对当前窗口生效 |
+| 写新文件漏掉文末换行，或沿用了模板的多余空行 | 门禁第九项报出 | 写入前确认文本以恰好一个换行结尾（代码块 A 已处理） |
+| 以为工作树里是 CRLF 就是仓内 CRLF | 误判、误改 | 核对提交内容：`git ls-files --eol <路径>` 看索引侧标记 `i/lf`，或 `git show HEAD:<路径>` 读对象字节 |
+
+代码块 A：用 UTF-8 无 BOM、LF 行尾写一个新文件（含中文的 `.ps1` 改用带 BOM 的编码对象，见下）。
+
+```powershell
+$text = @'
+第一行
+第二行
+'@
+$path = Join-Path $PWD.Path 'docs/example.md'
+$utf8NoBom = New-Object System.Text.UTF8Encoding $false
+$text = $text.Replace("`r`n", "`n").TrimEnd("`n") + "`n"
+[System.IO.File]::WriteAllText($path, $text, $utf8NoBom)
+```
+
+含中文的 `.ps1` 必须带 BOM（《商业化开发规范》第 9.8 节），把编码对象换成 `New-Object System.Text.UTF8Encoding $true`，写入后核对前三字节：
+
+```powershell
+$b = [System.IO.File]::ReadAllBytes($path)
+if ($b.Length -lt 3 -or $b[0] -ne 0xEF -or $b[1] -ne 0xBB -or $b[2] -ne 0xBF) { throw "缺少 UTF-8 BOM：$path" }
+```
+
+代码块 B：修改一个已有文件而保持它的行尾与编码不变（先读对象字节判断原行尾与 BOM，再按原样写回）。
+
+```powershell
+$path = Join-Path $PWD.Path 'docs/existing.md'
+$bytes = [System.IO.File]::ReadAllBytes($path)
+$hasBom = $bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF
+$raw = [System.IO.File]::ReadAllText($path)
+$eol = if ($raw.Contains("`r`n")) { "`r`n" } else { "`n" }
+$lines = $raw -split "`r?`n"
+$lines = $lines | ForEach-Object { if ($_ -match '^旧文本$') { '新文本' } else { $_ } }
+$text = ($lines -join $eol)
+$enc = New-Object System.Text.UTF8Encoding $hasBom
+[System.IO.File]::WriteAllText($path, $text, $enc)
+```
+
+代码块 C：处理含中文的路径清单。
+
+```powershell
+$files = git -c core.quotepath=false ls-files 'docs/*.md'
+foreach ($f in $files) {
+    $full = Join-Path $PWD.Path ($f -replace '/', '\')
+    $bytes = [System.IO.File]::ReadAllBytes($full)
+    # 按字节处理，不经控制台编码
+}
+```
+
+提交前自检三条：`git diff --check` 无输出；`git diff --stat` 只有预期文件；新文件用代码块 B 的前三字节判断确认 BOM 符合《跨平台文本与路径规范》第 4 节。
