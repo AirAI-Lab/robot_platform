@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "53bc15fc2c39b53d32c90858041cf9be96759f36",
+  "source_commit": "2647cad95d632a71bdab1756c706d0cc872366e3",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 129263,
-      "sha256": "078c564cbacf2f705ea50e58de29dec369c6ad077d0ff96ab489b77beecba091"
+      "size": 130643,
+      "sha256": "5fae4e2e919ae9f89762999d0ac8d4498d5f7c0ccb30d3f9f3fcb31d3eb09b36"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -29,16 +29,16 @@
       "sha256": "4a54834ae09593bd0b37de91d29d88c11ab4a4bd3ac402a4bab3b6008e78ada4"
     },
     "docs/DOCUMENTATION-STANDARDS.md": {
-      "size": 95642,
-      "sha256": "2f1110385bdadcbb1002c150debf290870f7995a7cdedc5f7212d901a320ecef"
+      "size": 95914,
+      "sha256": "cd71355d484b08b908a57a73c6ba1c06d768c514cf621e3111e6d8a2d8f8d4a2"
     },
     "docs/PLAN.md": {
-      "size": 45852,
-      "sha256": "b5f87f617d2b88b2fa7b2a98aec1a4c9a6603ec9723325d35f23c806d55ec219"
+      "size": 50124,
+      "sha256": "6d84ace6b43d1026d416b09c21aa41da041df2983e8187cc6b8b4ae8771ba183"
     },
     "docs/README.md": {
-      "size": 15007,
-      "sha256": "4145a99d6db6bf8ea4bd8ccc2d1d919e8b6d5a3e3f3f7d8bb8231797d5038b41"
+      "size": 15290,
+      "sha256": "fd3197a16e5949024512e84a905ab1bac8f07d54937f6d274e1d41ee8ec47316"
     },
     "docs/STANDARDS.md": {
       "size": 92284,
@@ -49,8 +49,8 @@
       "sha256": "ef187afbc96cecb500ce6bf83432cdf7aea6f2e0af62ba9e427796dae424bc34"
     },
     "docs/TEXT-AND-PATH-CONVENTIONS.md": {
-      "size": 17249,
-      "sha256": "1002e7dcb03e3f0c9df25d96462ead75e9617e8485531b99a3027e1c4394998d"
+      "size": 17372,
+      "sha256": "b9edebf3c46e54ec71c3f4a2e146680309ca1463f1abbe6349db09664f87610b"
     },
     "docs/acceptance/STG-0/G0-01-object-registry-plan.md": {
       "size": 4235,
@@ -119,6 +119,10 @@
     "docs/acceptance/ci-and-push-policy.md": {
       "size": 7429,
       "sha256": "e46ce10907dc73a5c4f9e5694b02714a8aacc29abe2634fcfcdb80f56758437d"
+    },
+    "docs/acceptance/runtime-guard-governance.md": {
+      "size": 21056,
+      "sha256": "a8969d82cc4a4e4605954ca68c15c24de2c1b87e21f7af9290dbfe46b1de563e"
     },
     "docs/acceptance/verification-tiers.md": {
       "size": 6479,
