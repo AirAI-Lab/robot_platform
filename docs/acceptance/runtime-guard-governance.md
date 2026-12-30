@@ -129,16 +129,16 @@
 
 | 码 | 中文释义 | 边缘推理框架现行取值 | 空间智能平台现行取值 | 载体平台现行取值 |
 |---|---|---|---|---|
-| `source_no_frame` | 源无帧：视频源无帧、帧计数不增长、输入为空包待机 | 通道状态 `BLANK_INPUT_STANDBY` | `SOURCE_NO_FRAME`、`FRAME_COUNT_NOT_GROWING`、`FRAME_TREND_MISSING` | 视频组件「无帧」类原因文本 |
-| `source_reconnecting` | 源重连：源断流后重连或原始流重试中 | 通道状态 `SOURCE_RECONNECTING`、`RAW_RELAY_RETRY` | `SOURCE_RECONNECTING` | 视频组件「重连」类原因文本 |
-| `heartbeat_timeout` | 心跳超时：被守护对象的心跳缺失或超过新鲜度 | 模式回退原因 `heartbeat_timeout` | `HEARTBEAT_MISSING` | 组件「心跳缺失」类原因文本 |
-| `telemetry_stale` | 遥测停更：数据流最后一帧或读数超过新鲜度 | 任务运行态 `DEGRADED`（按错误文本归类） | `HEARTBEAT_STALE`、通道健康态 `DEGRADED` | 本体组件「本体遥测已停更」原因文本 |
-| `dependency_unreachable` | 依赖不可达：消息总线、缓存、流媒体、采集链路、设备离线 | `mqttConnected` 为假；通道状态 `ERROR` 且错误文本指向连接 | `DEVICE_OFFLINE`；四个健康指示器的连接失败；载体在线态 `offline` | 云组件「不可达」类原因文本；状态消息 `offline` |
-| `delivery_failed` | 投递故障：事件或结果发布失败 | 通道状态 `ERROR` 且错误文本指向发布 | `EVENT_DELIVERY_FAILED` | —（现行无对应取值） |
-| `disabled_by_config` | 配置停用或待命：通道停用、待命空地址、纯转发不做推理 | 通道状态 `CONFIG_DISABLED` | `STANDBY_OR_DISABLED`、`PURE_FORWARDING_NO_INFERENCE` | 组件「配置停用」类原因文本 |
-| `unknown` | 未知：健康字段缺失或状态无法判定 | 通道状态 `UNKNOWN`、运行态 `UNKNOWN` | `HEALTH_FIELDS_MISSING`、`HEALTH_STATE_UNKNOWN`、评估结论 `UNKNOWN` | 组件状态 `unknown`（含从未观测） |
+| `source_no_frame` | 源无帧：视频源无帧、帧计数不增长、输入为空包待机 | 通道状态 `BLANK_INPUT_STANDBY` | `SOURCE_NO_FRAME`、`FRAME_COUNT_NOT_GROWING`、`FRAME_TREND_MISSING` | 机器狗载体平台：原因文本含「无帧」或「帧龄」（规则匹配；主干 `66021bf` 非测试代码无生产者）；无人机载体平台：无 |
+| `source_reconnecting` | 源重连：源断流后重连或原始流重试中 | 通道状态 `SOURCE_RECONNECTING`、`RAW_RELAY_RETRY` | `SOURCE_RECONNECTING` | 机器狗载体平台：原因文本含「重连」（规则匹配）；无人机载体平台：无 |
+| `heartbeat_timeout` | 心跳超时：被守护对象的心跳缺失或超过新鲜度 | 模式回退原因 `heartbeat_timeout` | `HEARTBEAT_MISSING` | 机器狗载体平台：原因文本含「尚未收到本体遥测」或「尚未输出跟踪数据」（规则匹配；建图组件已启用但从未输出跟踪数据归此码，计入载体降级）；无人机载体平台：无人机在线且遥测停更超 90 秒（按优先级判定） |
+| `telemetry_stale` | 遥测停更：数据流最后一帧或读数超过新鲜度 | 任务运行态 `DEGRADED`（按错误文本归类） | `HEARTBEAT_STALE`、通道健康态 `DEGRADED` | 机器狗载体平台：原因文本含「已停更」或「停更 N 秒」（规则匹配）；无人机载体平台：无 |
+| `dependency_unreachable` | 依赖不可达：消息总线、缓存、流媒体、采集链路、设备离线 | `mqttConnected` 为假；通道状态 `ERROR` 且错误文本指向连接 | `DEVICE_OFFLINE`；四个健康指示器的连接失败；载体在线态 `offline` | 机器狗载体平台：原因文本含「数据链路断开」「不可达」「不可用」「离线」「管理器不可达」，云端组件离线与视频链路不可达显式赋此码；无人机载体平台：消息总线已连接但机场设备状态消息从未到达超 90 秒（按优先级判定）；`offline` 不填原因 |
+| `delivery_failed` | 投递故障：事件或结果发布失败 | 通道状态 `ERROR` 且错误文本指向发布 | `EVENT_DELIVERY_FAILED` | 机器狗载体平台：词表保留、无生产者（状态发布通道异常接入后启用）；无人机载体平台：无 |
+| `disabled_by_config` | 配置停用或待命：通道停用、待命空地址、纯转发不做推理 | 通道状态 `CONFIG_DISABLED` | `STANDBY_OR_DISABLED`、`PURE_FORWARDING_NO_INFERENCE` | 机器狗载体平台：原因文本含「未配置」或「未运行 SLAM」（规则匹配；不驱动载体降级）；无人机载体平台：无 |
+| `unknown` | 未知：健康字段缺失或状态无法判定 | 通道状态 `UNKNOWN`、运行态 `UNKNOWN` | `HEALTH_FIELDS_MISSING`、`HEALTH_STATE_UNKNOWN`、评估结论 `UNKNOWN` | 机器狗载体平台：原因文本未命中规则表的兜底（不驱动载体降级）；无人机载体平台：无人机在线但从未收到遥测（按优先级判定） |
 
-载体两平台的 `reason` 现为中文自由文本（无人机载体平台只发布 `online`／`offline`，无原因字段），上表按释义归类；逐条文本到码的映射由载体组在导出改造时补齐并回填本表（任务卡 R-3，见第 7.3 节）；该卡已合入两载体平台主干（2026-12-31），本表载体列的逐条映射待载体组按卡完成定义回填。
+载体两平台的状态消息已按本表八码输出结构化的 `degraded_reason`（不再是中文自由文本）：机器狗载体平台的映射集中在 `backend/src/core/system-status.ts` 的原因码规则表（按序文本匹配，云端组件离线、视频链路不可达与链路传输错误三处显式赋码，未命中兜底 `unknown`，按严重度选出最需上抛的原因），无人机载体平台的映射集中在 `src/providers/dji_cloud_provider.ts` 的载体状态评估（按优先级判定）。上表载体列按两仓主干已合入代码（机器狗载体平台 `66021bf`、无人机载体平台 `c32a2798`）与载体组交付的降级原因码映射总表回填（2026-12-31；任务卡 R-3 已合入，见第 7.3 节）；映射总表与主干代码不一致的三处只登记不裁决（处置表第 47 项）。仍存差距：无人机载体平台只输出三个码且 `offline` 不填原因，两仓均未导出 `since` 与 `detail`（见第 7.3 节）。
 
 ### 7.2 since 时间格式
 
