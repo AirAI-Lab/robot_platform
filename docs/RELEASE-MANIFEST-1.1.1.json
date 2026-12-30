@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "072382cb209033680bc3c3bed5b92d6071fae038",
+  "source_commit": "bfdb1722a9bc3d9fe18af19918b869778ba76aa6",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 147475,
-      "sha256": "322894b552479ebf253d3789aa590821aff61e7e6467ba7b072b4d476a82adfc"
+      "size": 148992,
+      "sha256": "0af0822f7307ad28f67909b4e63d948ce27035139af3f6e6c10cb26ba308ac4a"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,8 +33,8 @@
       "sha256": "ae5375d25168c3ceff31e3f7f13196ba9b11063bdab6f419d921ff1927645523"
     },
     "docs/PLAN.md": {
-      "size": 52704,
-      "sha256": "295ebd31ef97504e7db22063d7fe5caf0c259195949deff1c493b3f7640e03d8"
+      "size": 53538,
+      "sha256": "6c17e4520faa531173f199101b2c8b33519be26283495a6138d5429f64aadb9c"
     },
     "docs/README.md": {
       "size": 16008,
@@ -121,16 +121,16 @@
       "sha256": "8da63f7666f0d104dabbc8c6be9c7b455f8bfdca8cf74972c7bc76641e42d2e2"
     },
     "docs/acceptance/independent-review-overreach-incident-review.md": {
-      "size": 9083,
-      "sha256": "c6d751807c3bb2aa03d618d22c9feb357fc5157f60ad431d7a12eeb56ae2d9c3"
+      "size": 15495,
+      "sha256": "ca69c08414498ca8696f2911e6d6a5f4360d1c91c64dda3b4e70d06efd5186fc"
     },
     "docs/acceptance/runtime-guard-governance.md": {
-      "size": 43502,
-      "sha256": "b4e472c358a527bf04ff02094cda5f13dc5b590e42248fadff805074651fc828"
+      "size": 44251,
+      "sha256": "40326b28b6fa0ab114a15d9cb89ed9e94d0fc75620f620929e3c3fcee5164a2a"
     },
     "docs/acceptance/verification-tiers.md": {
-      "size": 9874,
-      "sha256": "3319a093b21134c0862007e1a1633963cca9cc345525671467f85babb6355a4b"
+      "size": 11758,
+      "sha256": "bcfc003b71531d1bf7cf8b8bb5e625523f52ac5a28f1c6e75ff562eca930accc"
     },
     "docs/adr/ADR-000-template.md": {
       "size": 774,
@@ -189,8 +189,8 @@
       "sha256": "4e9bca9513009fc3104429c5004449207c2c82b279ac0a9351bc882220a04926"
     },
     "docs/agents/ai-agent-organization-design.md": {
-      "size": 42376,
-      "sha256": "82a8c271dbd6c8ed78f8859477fa3fef6fc26835c51abe92b7c2532faa2d5645"
+      "size": 42623,
+      "sha256": "57e65b6096bf758f6e5f171862da24eaa1ad7c775cd8168aefe027eeb34f3111"
     },
     "docs/agents/role-document-agent-usage-guide.md": {
       "size": 10470,
@@ -373,12 +373,12 @@
       "sha256": "073e74b363863dcf5c2e6d4b02db424f0ccdd20d03a3da79c36f24a96f091022"
     },
     "docs/release/guard-governance-batch1-cards.md": {
-      "size": 20213,
-      "sha256": "d07d91e54b2588d2d3720d87c3e3e9d728944259199ef3ef96f0594f1401b888"
+      "size": 29932,
+      "sha256": "8dbd62656c6a298d482d8ab7193e5ceac9d4ffb7578fef68fc1639ebaf0ab843"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 27921,
-      "sha256": "3e944e3a3b0f58e68320933b84d1d2d9b76d6200e2e684f34678f4cd6622feb7"
+      "size": 29530,
+      "sha256": "3518f8a4696879fdbf23d1ec8e5a3ab28843cd7b719833dac8da8f9a14d0e8e7"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
@@ -417,8 +417,8 @@
       "sha256": "4df44464fd80254a47667f351866ef708beb279f57d9a3b4b5c491feabcc36e8"
     },
     "docs/team/newcomer-onboarding.md": {
-      "size": 22051,
-      "sha256": "93b8af47954caaa32b5dc645fa7ef81d09118e2205b0dab4075b22393a639b40"
+      "size": 22595,
+      "sha256": "01798c5e3acbe30e08bdd6c985cb7886b00cf3a174cc8ffebb755376816b1819"
     },
     "docs/team/perception-group-plan.md": {
       "size": 14083,
