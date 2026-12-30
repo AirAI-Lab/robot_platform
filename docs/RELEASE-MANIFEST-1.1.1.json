@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
-  "generated_at": "2026-12-30",
-  "source_commit": "ac6e713a3cfd877e9af2730a5f731ee6bbf0cc25",
+  "generated_at": "2026-12-31",
+  "source_commit": "90f54b0df8fa6a74a51beba5e21cc0916c306aa8",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 127001,
-      "sha256": "2b2764984ef3c8302d588c03b804345fabd18eecbd06fe6ff9fa888e34b3545e"
+      "size": 128830,
+      "sha256": "574148e68c29db0b87273105e5af85b0cc2885dc1c192c7ef695a16d3671c9a0"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -37,16 +37,20 @@
       "sha256": "b5f87f617d2b88b2fa7b2a98aec1a4c9a6603ec9723325d35f23c806d55ec219"
     },
     "docs/README.md": {
-      "size": 14562,
-      "sha256": "c464c87bdd0f4fda1000e48012707d92172e2d15bd84899a98a7d44876999608"
+      "size": 15007,
+      "sha256": "4145a99d6db6bf8ea4bd8ccc2d1d919e8b6d5a3e3f3f7d8bb8231797d5038b41"
     },
     "docs/STANDARDS.md": {
-      "size": 91934,
-      "sha256": "97a233322b52dfe1a85800378b81720520f8f07c57bd4b90f9d452f52013348d"
+      "size": 92284,
+      "sha256": "162d679cb4fef650d397e02cdaa623d497c9d5a9d49c716bf086c46b111033ed"
     },
     "docs/TERMINOLOGY-AND-NAMING.md": {
       "size": 62815,
       "sha256": "ef187afbc96cecb500ce6bf83432cdf7aea6f2e0af62ba9e427796dae424bc34"
+    },
+    "docs/TEXT-AND-PATH-CONVENTIONS.md": {
+      "size": 16273,
+      "sha256": "5863d1a12ad5841842be511d1927db0833e0859d13d3882b58fe1da6d8d2b67a"
     },
     "docs/acceptance/STG-0/G0-01-object-registry-plan.md": {
       "size": 4235,
@@ -229,8 +233,8 @@
       "sha256": "3b5bffde57644bd4bf74699dc665da641333cb78a497b0b3230cd2d977eae20b"
     },
     "docs/design/task-progress-action-results.md": {
-      "size": 3305,
-      "sha256": "a9105c725735cd42bc2eb6ddc8ac1e71760577875db555f5cbba029ad0394b31"
+      "size": 10122,
+      "sha256": "4e07a7f2b11841daba9d2eec0f5c0782277f18e7d839547ce628d5a22c375b66"
     },
     "docs/design/video-projection-contract-check.md": {
       "size": 7665,
@@ -340,6 +344,10 @@
       "size": 35545,
       "sha256": "b1fb2e2eb951fd7dfe0db7724a69407721386da9d5dcba9147b10db8e530b7c1"
     },
+    "docs/release/ci-full-check-checklist.md": {
+      "size": 10815,
+      "sha256": "cfe62b6fd0c918bcbf70fc3718b75e4550a8c9b9108a874375914abb4e6c233e"
+    },
     "docs/release/ci-recovery-runbook.md": {
       "size": 15522,
       "sha256": "b6675476f4d73d8adb87888cf4cbe76770e23ee391a3d91c62c84537521d61db"
@@ -393,8 +401,8 @@
       "sha256": "57547f813207ba966fde48736f64039505fbc7cd4a24f97a7bde593319f19a79"
     },
     "docs/team/newcomer-onboarding.md": {
-      "size": 16147,
-      "sha256": "f99c15bd828ca291d2f2108a0963396d37842955bd586b4ceb64c964a8a07449"
+      "size": 20815,
+      "sha256": "acc9dbe8c5ad956d89a7fe5e5b8cf55cc06e2425f75f34fc69954e802ab769aa"
     },
     "docs/team/perception-group-plan.md": {
       "size": 14083,
