@@ -126,12 +126,12 @@
 - **现状**：`task-command.v1` 的 `payload` 为 `additionalProperties: true`，描述只列三种形态（`update_params` 增量包、`issue` 完整任务、其余通常为空对象；`task-command.v1.json:56-59`）。空间智能平台下发命令的载荷内带 `mission_type`（归属字段）与嵌套的 `payload.source_event_id`（溯源）、`payload.source_hints`（非契约字段；`commandLoop.ts:169-176`），任务级命令的载荷补 `mission_type`（`InspectionTaskService.java:356-357`）。
 - **影响面**：载荷内的键集合没有登记处，消费方只能容忍未知键；`source_hints` 一类键没有契约地位。
 - **已登记依据**：`contracts/README.md` 过渡键登记；待办台账 `docs/release/v1.0.1-backlog.md` 关于 `payload.mission_type` 显式登记的既有条目（待办 130）。
-- **当前处置**：创建与下发接口校验（`ee30d3d`）把顶层 `payload` 作为已登记的过渡键放行（其内键不逐项校验）；载荷内的键集合仍没有登记处。`carrier_params` 内的契约外附加键当前也不拒绝，空间智能平台已把封闭校验登记为该仓的下一补丁候选（同上文档第 3 节）。契约侧已于 v1.3 按方向 A 完成说明登记（见下文裁决落点）；方向 B 只出设计稿。
+- **当前处置**：创建与下发接口校验（`ee30d3d`）把顶层 `payload` 作为已登记的过渡键放行（其内键不逐项校验）；载荷内的键集合仍没有登记处。`carrier_params` 内的契约外附加键当前也不拒绝，空间智能平台已把封闭校验登记为该仓的下一补丁候选（同上文档第 3 节）。契约侧已于 v1.3 按方向 A 完成说明登记（见下文裁决落点）；方向 B 只出设计稿。2026-12-30 下线第二步：`source_event_id`、`source_hints` 按十仓读写点盘点裁定去向并退役登记（第五节第 8 条）。
 - **收口方向**：
   - A. 保持开放，在契约说明中登记「允许的过渡键清单、语义与退役时点」。优点：零结构变更。缺点：约束仍靠登记。
   - B. 按命令类型分支收紧（`issue` 为完整任务；`update_params` 为参数增量；其余为白名单）。优点：可校验。缺点：属收紧型，须先枚举现网全部键，建议 v2 或确认后以 `if/then` 于 v1.x 加性约束。
 - **建议版本**：说明登记 v1.x；收紧另行评估。
-- **裁决落点（v1.3，2026-12-27）**：本批按方向 A 落地，评审确认（发布负责人，2026-12-27；项目负责人可否决）。`contracts/README.md`「过渡键登记」补 `payload.mission_type`、`payload.source_event_id`、`payload.source_hints` 的正式位置与退役时点：`mission_type` 的正式位置为任务顶层同名字段（v1.1 起），载荷内副本为冗余，随载荷收紧移除；`source_event_id` 与 `source_hints` 没有正式位置，过渡期按登记放行，去向随收紧实施时裁定（排 v1.3 之后，不阻塞 v1.1.0）。`task-command.v1.json` 结构本批不变。方向 B（按命令类型分支收紧载荷键清单）的设计稿见 `docs/design/task-command-payload-tightening-design.md`：实施前先枚举现网键集合，平台先改写、载体兼容读、契约后收紧、过渡键最后退役。
+- **裁决落点（v1.3，2026-12-27）**：本批按方向 A 落地，评审确认（发布负责人，2026-12-27；项目负责人可否决）。`contracts/README.md`「过渡键登记」补 `payload.mission_type`、`payload.source_event_id`、`payload.source_hints` 的正式位置与退役时点：`mission_type` 的正式位置为任务顶层同名字段（v1.1 起），载荷内副本为冗余，随载荷收紧移除；`source_event_id` 与 `source_hints` 没有正式位置，过渡期按登记放行，去向随收紧实施时裁定（排 v1.3 之后，不阻塞 v1.1.0）——已于 2026-12-30 裁定并退役（第五节第 8 条）。`task-command.v1.json` 结构本批不变。方向 B（按命令类型分支收紧载荷键清单）的设计稿见 `docs/design/task-command-payload-tightening-design.md`：实施前先枚举现网键集合，平台先改写、载体兼容读、契约后收紧、过渡键最后退役。
 
 ### G-07 到点动作的对象化表达
 
@@ -271,6 +271,13 @@
 | 机器狗载体平台 | ① 设计说明评审稿合入主干并确认对象化动作的字段名；② 契约修订后按新词表受理、按动作结果回执；③ 修订前只用现行字段回执 | 随载体侧到点动作实现单 |
 | 空间智能平台 | ① 任务编辑的动作选项随词表 v2 更新；② 消费动作级结果与原因码用于任务详情与统计；③ 媒体与读数引用的消费口径随说明登记对齐 | 随平台侧下一单，在契约修订合入之后 |
 | 无人机载体平台 | 不消费 `dogParams`，不受 G-07、G-08 影响；G-09、G-10 落地后按可选字段容忍读取 | 契约修订合入后随版本核对 |
+
+8. **修订记录（2026-12-30，过渡键下线第二步：`source_event_id`、`source_hints` 退役登记）**：
+   - 盘点：十仓只读读回两个过渡键的全部出现点并分类（生产方、消费方、校验器、夹具与回归脚本、生成类型、文档）；同名正式字段单独列出、不动。结论与去向裁定见 `docs/design/task-command-payload-tightening-design.md` 第七节。
+   - 文件：`contracts/schemas/task-command.v1.json` 只改根说明与 `payload` 的描述，结构不变（`payload` 仍为开放对象；把两键改为结构禁止属破坏性变更，本次不做）；`contracts/README.md`「过渡键登记」两键行改为退役登记；生成类型随描述重生成；契约生成检查新增「退役过渡键登记核对」（`contracts/gen/task-payload-keys.ts`：载荷说明不得再把两键列为放行的过渡键、两键不得登记为结构、说明书的退役登记须在位），自测含负例。
+   - 结构核对：`task-command.v1.json` 去掉全部 `description` 后与修订前（主干 `1fa48d1`）逐字节相同；`inspection-task.v1.json`、`task-progress.v1.json`、`workorder.v1.json` 本批未动（后两者命中的是跨载体确认块与工单顶层的同名字段，属正式字段）。
+   - 三端影响：空间智能平台——前端组装停止写入两键、后端兜底回查改读内部存储、下发校验器拒绝仍携带两键的载荷，与本次修订同窗合入（平台组承接）；机器狗载体平台、无人机载体平台——无兼容读取，无需改动；两仓夹具哈希守卫中 `task-command.v1.json` 的副本按同步清单第 2 节新摘要替换。
+   - 验证：契约漂移检查与生成检查自测通过，仓库门禁全量与合并请求模式通过，提交内容空白字符检查无输出。
 
 ## 六、交叉审计（2026-12-26）
 

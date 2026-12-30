@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://airai-lab.github.io/robot_platform/contracts/schemas/task-command.v1.json",
   "title": "TaskCommand v1（任务命令）",
-  "description": "云端→载体任务命令契约（topic: task/{task_id}/cmd，QoS1）。v1.1 为加性升级：cross_carrier_confirmation 增可选 inspect_height_m/hover_seconds（2026-12-22 已确认，指挥闭环单点悬停拍摄参数；旧消费者忽略未知字段零影响）。铁律（ADR-002/010）：命令必须经载体安全网关（权限/联锁/急停优先级）后才触达本体/飞控；幂等键+超时防重放与悬挂。载体 runtime 对重复 idempotency_key 必须幂等（返回首次执行结果，不重复执行）。v1.2 为加性修订（过渡键收编）：顶层新增可选 target_position（单点任务目标点，收编过渡键 payload.extras.target）与 hover_seconds、inspect_height_m（单点悬停拍摄参数，与跨载体确认块内同名字段同名同义，两处同时出现时块内优先；收编过渡键 payload.extras.hover_seconds）；cross_carrier_confirmation 的权威位置为命令顶层，载荷内副本属过渡形态。旧命令与旧消费者不受影响。",
+  "description": "云端→载体任务命令契约（topic: task/{task_id}/cmd，QoS1）。v1.1 为加性升级：cross_carrier_confirmation 增可选 inspect_height_m/hover_seconds（2026-12-22 已确认，指挥闭环单点悬停拍摄参数；旧消费者忽略未知字段零影响）。铁律（ADR-002/010）：命令必须经载体安全网关（权限/联锁/急停优先级）后才触达本体/飞控；幂等键+超时防重放与悬挂。载体 runtime 对重复 idempotency_key 必须幂等（返回首次执行结果，不重复执行）。v1.2 为加性修订（过渡键收编）：顶层新增可选 target_position（单点任务目标点，收编过渡键 payload.extras.target）与 hover_seconds、inspect_height_m（单点悬停拍摄参数，与跨载体确认块内同名字段同名同义，两处同时出现时块内优先；收编过渡键 payload.extras.hover_seconds）；cross_carrier_confirmation 的权威位置为命令顶层，载荷内副本属过渡形态。旧命令与旧消费者不受影响。2026-12-30 描述修订（过渡键下线第二步，结构不变）：载荷内 source_event_id 与 source_hints 退役登记——生产方不再写入载荷，溯源事件编号以命令顶层 cross_carrier_confirmation.source_event_id 为准，回查提示改为平台内部存储（不进契约载荷）；payload 保持开放对象，仍携带两键的载荷由平台下发校验器拒绝。",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -55,7 +55,7 @@
     },
     "payload": {
       "type": "object",
-      "description": "cmd_type 特定参数：update_params=carrier_params 增量包；issue=完整 inspection-task.v1；其余通常为空对象。载荷内过渡键（extras.target、extras.hover_seconds、mission_type、source_event_id、source_hints 与确认块副本）的收编路径与退役时点见 contracts/README.md「过渡键登记」",
+      "description": "cmd_type 特定参数：update_params=carrier_params 增量包；issue=完整 inspection-task.v1；其余通常为空对象。载荷内过渡键（extras.target、extras.hover_seconds、mission_type 与确认块副本）的收编路径与退役时点见 contracts/README.md「过渡键登记」；source_event_id 与 source_hints 已退役（2026-12-30）：生产方不再写入本对象，溯源事件编号取命令顶层 cross_carrier_confirmation.source_event_id，回查提示为平台内部存储；本对象结构不变，仍携带两键的载荷由平台下发校验器拒绝",
       "additionalProperties": true
     },
     "target_position": {
