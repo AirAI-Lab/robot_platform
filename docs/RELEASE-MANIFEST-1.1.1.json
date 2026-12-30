@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "b4083f840a1ea9c1146c2ef5143d45b3bc004234",
+  "source_commit": "df39fa191b060e7ea9ed34950f36947c2b19e26d",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 150026,
-      "sha256": "5d88104afbfa67ddf815b54fcfe62b9df42b77409633cd6e0fd14c9987b56619"
+      "size": 150994,
+      "sha256": "c8c76a1a00773657c992f93efc3573b08594057b223317a156861aa8b3cc9257"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -233,8 +233,8 @@
       "sha256": "5dec68eae70fdc6310a01073b5897da9026477539fed3f6553d09781e0929ecb"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 56255,
-      "sha256": "1984368e66da76fe15f3bb0fb80fbcf1f0a4435bfa4e1176a679f224a755023e"
+      "size": 58741,
+      "sha256": "93535446fc748abae41cda0227eedca90f327d5935215990f495a715b7499cf8"
     },
     "docs/design/protocol-contracts-merge-plan.md": {
       "size": 6580,
@@ -377,8 +377,8 @@
       "sha256": "8dbd62656c6a298d482d8ab7193e5ceac9d4ffb7578fef68fc1639ebaf0ab843"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 29745,
-      "sha256": "68162b5adff6a18d72d8f5ad315affc6ad4f60ae9be9306b67859f9b87ac63ce"
+      "size": 29853,
+      "sha256": "990ac24bb05015e10fc6a6b8f36469185d1f157baf01cb77c994751e3bde802c"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
@@ -409,8 +409,8 @@
       "sha256": "7fc686573a05df9f8a76799b886e17f0f943b0ab126dde3617a55aed74a1b6aa"
     },
     "docs/team/carrier-group-plan.md": {
-      "size": 20168,
-      "sha256": "fd5de7929bff7e6c4fb08cd6b22306db58545df96ce6cab3ce347e0f6c380417"
+      "size": 20776,
+      "sha256": "060206f4889a7d4b5814899dc40f97f26470d3d3a21bfc4562a516518e6b8275"
     },
     "docs/team/governance-group-plan.md": {
       "size": 21580,
