@@ -2,7 +2,7 @@
 
 > 适用版本：1.1.1
 > 更新日期：2026-12-30
-> 状态：现役登记（2026-12-26 建立，同日按两端整改合入后的主干刷新，并登记交叉审计结论；交叉审计的统计以逐条落点表判定列的原样计数为准，逐条落点见第六节附表；2026-12-27 G-01 至 G-04 完成 v1.2 加性修订，同日 G-05、G-06 完成 v1.3 修订，裁决落点见第三节，修订记录见第五节第 4、5 条；2026-12-28 登记到点动作任务卡设计说明提出的六条差距 G-07 至 G-12，待裁决，排期建议见第三节末）｜维护方：契约维护方（无人系统契约中枢）｜适用契约：`contracts/schemas/inspection-task.v1.json`（v1.3）、`contracts/schemas/task-command.v1.json`（v1.3）、`contracts/schemas/task-progress.v1.json`（v1.1，G-09、G-10、G-12）
+> 状态：现役登记（2026-12-26 建立，同日按两端整改合入后的主干刷新，并登记交叉审计结论；交叉审计的统计以逐条落点表判定列的原样计数为准，逐条落点见第六节附表；2026-12-27 G-01 至 G-04 完成 v1.2 加性修订，同日 G-05、G-06 完成 v1.3 修订，裁决落点见第三节，修订记录见第五节第 4、5 条；2026-12-28 登记到点动作任务卡设计说明提出的六条差距 G-07 至 G-12，待裁决，排期建议见第三节末；2026-12-30 G-07 现状按机器狗载体平台主干更正，G-08 词表 v2 与 G-10 原因码词表起草第一批草案，落 `contracts/drafts/`，待三端确认字段名）｜维护方：契约维护方（无人系统契约中枢）｜适用契约：`contracts/schemas/inspection-task.v1.json`（v1.3）、`contracts/schemas/task-command.v1.json`（v1.3）、`contracts/schemas/task-progress.v1.json`（v1.1，G-09、G-10、G-12）
 >
 > 本文登记「契约已冻结、线上载荷与契约存在差距」的事实、影响面、收口方向与建议版本，供项目负责人裁决后由契约维护方修订 Schema。本文登记差距与裁决落点，契约文件的修订经本仓变更流程落地（修订记录见第五节第 4、5 条）；条目闭环后在「状态」列登记结果与版本。
 
@@ -50,10 +50,10 @@
 | G-04 | 跨载体确认块的载荷内副本与命令顶层并存 | 已修订（v1.2，方向 A，纯描述） | v1.x 纯描述（结构不变） |
 | G-05 | 事件触发类别的词表与条件必填的显式约束 | 已修订（v1.3，词表入枚举，条件必填与互斥为结构约束） | v1.3：词表为加性；约束显式化为收紧型，修订前核对现网零影响 |
 | G-06 | 命令载荷的开放口径与非契约键 | 已修订（v1.3，方向 A：说明登记；方向 B 只出设计稿，实施排 v1.3 之后） | v1.3 纯说明；收紧另行评估 |
-| G-07 | 到点动作的对象化表达 | 待裁决（2026-12-28 登记） | 巡检任务 v1.4 加性 |
-| G-08 | 到点动作词表扩展 | 待裁决（2026-12-28 登记） | 词表 v2 + 描述修订（结构不变），与 G-07 同批 |
+| G-07 | 到点动作的对象化表达 | 第一批已开启（2026-12-30：设计说明已合入机器狗载体平台主干；对象数组字段名待三端确认，正式修订未做） | 巡检任务 v1.4 加性 |
+| G-08 | 到点动作词表扩展 | 第一批草案已出（2026-12-30：词表 v2 草案 `contracts/drafts/waypoint-action-vocabulary-v2.md`，待三端确认） | 词表 v2 + 描述修订（结构不变），与 G-07 同批 |
 | G-09 | 动作级结果 | 待裁决（2026-12-28 登记） | 任务进度 v1.2 加性，与多航点进度字段草案分批 |
-| G-10 | 动作失败原因码 | 待裁决（2026-12-28 登记） | 词表登记 + 描述修订（结构不变），与 G-09 同批 |
+| G-10 | 动作失败原因码 | 第一批草案已出（2026-12-30：原因码词表草案 `contracts/drafts/task-progress-action-failure-codes.md`，待三端确认） | 词表登记 + 描述修订（结构不变），与 G-09 同批 |
 | G-11 | 媒体事件引用 | 待裁决（2026-12-28 登记） | 本版说明登记（资产引用标识口径）；媒体事件契约排下一小版本 |
 | G-12 | 传感器读数引用 | 待裁决（2026-12-28 登记） | 任务进度 v1.2 加性，与 G-09 同版 |
 
@@ -136,7 +136,7 @@
 ### G-07 到点动作的对象化表达
 
 - **差距**：`dogParams.waypoints[].actions` 是字符串数组，无法携带动作参数（录制时长与通道、目标俯仰角、传感器标识集合）、超时与失败处置（动作失败后继续或中止任务）。
-- **现状**：`inspection-task.v1.json:194-198`（v1.3）的 `actions` 为 `items: {type: string, maxLength: 64}` 的数组，航点对象封闭（`additionalProperties: false`），没有参数与失败处置的位置。机器狗载体平台执行器按字符串动作受理并执行；参数与失败处置的归一模型见该仓分支 `docs/task-card`（`fa35d4ed`，评审稿、未合入主干）的 `docs/design/waypoint-task-card.md` 第三节。
+- **现状**：`inspection-task.v1.json:194-198`（v1.3）的 `actions` 为 `items: {type: string, maxLength: 64}` 的数组，航点对象封闭（`additionalProperties: false`），没有参数与失败处置的位置。机器狗载体平台执行器按字符串动作受理并执行；参数与失败处置的归一模型见该仓主干 `docs/design/waypoint-task-card.md` 第三节——设计说明与真实执行路径端口已合入该仓主干（合并提交 `54d539e`，残留收口 `fec9feb`），设计说明状态仍为「草稿（评审稿）」：真实执行路径开关缺省关闭，执行器不从下发任务读取对象化动作卡，真机复验待本体开机。
 - **影响仓**：机器狗载体平台（执行方）；空间智能平台（任务创建与下发的参数入口）；无人机载体平台不消费 `dogParams`，不受影响。
 - **已登记依据**：`contracts/waypoint-action-vocabulary.md` 第 1 节（词表唯一登记处，扩展走契约修订流程）；上述设计说明第五节第一条。
 - **收口方向**：
@@ -148,7 +148,7 @@
 ### G-08 到点动作词表扩展
 
 - **差距**：现行词表（`contracts/waypoint-action-vocabulary.md` v1：`capture_image / start_inference / stop_inference / wait`）没有 `record_clip`（录制片段）、`adjust_pitch`（调整俯仰角）、`read_sensor`（读取传感器）。
-- **现状**：词表是唯一登记处，`inspection-task.v1.json:196` 的描述与词表互指；词表第 4 节规定新增动作先登记语义与触发时机、再改描述（结构不变）。机器狗载体平台受理时对词表外字符串按 `UNSUPPORTED_WAYPOINT_ACTION` 拒绝。设计说明的第一版产品动作集合为拍摄图片、录制片段、调整俯仰、等待、读取传感器五项；机械臂与云台等已暂停采购的挂载硬件不登记。
+- **现状**：词表是唯一登记处，`inspection-task.v1.json:196` 的描述与词表互指；词表第 4 节规定新增动作先登记语义与触发时机、再改描述（结构不变）。机器狗载体平台受理时对词表外字符串按 `UNSUPPORTED_WAYPOINT_ACTION` 拒绝。设计说明的第一版产品动作集合为拍摄图片、录制片段、调整俯仰、等待、读取传感器五项；机械臂与云台等已暂停采购的挂载硬件不登记。该仓执行器内部动作集合已含 `record_clip`、`adjust_pitch`、`read_sensor`（`waypoint-task-card.ts` 第 9–17 行，只供内部模型与动作端口，不按字符串动作受理）。词表 v2 草案见 `contracts/drafts/waypoint-action-vocabulary-v2.md`，设计说明见 `docs/design/waypoint-action-vocabulary-v2.md`。
 - **影响仓**：机器狗载体平台（受理校验与动作端口）；空间智能平台（任务编辑的动作选项）；无人机载体平台不受影响。
 - **已登记依据**：上述设计说明第三节与第五节第二条。
 - **收口方向**：
@@ -172,7 +172,7 @@
 ### G-10 动作失败原因码
 
 - **差距**：`error.code` 为自由字符串（`maxLength 64`），契约未登记动作失败收口的原因码。
-- **现状**：`task-progress.v1.json:100-107`（v1.1）的 `error.code` 无枚举。机器狗载体平台主干已在受理与执行中使用 `UNSUPPORTED_WAYPOINT_ACTION`、`ACTION_UNAVAILABLE`、`ACTION_TIMEOUT`（`backend/src/modules/inspection/inspection-executor.service.ts`、`inspection-plan-executor.ts`），未在契约登记；设计说明建议新增 `ACTION_FAILED`（动作执行失败）与 `ACTION_PARAM_INVALID`（对象化参数非法）。
+- **现状**：`task-progress.v1.json:100-107`（v1.1）的 `error.code` 无枚举。机器狗载体平台主干已在受理与执行中使用 `UNSUPPORTED_WAYPOINT_ACTION`（动作名不在词表，受理拒绝）、`ACTION_UNAVAILABLE`（动作通道未注册或执行期缺通道）、`ACTION_TIMEOUT`（动作超时）（`backend/src/modules/inspection-executor/application/inspection-executor.service.ts`、`inspection-plan-executor.ts`、`plan-action-channel-port.ts`、`infrastructure/real-action-channels.ts`），动作执行失败且无更具体原因时以 `ACTION_FAILED` 收口（`inspection-plan-executor.ts:721`），原因写在执行器航点结果的内部原因字段（同文件 `publishOutcome`），未在契约登记；设计说明建议的 `ACTION_PARAM_INVALID`（对象化参数非法）在实现侧仍以任务卡内部解析的 `PLAN_INVALID` 返回。词表补充草案见 `contracts/drafts/task-progress-action-failure-codes.md`。
 - **影响仓**：机器狗载体平台；空间智能平台（按原因码展示与统计）；无人机载体平台（同一字段，取值各自使用）。
 - **已登记依据**：上述设计说明第四节与第五节第四条。
 - **收口方向**：
@@ -209,7 +209,7 @@
 
 | 批次 | 条目 | 版本位 | 前置条件 |
 |---|---|---|---|
-| 第一批 | G-07 对象化表达、G-08 词表 v2、G-10 原因码词表登记 | 巡检任务 v1.4 加性 + 描述与词表登记 | 设计说明评审稿合入机器狗载体平台主干；三端确认新增字段名 |
+| 第一批 | G-07 对象化表达、G-08 词表 v2、G-10 原因码词表登记 | 巡检任务 v1.4 加性 + 描述与词表登记 | 设计说明评审稿已合入机器狗载体平台主干（`54d539e`，2026-12-30 更正）；三端确认新增字段名（未满足：第一批先以草案落 `contracts/drafts/`，正式修订待确认后做） |
 | 第二批 | G-09 动作级结果、G-12 读数摘要 | 任务进度 v1.2 加性 | 与多航点进度字段草案分批，先到者先修；在到点动作实现合入主干前定稿 |
 | 本版说明登记 | G-11 资产引用标识口径 | 纯说明 | 无 |
 | 下一小版本评估 | G-11 媒体事件契约、G-12 读数记录契约、G-07 字符串数组退役（收紧型） | 新契约或收紧型修订 | 载体侧与感知侧提出生产与消费设计 |

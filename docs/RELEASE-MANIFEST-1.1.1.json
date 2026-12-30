@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "80cdde495ba3e13db9a90ea5af289fc9e7a28af6",
+  "source_commit": "2c8bf2a95241a31c3a95f16876f1a8b9cd5dc592",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 123156,
-      "sha256": "a2688f6502524e712a177a2fd8267378fc4c86ca1b7ac128a4daabcddea8eae0"
+      "size": 124399,
+      "sha256": "aae942a2d015772d395fadc2335a14eb703c8a571d5fd6131624640b63cfb13f"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,12 +33,12 @@
       "sha256": "2f1110385bdadcbb1002c150debf290870f7995a7cdedc5f7212d901a320ecef"
     },
     "docs/PLAN.md": {
-      "size": 45200,
-      "sha256": "5e735615582bd9c8e7cae73f62b475402e31c789e0a87f7439aa8ea9c712eda7"
+      "size": 45377,
+      "sha256": "67f4a3bd9871ff3a3367abd15d640464fe2efbe9ca075e9d38e8f7fb467cb909"
     },
     "docs/README.md": {
-      "size": 14216,
-      "sha256": "099255ec8af652412a80d4fa179d6177ff3fe94d2ece50a7bad916939aa86d4f"
+      "size": 14271,
+      "sha256": "7109aa570d1a58f120836e8917a94c6325d7b1d68608b00831c277ad1a351dc0"
     },
     "docs/STANDARDS.md": {
       "size": 91934,
@@ -209,12 +209,12 @@
       "sha256": "e0400f682d4337edec738520f0a39a41a5da2bbdb49d2f43c326ac17cd120433"
     },
     "docs/design/inference-event-track-fields.md": {
-      "size": 9631,
-      "sha256": "38c8a7c1d64888b7473cc7caa1eb4ec3ac8526a7d3088b6dc116ed4d7057c5ee"
+      "size": 9659,
+      "sha256": "8ccb5b316c1fdfffc3534500b3d2d61dd14a49ca791f6aeb6a4853896221381b"
     },
     "docs/design/inspection-task-contract-gaps.md": {
-      "size": 63821,
-      "sha256": "6e5d17aeaffb26a2e48b851557c08de59536833a5169e7ed087d692147ddeedb"
+      "size": 65509,
+      "sha256": "07bf94c7c54fc259f565aaa5a810f7eb073fc7de6f358ddd524e8d212ae32b64"
     },
     "docs/design/legacy-technical-issues-review.md": {
       "size": 32889,
@@ -231,6 +231,10 @@
     "docs/design/video-projection-contract-check.md": {
       "size": 7665,
       "sha256": "711e7c936b719a83a485ddcd0d2cf5b107f85daf9cd1c735b6b110a34e798485"
+    },
+    "docs/design/waypoint-action-vocabulary-v2.md": {
+      "size": 3605,
+      "sha256": "be88ced57eae6692e7411f959743dfdecae67b3ab5b0a6d39214dcb9e55dc140"
     },
     "docs/design/zlm-callback-forwarding-architecture.md": {
       "size": 4197,
@@ -341,8 +345,8 @@
       "sha256": "073e74b363863dcf5c2e6d4b02db424f0ccdd20d03a3da79c36f24a96f091022"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 11988,
-      "sha256": "1882d7d34120f512993ad97296dec9e55836f9405ab6813cec5c613156a1f999"
+      "size": 12183,
+      "sha256": "a577d4c48eb3eda51b43553ae05356c222ce46220dfce3caaf409d37d836df11"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
@@ -377,8 +381,8 @@
       "sha256": "fd5de7929bff7e6c4fb08cd6b22306db58545df96ce6cab3ce347e0f6c380417"
     },
     "docs/team/governance-group-plan.md": {
-      "size": 20773,
-      "sha256": "50fc1e8240b128412e916f3406a194719afc7743756f4656cd9348328f7638ec"
+      "size": 20927,
+      "sha256": "27cb246ec9bfdcc863c5cd7454c940075419d94ffd560e9931b093ea22d8b9c3"
     },
     "docs/team/newcomer-onboarding.md": {
       "size": 16147,
