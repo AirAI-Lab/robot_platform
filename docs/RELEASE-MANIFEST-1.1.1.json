@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "ef96d68a12c5d3ebe280a9f3cf1f5fd95a3c1abb",
+  "source_commit": "bc9bfb2a71365173fee0f6c50d5530f44ab25e63",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 86249,
-      "sha256": "1da3aa160ee9f9220226d1fc0f4642f0a4030df997c5629757222bad172250a7"
+      "size": 91629,
+      "sha256": "d1354f16d157328a1da47287aac20162956ca8d830b93aaad7c05a5401b078e4"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -29,16 +29,16 @@
       "sha256": "1d8c5e6d3be140d207cd76d5ebe9c32039aee652e6cc74ecd07340f3302d8185"
     },
     "docs/DOCUMENTATION-STANDARDS.md": {
-      "size": 86051,
-      "sha256": "67fd012410f65c1d9d09fbe783ad7485ac5b8ffe0068c906dcd605ecf29bffd6"
+      "size": 86052,
+      "sha256": "ea01c382248d71f2916fd39bbb7188f6405fb2eea6a86023504233cebdd05220"
     },
     "docs/PLAN.md": {
       "size": 37742,
       "sha256": "4b06d0c9b1844ee7c2c9673cebf63a1db40f2205e56870d0b2d0c6d605631129"
     },
     "docs/README.md": {
-      "size": 13309,
-      "sha256": "df3f57440b6310dd1a6be45acc16a66b81faf44c2ab643543f26fa7f416b0fef"
+      "size": 13426,
+      "sha256": "fdcedec2035b2b8cd1584a889a8f0a71c25c2ba0f2331a847d9a8d45d599cce9"
     },
     "docs/STANDARDS.md": {
       "size": 91386,
@@ -46,7 +46,7 @@
     },
     "docs/TERMINOLOGY-AND-NAMING.md": {
       "size": 62821,
-      "sha256": "6e9f10054dfbdaab5a84f1a94cbe9bdfa36420f4795748fdba8d7604a975a696"
+      "sha256": "356059595819054a18eb0d84f7f59f42ab72cef0d48e89b63246883989cbe63c"
     },
     "docs/acceptance/STG-0/G0-01-object-registry-plan.md": {
       "size": 4235,
@@ -172,14 +172,6 @@
       "size": 3072,
       "sha256": "f65cafb4ba0d4118b00f232befd0c0210e373bc302a52b79006cd5d83fb8cb20"
     },
-    "docs/architecture/navigation-framework-evaluation-20261220.md": {
-      "size": 3690,
-      "sha256": "5a05dfd76aa3bfef081a063d46e72cd39bc13313f237d91ca2e28e9139164a04"
-    },
-    "docs/architecture/ros2-zero-copy-evaluation-20261220.md": {
-      "size": 2554,
-      "sha256": "7e2d837c5157fae166ecef51c52436eee3e1113cd858a8071f8b1adf25a89d5b"
-    },
     "docs/architecture/产品理解与资产基线.md": {
       "size": 11878,
       "sha256": "9080d59437805b4d09f5dc30691740871376b93da68a4c9524c584ba97178b9d"
@@ -196,25 +188,13 @@
       "size": 8829,
       "sha256": "4c34b8e3660938c4b3ef89a5386c20442ebe9d7669f4e94c868274e6996d118d"
     },
-    "docs/design/command-loop-contract-gap.md": {
-      "size": 340,
-      "sha256": "99006b3e75e1a762016c68cb93e86a4091b8448105051a567ab84ce876a36372"
-    },
-    "docs/design/command-loop-integration-alignment.md": {
-      "size": 476,
-      "sha256": "ba6ed7cf5a140e86bfcd4e1eb8473d36ebef28f9970ec151ffcb506960fadd27"
-    },
-    "docs/design/doc-skeleton-migration-plan.md": {
-      "size": 7715,
-      "sha256": "6ac25ae21f37e19acff9da7eab227713b489ad20c15d32f6d238fda006276d83"
-    },
     "docs/design/frame-pose-contract-gaps.md": {
       "size": 12283,
       "sha256": "e0400f682d4337edec738520f0a39a41a5da2bbdb49d2f43c326ac17cd120433"
     },
     "docs/design/inspection-task-contract-gaps.md": {
-      "size": 61679,
-      "sha256": "b055c160fc039af18c63a0820c04fea2f9c82e760c944c431629ea98dde7ab58"
+      "size": 61779,
+      "sha256": "9e4b0176853d766344da60325270d67120261f88ecb0b2087454c98c11a4fe6e"
     },
     "docs/design/legacy-technical-issues-review.md": {
       "size": 29700,
@@ -274,7 +254,7 @@
     },
     "docs/manuals/09-版本发布流程.md": {
       "size": 20567,
-      "sha256": "e2844e3751ff7fd908354a96a4ed32c65fc7f47402ab6ffcdf95536dd97a0d89"
+      "sha256": "c25f85850aa6ba11bea7b5ec77aa260d0dfbba1612bec34531002476609e0b25"
     },
     "docs/manuals/10-密钥轮换.md": {
       "size": 1593,
@@ -301,8 +281,8 @@
       "sha256": "218a002eedd12ef457e3d3dbffa4cf6b4b6d60565dedd8d15318e87e04dcd709"
     },
     "docs/manuals/18-文档骨架与发布清单.md": {
-      "size": 11871,
-      "sha256": "4961606d6ddda0e59d1c8adad63517e44fb73077695854938b79041470750816"
+      "size": 12026,
+      "sha256": "9accaddf6348462cbec90e6ec477b93eb0f7973163c8e6e6d2870290995a62c6"
     },
     "docs/manuals/19-商用合规口径.md": {
       "size": 5134,
@@ -327,10 +307,6 @@
     "docs/release/exemption-review.md": {
       "size": 15972,
       "sha256": "7f7c60d0f53eecf28b9eec65c3d7b4de3a8fc3ffcd7cab4dcabf90441fd7225b"
-    },
-    "docs/release/naming-final-v1.md": {
-      "size": 1700,
-      "sha256": "909f8d8240f9e1f81089a61e734df5e9e41449c5e0d7b66f99ef06203bc7f66b"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
