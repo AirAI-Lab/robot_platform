@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "bc9bfb2a71365173fee0f6c50d5530f44ab25e63",
+  "source_commit": "baf5f4c7f3c5fc44d4e124dea3f67364f019e851",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 91629,
-      "sha256": "d1354f16d157328a1da47287aac20162956ca8d830b93aaad7c05a5401b078e4"
+      "size": 92187,
+      "sha256": "5635f8560d02239d1a578d6fdca7265ee4e2259ade89673b03a6a866c8e8e529"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -26,7 +26,7 @@
     },
     "docs/DOCUMENT-CONTROL.md": {
       "size": 9387,
-      "sha256": "1d8c5e6d3be140d207cd76d5ebe9c32039aee652e6cc74ecd07340f3302d8185"
+      "sha256": "345bc0bfec4daeaeb80c18b9cf11e2014004f664f4a4b004ce628f1e0d8a8ad1"
     },
     "docs/DOCUMENTATION-STANDARDS.md": {
       "size": 86052,
@@ -37,8 +37,8 @@
       "sha256": "4b06d0c9b1844ee7c2c9673cebf63a1db40f2205e56870d0b2d0c6d605631129"
     },
     "docs/README.md": {
-      "size": 13426,
-      "sha256": "fdcedec2035b2b8cd1584a889a8f0a71c25c2ba0f2331a847d9a8d45d599cce9"
+      "size": 13341,
+      "sha256": "50a548a8891b9eb4fe36aff97869d05661f08f0db7977817599b7bb0505d2943"
     },
     "docs/STANDARDS.md": {
       "size": 91386,
@@ -336,10 +336,6 @@
       "size": 4264,
       "sha256": "7fc686573a05df9f8a76799b886e17f0f943b0ab126dde3617a55aed74a1b6aa"
     },
-    "docs/team/algorithm-post-stage-tables.md": {
-      "size": 21147,
-      "sha256": "488cc530fcbed7f127d3cad4fab9a21cb21d152ad0d175747325668a2711a4b3"
-    },
     "docs/team/carrier-group-plan.md": {
       "size": 17799,
       "sha256": "eda47fa6574304e69825e0f9ca0661da6246cf67e3421fed69496c26655dc5f4"
@@ -357,16 +353,16 @@
       "sha256": "78bd5a596b1d4de289a7b92c84fd0b10dc7a16373df51c59fe0a1f3a85e78429"
     },
     "docs/team/personal-development-plan.md": {
-      "size": 59169,
-      "sha256": "4fddd7e892aeae6c5d456379df7f182ef33bbb9b8dcd1d3e6d051a17e09b3fc4"
+      "size": 59189,
+      "sha256": "8309758c916b4ec6c2fe7daf8a5a14df3a5e59f841b0a34fe67f91533fd4ab89"
     },
     "docs/team/platform-group-plan.md": {
       "size": 18983,
       "sha256": "cbceac1b6e595fdbde201ebcd3ce1ce5c52da59857bf9165b117bad2ba7c55b1"
     },
     "docs/team/repo-position-mapping.md": {
-      "size": 16921,
-      "sha256": "4939f64f8dae91259b98b32e0d4a7d2157e1b7f3da7c6b66ddbf7dd66aef4114"
+      "size": 17117,
+      "sha256": "91a4984c8e37d29d34dc9fd5e11809b999a1bf3228cfccbc055758091947b994"
     },
     "docs/team/role-methods/carrier-role-methods.md": {
       "size": 57912,
@@ -381,16 +377,16 @@
       "sha256": "1110c49a0d363b059fad22ed6861dda18839526b7bf0d39d9ef42a88dca0d38c"
     },
     "docs/team/role-methods/hardware-role-methods.md": {
-      "size": 77585,
-      "sha256": "8704daa67f338e186b0882dfe2917d57f6445d34001ce7853d2ec4facd7bdd23"
+      "size": 78103,
+      "sha256": "092b7708312824f24dd5502c81882bd51d796b5d3baaebbf15b2375e16eea164"
     },
     "docs/team/role-methods/perception-role-methods.md": {
       "size": 45224,
       "sha256": "e935dd77b4b5333e3ca4cb31eea2879874c9ba5b3801a613f0061c7cd5e48c34"
     },
     "docs/team/role-methods/platform-role-methods.md": {
-      "size": 82963,
-      "sha256": "8ca1f7b41a56fc9e465d76775ca3c916ac0bf9e49ba3afbef70b68105daddddd"
+      "size": 83449,
+      "sha256": "937a753ee745641c5c9fac9189359a034011b8679d05f85fdcd74ac09c386711"
     },
     "docs/team/role-methods/product-role-methods.md": {
       "size": 24442,
@@ -401,8 +397,8 @@
       "sha256": "814f6a42d76ea5c41ace7fb7c16e73640532cd65aa1b59bf763410708e1303a9"
     },
     "docs/team/software-hardware-post-stage-tables.md": {
-      "size": 173726,
-      "sha256": "b6bc9a85e8c746376f15d26208aa3652b247543aeac5e33fad497b5f2430e62b"
+      "size": 195582,
+      "sha256": "1454b52ce1597cf081d36b9ff4c62c3d306f9ab8887ba18e9fd7b594e7368638"
     },
     "docs/team/team-capability-matrix.md": {
       "size": 18360,
