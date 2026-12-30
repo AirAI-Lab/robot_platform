@@ -1,7 +1,7 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "c4e8d5cfc693aba76ade158adebbd3eed4074718",
+  "source_commit": "d4239fa89870828f36d2bc1e08ee9c009acd9595",
   "description": "",
   "files": {
     "CHANGELOG.md": {
@@ -125,8 +125,8 @@
       "sha256": "74f33d7bf135ed17438c88b8ad3cb61c0d9f4694664ad04515391656b63b695f"
     },
     "docs/acceptance/verification-tiers.md": {
-      "size": 9368,
-      "sha256": "43fd7f91c8659c585b107c4032ecf6d6042f536cc0a2dbcf0a69c5e63d0eb5b6"
+      "size": 9367,
+      "sha256": "61a6630fde9beebccebebd5318c52cfbbc87766edaf5c49b09d561ec391d8366"
     },
     "docs/adr/ADR-000-template.md": {
       "size": 774,
