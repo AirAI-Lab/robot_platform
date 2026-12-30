@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "90f54b0df8fa6a74a51beba5e21cc0916c306aa8",
+  "source_commit": "fab8cd3081d777f9be9df15922b6b12ea57fe539",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 128830,
-      "sha256": "574148e68c29db0b87273105e5af85b0cc2885dc1c192c7ef695a16d3671c9a0"
+      "size": 129007,
+      "sha256": "ba3e1ffb221753fa0b2ecfa044f6960b9ff73e239555fdb297db1a3928e93569"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -233,8 +233,8 @@
       "sha256": "3b5bffde57644bd4bf74699dc665da641333cb78a497b0b3230cd2d977eae20b"
     },
     "docs/design/task-progress-action-results.md": {
-      "size": 10122,
-      "sha256": "4e07a7f2b11841daba9d2eec0f5c0782277f18e7d839547ce628d5a22c375b66"
+      "size": 10865,
+      "sha256": "a274a711ee58fed04e2547dca42259b0b7e2546bb0209982bc7f085b118ef5f7"
     },
     "docs/design/video-projection-contract-check.md": {
       "size": 7665,
