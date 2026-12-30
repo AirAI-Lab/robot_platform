@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-30",
-  "source_commit": "00ef907146db60c83b00b23dc1f2cdc0dea06dba",
+  "source_commit": "62bd13a35b9acbedde52c4330df58f226e770d3c",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 107607,
-      "sha256": "f0192df4d5c20f46d16b01d43048683bd9bf292a409f83cf5f17651df299fa73"
+      "size": 108134,
+      "sha256": "0b4a0850831717a0107b22dfbaed96da4d141dcfcc693cc634521b324d43bd33"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -429,8 +429,8 @@
       "sha256": "58a3ebe26c2bf3cf939c969b573da91be72b5422d2bdedb27b04095c63191f9f"
     },
     "docs/team/team-capability-matrix.md": {
-      "size": 18360,
-      "sha256": "af10ed384e94a175c867561486f2062c8add1b4b73a21c27843c6686279fabd5"
+      "size": 18480,
+      "sha256": "fde54e3a4dea98fbbc040091746dab622e476693d7964c6f56a4a968d3277c50"
     },
     "docs/team/team-plan.md": {
       "size": 29826,
