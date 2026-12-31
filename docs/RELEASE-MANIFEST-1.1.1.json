@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "c9c0c545d69ba74c2cc3d84d42ec4423dc9a91de",
+  "source_commit": "a0bd14ccee5a3dc616d69a359c8c4ced3a8ed749",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 161386,
-      "sha256": "da5da0ed44cd48973a8a32c560dec9f6d021c5f2797f5c39ce3702d50bd04340"
+      "size": 162145,
+      "sha256": "ae12f5b3dad0dd40493d373eeaab5bbbf57921edd32da52200ba50323988e691"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,8 +33,8 @@
       "sha256": "020d8ac23775ab6853ce71571abfa7df6df8ec4def3bd52ed05bcdab40d8d6a4"
     },
     "docs/PLAN.md": {
-      "size": 56659,
-      "sha256": "b0b0ed97c31f1c18a5ce105a48e09cc95ff0c0e7f72a28455cf0b5a88bb12cb3"
+      "size": 56978,
+      "sha256": "a4991aa70e9a6817629dfbfc5cad4620361c6475c63c5b7536e0586dfd94bc05"
     },
     "docs/README.md": {
       "size": 16271,
@@ -373,12 +373,12 @@
       "sha256": "073e74b363863dcf5c2e6d4b02db424f0ccdd20d03a3da79c36f24a96f091022"
     },
     "docs/release/guard-governance-batch1-cards.md": {
-      "size": 44912,
-      "sha256": "70b3bb061d2f8ee5c9f40142076b218a91ad0b23b2965a488d8316819333a5d8"
+      "size": 45016,
+      "sha256": "dd96203fdd473443e411cb6ce4bb22832ddbf92bc3383bbcb8212474cd5ce8c1"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 36715,
-      "sha256": "16281da90db4e7fed7d3e1f849ce074a5b1ed6e05644d46d221758a38352ea18"
+      "size": 37733,
+      "sha256": "a838bf1091b2ba4f251b9331909f082ed576b177b656b243a2275f69b8165886"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
