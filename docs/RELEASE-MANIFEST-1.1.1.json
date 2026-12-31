@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "3244e72db973e5bfd8745164bdcf81c7ef5b25ba",
+  "source_commit": "e2dd2cacbc10bbbbd146f89ab6638389430a0341",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 163189,
-      "sha256": "217eb319a85b1ebbf335904033b920b55b67295aa63503d5ca4a4c22f762a475"
+      "size": 163823,
+      "sha256": "35425bf0bab8a1d956079037faaa4633ac708779311a6d7374c5c2ac20fe2fb7"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,12 +33,12 @@
       "sha256": "020d8ac23775ab6853ce71571abfa7df6df8ec4def3bd52ed05bcdab40d8d6a4"
     },
     "docs/PLAN.md": {
-      "size": 57078,
-      "sha256": "5d1e72809ec0334b4e10f7d97283cfd1229cc3f7f235f2bb77807d966f58fa8f"
+      "size": 51203,
+      "sha256": "cbe17e067f2c1fa2af13ac9e7683fadb78c4ba9f9f7ef565ee8605ba44708e59"
     },
     "docs/README.md": {
-      "size": 16271,
-      "sha256": "059e34a5e4b9f0a3c2a578b6f9d465d5f505e8c9c9172fa586b1b3bce8e955c0"
+      "size": 16436,
+      "sha256": "b8032dd2a0d9556d120d915a7c60af20b02ef8efdf94755dfd19a5201a70885d"
     },
     "docs/STANDARDS.md": {
       "size": 92284,
@@ -373,12 +373,16 @@
       "sha256": "073e74b363863dcf5c2e6d4b02db424f0ccdd20d03a3da79c36f24a96f091022"
     },
     "docs/release/guard-governance-batch1-cards.md": {
-      "size": 45084,
-      "sha256": "987fd7b067fe3f0d079263d614ac7faa9ad796250f01c606c728c7fa302beedb"
+      "size": 42319,
+      "sha256": "5c9bd32a1d83e6cd86895a15ee6b7e8c47c033f2c19824ed6a2d35229300ff5a"
+    },
+    "docs/release/next-version-backlog.md": {
+      "size": 5487,
+      "sha256": "b2a590671dfbbc908632b799ebd4805b3e645057ae404484c03d1ea7c10d9450"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 38513,
-      "sha256": "b51f50a39f1277112c0eacc6c0670c7c4a629e04b56a8deb06da1a3c20e6caec"
+      "size": 39964,
+      "sha256": "e1d432e417984ef565a16ceb9a3893d1f8f863816777997ff21c4e5725953a2d"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
