@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "635f90ca5acb3ecdad8d5c1de225a4fa37d7cdbc",
+  "source_commit": "c9c0c545d69ba74c2cc3d84d42ec4423dc9a91de",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 160304,
-      "sha256": "0b902904024dd2bd924d8338cbe47c7596beaf4f0b283c1db75320d9218fb0b4"
+      "size": 161386,
+      "sha256": "da5da0ed44cd48973a8a32c560dec9f6d021c5f2797f5c39ce3702d50bd04340"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -33,8 +33,8 @@
       "sha256": "020d8ac23775ab6853ce71571abfa7df6df8ec4def3bd52ed05bcdab40d8d6a4"
     },
     "docs/PLAN.md": {
-      "size": 56625,
-      "sha256": "beb08f93726d99c6d8d9e013fd30a03836fffff8022322ce677c06a947a7957c"
+      "size": 56659,
+      "sha256": "b0b0ed97c31f1c18a5ce105a48e09cc95ff0c0e7f72a28455cf0b5a88bb12cb3"
     },
     "docs/README.md": {
       "size": 16271,
@@ -233,8 +233,8 @@
       "sha256": "5dec68eae70fdc6310a01073b5897da9026477539fed3f6553d09781e0929ecb"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 62058,
-      "sha256": "00ea6645001f868a46cfb02b640ae56eef497a4efd1253756b415fa63133feeb"
+      "size": 62725,
+      "sha256": "2a1fd15ed51c4f5164afc7f247ff3376af5c77bb3f73dcd56f037c7511de6d1c"
     },
     "docs/design/protocol-contracts-merge-plan.md": {
       "size": 6580,
@@ -349,8 +349,8 @@
       "sha256": "c0ca2c6e6b5b0aa08aa78b4046e52afc932c3ba8afece0591693a763a14c38e2"
     },
     "docs/manuals/版本基线-统一口径.md": {
-      "size": 9755,
-      "sha256": "58789f07000dc81aa0e6d205fc38834187a0484df89b066527627d6bdbf36f03"
+      "size": 9764,
+      "sha256": "60653e33f040235eb8ddf22b018cf3d10e0a1a94fe170fdf468845db3e783463"
     },
     "docs/plan-facts.yaml": {
       "size": 35545,
@@ -361,8 +361,8 @@
       "sha256": "cfe62b6fd0c918bcbf70fc3718b75e4550a8c9b9108a874375914abb4e6c233e"
     },
     "docs/release/ci-recovery-runbook.md": {
-      "size": 20196,
-      "sha256": "c8aca792b9bbd2b0385909c69f2dbdc74aeae79120182ef18d93d86ccfc4a7bd"
+      "size": 20214,
+      "sha256": "037806463107d3b52c10f7b49fec14e27838adcc527b03179d0dbc6ecff57021"
     },
     "docs/release/default-credential-rotation-plan.md": {
       "size": 6677,
@@ -373,12 +373,12 @@
       "sha256": "073e74b363863dcf5c2e6d4b02db424f0ccdd20d03a3da79c36f24a96f091022"
     },
     "docs/release/guard-governance-batch1-cards.md": {
-      "size": 39872,
-      "sha256": "827d31223b7e386c591cc0e01a316cbe3393d0c393edb2cc0a5c4abf87cf3459"
+      "size": 44912,
+      "sha256": "70b3bb061d2f8ee5c9f40142076b218a91ad0b23b2965a488d8316819333a5d8"
     },
     "docs/release/post-release-pending-items.md": {
-      "size": 36292,
-      "sha256": "3ff38c6c0b4a62a3d171243b092e196169fe0dac07517ffd3104b8323879edc9"
+      "size": 36715,
+      "sha256": "16281da90db4e7fed7d3e1f849ce074a5b1ed6e05644d46d221758a38352ea18"
     },
     "docs/release/release-acceptance-record-template.md": {
       "size": 3634,
@@ -409,28 +409,28 @@
       "sha256": "7fc686573a05df9f8a76799b886e17f0f943b0ab126dde3617a55aed74a1b6aa"
     },
     "docs/team/carrier-group-plan.md": {
-      "size": 20776,
-      "sha256": "060206f4889a7d4b5814899dc40f97f26470d3d3a21bfc4562a516518e6b8275"
+      "size": 21035,
+      "sha256": "b8507d6690be32ed8f9379b2826947727aa9b8ef57f411bdb67d6b5fcf324a84"
     },
     "docs/team/governance-group-plan.md": {
-      "size": 21580,
-      "sha256": "4df44464fd80254a47667f351866ef708beb279f57d9a3b4b5c491feabcc36e8"
+      "size": 21839,
+      "sha256": "166cd46394a0c5aff6638fa1b6aab0632a6abf96b314b887f7c74cd1c9295567"
     },
     "docs/team/newcomer-onboarding.md": {
-      "size": 22876,
-      "sha256": "f432f644b2ac676cffbe0778a7e3506ad8b140025f3ced617059ba4765281a2f"
+      "size": 22861,
+      "sha256": "49613b2ebd8b4ccafb450338211577800aba2e2909e64f0dc884c7e6733f00f8"
     },
     "docs/team/perception-group-plan.md": {
-      "size": 14083,
-      "sha256": "1fccdb6f61f349ff8e7031e8bd96cb190b20306a668c5b39928bdbb19d1ef21c"
+      "size": 14351,
+      "sha256": "b7a70f8fa6088686531fb28e34f2b0989d5784a497c213c09c0f9d3a32bfeb64"
     },
     "docs/team/personal-development-plan.md": {
       "size": 113312,
       "sha256": "781fe1b5f0f62328e354574e1ffcad2f23efa26ef8277bb2561989debcc2a063"
     },
     "docs/team/platform-group-plan.md": {
-      "size": 21726,
-      "sha256": "139d913edf95c54e5169c4687b4a3426718f73067736c64a9e30c5f2f73ca64b"
+      "size": 21985,
+      "sha256": "19c10f46d1b62b3faf8728af7c2a8bd7dd88c84a28815bbab969a966188d577f"
     },
     "docs/team/repo-position-mapping.md": {
       "size": 17117,
@@ -481,8 +481,8 @@
       "sha256": "069358e820a1ab6b3c457c821fb409f9fc28ee9470ba7c2e368fd428eb98e8bc"
     },
     "docs/team/work-instruction-template.md": {
-      "size": 5532,
-      "sha256": "72b37e9d5223d9406fdee3678c46d722b2fe8b397297793d30f178217b545544"
+      "size": 5541,
+      "sha256": "c01233fd8e55be82fa1006880bdebe38f7f8d91396611e5b796df0dcbada0e1f"
     }
   }
 }
