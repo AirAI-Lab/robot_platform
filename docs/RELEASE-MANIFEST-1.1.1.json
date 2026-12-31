@@ -1,12 +1,12 @@
 {
   "version": "1.1.1",
   "generated_at": "2026-12-31",
-  "source_commit": "3244e72db973e5bfd8745164bdcf81c7ef5b25ba",
+  "source_commit": "0406f58c5b3d319dcd364fc097eadef4ef42dab5",
   "description": "",
   "files": {
     "CHANGELOG.md": {
-      "size": 163189,
-      "sha256": "217eb319a85b1ebbf335904033b920b55b67295aa63503d5ca4a4c22f762a475"
+      "size": 163481,
+      "sha256": "8ef5ad0b017a5abc1575c50cf97692a2f80397a69cdd2ba21289ea4583cdb337"
     },
     "CONTRIBUTING.md": {
       "size": 3578,
@@ -233,8 +233,8 @@
       "sha256": "5dec68eae70fdc6310a01073b5897da9026477539fed3f6553d09781e0929ecb"
     },
     "docs/design/legacy-technical-issues-review.md": {
-      "size": 62725,
-      "sha256": "2a1fd15ed51c4f5164afc7f247ff3376af5c77bb3f73dcd56f037c7511de6d1c"
+      "size": 63807,
+      "sha256": "f96b327458ce43b493144a05465734dc5acf2dfe9b306f11551c71bb11c7cb85"
     },
     "docs/design/protocol-contracts-merge-plan.md": {
       "size": 6580,
